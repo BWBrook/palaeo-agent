@@ -1,33 +1,15 @@
-# Analyses
+# Worked analyses
 
-These are worked analyses of real datasets. Each is a standalone script with
-pinned dependencies, a `results.json` that the script writes, and a
-`report.md` that cites `results.json` by key. To reproduce one:
+Seven completed worked analyses applying `palaeo-agent` to palaeontological and palaeoecological datasets. Each directory holds its standalone script, saved specifications, numerical outputs (`results*.json`), and report (`report*.md` / `REPORT*.md`).
 
-```bash
-uv run analyses/coed-duon-llanvirn/analysis.py
-uv run analyses/dielasma/analysis.py
-```
+| Analysis | Question | Report |
+| --- | --- | --- |
+| `coed-duon-llanvirn` | How does Upper Llanvirn shelly-fauna composition change through the Coed Duon section under unequal counts and abundance transforms? | [report.md](coed-duon-llanvirn/report.md) |
+| `dielasma` | Is Permian brachiopod *Dielasma* growth isometric across three Ford Formation localities under three treatments of repeated records? | [report.md](dielasma/report.md) |
+| `lake-selina` | Where do successive Lake Selina (western Tasmania) pollen spectra differ beyond counting noise, which taxa carry the changes, and how does rarefied richness vary? | [report-final.md](lake-selina/report-final.md) |
+| `tas-surface` | Is Tasmanian modern surface pollen composition (percentages) associated with altitude band (`>= 700 m` vs `< 700 m`), with dispersion described? | [REPORT.md](tas-surface/REPORT.md) |
+| `pollen-media` | How do pollen-trap and surface-sediment records compare at Tyndall and Hartz (Tasmania) in dissimilarity and rarefied richness? | [REPORT.md](pollen-media/REPORT.md) |
+| `fossil-limpets` | Do AutoMorph and caliper width–length measurements of the same 136 fossil *Lottia edmitchelli* shift allometric scaling estimates? | [REPORT-AMENDED.md](fossil-limpets/REPORT-AMENDED.md) |
+| `lake-selina-zonation` | Which CONISS pollen zones emerge from the Lake Selina core, and how sensitive are boundaries to count repair vs taxon weighting? | [REPORT.md](lake-selina-zonation/REPORT.md) |
 
-Both runs are deterministic: they use fixed seeds and reproduce
-`results.json` byte for byte.
-
-| Analysis | Question |
-| --- | --- |
-| [coed-duon-llanvirn](coed-duon-llanvirn/report.md) | How does Upper Llanvirn shelly-fauna composition change through the Coed Duon section, and which interpretations survive differences in counting totals and in how abundance is represented? |
-| [dielasma](dielasma/report.md) | Is *Dielasma* growth isometric, and do three Ford Formation localities differ in shape or size structure? Every result is computed under three treatments of a repeated block in the archived data. |
-| [lake-selina](lake-selina/report-final.md) | Where do successive Lake Selina (western Tasmania) pollen spectra differ beyond counting noise, which taxa carry the changes, and how does rarefied pollen-category richness vary? First genuine research application; design frozen in [INTAKE.md](lake-selina/INTAKE.md) before results. |
-| [tas-surface](tas-surface/REPORT.md) | Is pollen-category composition associated with altitude band (≥ 700 m against < 700 m) among 25 Tasmanian surface samples archived as percentages, with dispersion described? Second application; first use of abundance input (sprint 10); a whole toolkit study. |
-
-**Provenance.**
-- Both analyses are corrected versions of the analyst packages from authentic
-  sessions A1 and A2, run on 1 November 2026 (Sonnet 5.5, in
-  [docs/authentic-sessions-20261101.md](../docs/authentic-sessions-20261101.md)).
-- Claude (Opus 5.5) wrote them on 2 November 2026, addressing every finding of
-  Codex's (`gpt-6.1-sol`) independent review of the originals.
-- A second independent Codex review of these corrected versions
-  (`review-codex-20261102.json`) found no major issue. Its minor findings are
-  fixed, and each report lists them.
-- The [final bounded check](review-codex-final-20261102.md) confirms those
-  fixes and byte-identical scratch replays of both scripts. Two final prose
-  clarifications are recorded in the [closeout](../docs/recalibration-closeout-20261102.md).
+Earlier turn-by-turn review logs and the paused Application 6 (`lake-selina-analogues`) intake were retired prior to the Track B rebase and remain preserved at Git tag `archive-sprint15-pre-rebase`.
