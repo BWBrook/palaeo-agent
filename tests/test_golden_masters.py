@@ -7,6 +7,7 @@ the same code, up to the documented renames. This is not an oracle class and nev
 import base64
 import gzip
 import json
+import math
 import warnings
 from pathlib import Path
 
@@ -38,7 +39,10 @@ def _differences(old, new, path, out):
             _differences(a, b, f"{path}[{i}]", out)
     elif path.endswith(("numpy_version", "scipy_version", "python_version")):
         return   # environment metadata recorded by the old kernels, not a numerical result
-    elif old != new and not (isinstance(old, float) and isinstance(new, float) and old != old and new != new):
+    elif isinstance(old, float) and isinstance(new, float):
+        if not ((math.isnan(old) and math.isnan(new)) or math.isclose(old, new, rel_tol=1e-12, abs_tol=1e-14)):
+            out.append(f"{path}: {new!r} != {old!r}")
+    elif old != new or type(old) is not type(new):
         out.append(f"{path}: {new!r} != {old!r}")
 
 

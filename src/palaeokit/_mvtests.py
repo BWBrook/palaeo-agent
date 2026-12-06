@@ -425,19 +425,20 @@ def partial_mantel(x, y, z, *, method: Literal["pearson", "spearman"] = "pearson
     requested, iu, (xv, yv, zv), n, strata_labels, members, mode, space, indices = _mantel_setup(
         tables, method, strata, permutations, exchangeable, seed, "partial_mantel")
     unit_y, unit_z = _unit(yv), _unit(zv)
+    tol = 64 * np.finfo(float).eps
     ryz = float(unit_y @ unit_z)
-    if not 1 - ryz * ryz > 0:
+    if 1 - ryz * ryz <= tol:
         raise PalaeoError("collinear_controls", "y and z dissimilarities are perfectly correlated, so the partial correlation is undefined")
     matrix = _centred_matrix(xv, iu, n)
     observed = _permuted_correlations(matrix, iu, [unit_y, unit_z], np.arange(n)[None, :])[:, 0]
     rxy, rxz = float(observed[0]), float(observed[1])
-    if not 1 - rxz * rxz > 0:
+    if 1 - rxz * rxz <= tol:
         raise PalaeoError("collinear_controls", "x and z dissimilarities are perfectly correlated, so the partial correlation is undefined")
     statistic = float(_partial(rxy, rxz, ryz))
     both = _permuted_correlations(matrix, iu, [unit_y, unit_z], indices)
     with np.errstate(divide="ignore", invalid="ignore"):
         permuted = _partial(both[0], both[1], ryz)
-    if not np.isfinite(permuted).all():
+    if np.any(1 - both[1] ** 2 <= tol) or not np.isfinite(permuted).all():
         raise PalaeoError("undefined_permutation_statistic", "A permuted x is perfectly correlated with z")
     p_value, extreme, denominator = tail(permuted, statistic, mode, space, requested)
     warnings = []

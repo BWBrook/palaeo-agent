@@ -98,7 +98,7 @@ class Session:
                     missing = [name for name in handles if name not in self.store]
                     if missing:
                         raise PalaeoError("unknown_reference", "Unknown handles", handles=missing)
-                    return {"bundle": str(Path(pk.save([self.store[name] for name in handles], path)).relative_to(self.root))}
+                    return {"bundle": Path(pk.save([self.store[name] for name in handles], path)).relative_to(self.root).as_posix()}
                 if arguments["action"] == "inspect":
                     report = pk.inspect_bundle(str(path))
                 elif arguments["action"] == "replay":
