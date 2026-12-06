@@ -1,0 +1,533 @@
+{
+ "class": "exact",
+ "source": {
+  "kind": "hand truth tables",
+  "note": "Expected tables were written by reading tests/fixtures/neotoma/synthetic-download.json (the legacy test's synthetic download, with ages on samples 13, 31 and 32 and a second percent sample added): filters keep pollen TRSH/UPHE, absent taxa are zero, labels sorted by code point; none came from palaeokit output."
+ },
+ "operation": "neotoma_extract",
+ "cases": [
+  {
+   "id": "nisp-two-datasets-source-order",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       2
+      ],
+      "row_order": "source",
+      "positions": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.samples",
+     "value": [
+      "12",
+      "11",
+      "13",
+      "21"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.values",
+     "value": [
+      [
+       5,
+       3
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.kind",
+     "value": "counts",
+     "compare": "exact"
+    },
+    {
+     "path": "c.positions",
+     "value": null,
+     "compare": "exact"
+    },
+    {
+     "path": "c.attrs.extraction.all_zero_samples",
+     "value": [
+      "13"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.attrs.extraction.data_seen",
+     "value": 6,
+     "compare": "exact"
+    },
+    {
+     "path": "c.attrs.extraction.data_kept",
+     "value": 4,
+     "compare": "exact"
+    },
+    {
+     "path": "c.attrs.extraction.datasets_selected",
+     "value": [
+      1,
+      2
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.attrs.extraction.dropped",
+     "value": [
+      {
+       "element": "spore",
+       "ecologicalgroup": "VACR",
+       "units": "NISP",
+       "n": 2
+      }
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.depth",
+     "value": [
+      20,
+      10,
+      30,
+      0
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.datasetid",
+     "value": [
+      1,
+      1,
+      1,
+      2
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.geometry_type",
+     "value": [
+      "Point",
+      "Point",
+      "Point",
+      "Point"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.lon",
+     "value": [
+      146.5,
+      146.5,
+      146.5,
+      146.5
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.lat",
+     "value": [
+      -42.1,
+      -42.1,
+      -42.1,
+      -42.1
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.shares_coordinates_with",
+     "value": [
+      "Beta",
+      "Beta",
+      "Beta",
+      "Alpha"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.doi",
+     "value": [
+      "[\"10.1/1\"]",
+      "[\"10.1/1\"]",
+      "[\"10.1/1\"]",
+      "[\"10.1/2\"]"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.dataset_pi",
+     "value": [
+      "[{\"contactid\":9,\"contactname\":\"PI, A\"}]",
+      "[{\"contactid\":9,\"contactname\":\"PI, A\"}]",
+      "[{\"contactid\":9,\"contactname\":\"PI, A\"}]",
+      "[{\"contactid\":9,\"contactname\":\"PI, A\"}]"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.thickness",
+     "value": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.collectionunit_notes",
+     "value": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.attrs.ages",
+     "value": [
+      {
+       "sample_id": "12",
+       "chronologyid": 10,
+       "chronologyname": "C10",
+       "agetype": "cal BP",
+       "age": 200,
+       "ageolder": 250,
+       "ageyounger": null,
+       "is_default_chronology": true
+      },
+      {
+       "sample_id": "12",
+       "chronologyid": 11,
+       "chronologyname": "C11",
+       "agetype": "cal BP",
+       "age": 210,
+       "ageolder": null,
+       "ageyounger": null,
+       "is_default_chronology": false
+      },
+      {
+       "sample_id": "11",
+       "chronologyid": 10,
+       "chronologyname": "C10",
+       "agetype": "cal BP",
+       "age": 100,
+       "ageolder": null,
+       "ageyounger": null,
+       "is_default_chronology": true
+      },
+      {
+       "sample_id": "13",
+       "chronologyid": 10,
+       "chronologyname": "C10",
+       "agetype": "cal BP",
+       "age": 300,
+       "ageolder": null,
+       "ageyounger": null,
+       "is_default_chronology": true
+      }
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.attrs.taxa",
+     "value": [
+      {
+       "label": "Pinus",
+       "taxonid": 1,
+       "element": "pollen",
+       "elementtype": "pollen",
+       "ecologicalgroup": "TRSH",
+       "taxongroup": "Vascular plants",
+       "units": "NISP",
+       "n_samples_positive": 2
+      },
+      {
+       "label": "Poaceae",
+       "taxonid": 2,
+       "element": "pollen",
+       "elementtype": "pollen",
+       "ecologicalgroup": "UPHE",
+       "taxongroup": "Vascular plants",
+       "units": "NISP",
+       "n_samples_positive": 2
+      }
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "nisp-depth-order-depth-positions",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1
+      ],
+      "row_order": "depth",
+      "positions": "depth"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.samples",
+     "value": [
+      "11",
+      "12",
+      "13"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.values",
+     "value": [
+      [
+       2,
+       0
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.positions.values",
+     "value": [
+      10,
+      20,
+      30
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.positions.name",
+     "value": "depth",
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "nisp-age-positions-from-a-named-chronology",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1
+      ],
+      "row_order": "depth",
+      "positions": "age",
+      "chronology": 10
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.samples",
+     "value": [
+      "11",
+      "12",
+      "13"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.positions.values",
+     "value": [
+      100,
+      200,
+      300
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.positions.name",
+     "value": "age",
+     "compare": "exact"
+    },
+    {
+     "path": "c.positions.unit",
+     "value": "cal BP",
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "percent-polygon-site-quantity-basis",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "percent",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       3
+      ],
+      "row_order": "source",
+      "positions": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.kind",
+     "value": "abundance",
+     "compare": "exact"
+    },
+    {
+     "path": "c.attrs.basis",
+     "value": "quantity",
+     "compare": "exact"
+    },
+    {
+     "path": "c.attrs.source_units",
+     "value": "percent",
+     "compare": "exact"
+    },
+    {
+     "path": "c.samples",
+     "value": [
+      "31",
+      "32"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.taxa",
+     "value": [
+      "Pinus",
+      "Poaceae"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.values",
+     "value": [
+      [
+       1.5,
+       62.25
+      ],
+      [
+       12.0,
+       0.0
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.geometry_type",
+     "value": [
+      "Polygon",
+      "Polygon"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.lon",
+     "value": [
+      null,
+      null
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.metadata.shares_coordinates_with",
+     "value": [
+      null,
+      null
+     ],
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

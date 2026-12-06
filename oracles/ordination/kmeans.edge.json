@@ -1,0 +1,209 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "kmeans",
+ "cases": [
+  {
+   "id": "kmeans-k-exceeds-distinct",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        1.0
+       ],
+       [
+        1.0,
+        1.0
+       ],
+       [
+        2.0,
+        2.0
+       ],
+       [
+        3.0,
+        3.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "kmeans",
+     "args": {
+      "x": "@m",
+      "k": 4
+     }
+    }
+   ],
+   "raises": "too_many_clusters"
+  },
+  {
+   "id": "kmeans-empty-cluster",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        2.0
+       ],
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.0,
+        2.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "kmeans",
+     "args": {
+      "x": "@m",
+      "k": 2,
+      "init": [
+       [
+        0.0,
+        1.0
+       ],
+       [
+        100.0,
+        100.0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "empty_cluster"
+  },
+  {
+   "id": "kmeans-raw-counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "kmeans",
+     "args": {
+      "x": "@c",
+      "k": 2
+     }
+    }
+   ],
+   "raises": "raw_counts"
+  },
+  {
+   "id": "kmeans-nan",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        null
+       ],
+       [
+        2.0,
+        3.0
+       ],
+       [
+        4.0,
+        5.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "kmeans",
+     "args": {
+      "x": "@m",
+      "k": 2
+     }
+    }
+   ],
+   "raises": "missing_values"
+  },
+  {
+   "id": "kmeans-bad-init",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        2.0
+       ],
+       [
+        10.0,
+        0.0
+       ],
+       [
+        10.0,
+        2.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "kmeans",
+     "args": {
+      "x": "@m",
+      "k": 2,
+      "init": [
+       [
+        0.0,
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_init"
+  }
+ ]
+}

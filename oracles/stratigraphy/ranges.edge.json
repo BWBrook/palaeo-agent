@@ -1,0 +1,715 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce"
+ },
+ "cases": [
+  {
+   "id": "ranges-missing-positions",
+   "operation": "ranges",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ranges",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    }
+   ],
+   "raises": "missing_positions"
+  },
+  {
+   "id": "ranges-duplicated-positions",
+   "operation": "ranges",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ranges",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "ranges-nan",
+   "operation": "ranges",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         "nan"
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ranges",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    }
+   ],
+   "raises": "invalid_occurrence"
+  },
+  {
+   "id": "ranges-measurements",
+   "operation": "ranges",
+   "steps": [
+    {
+     "id": "o",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.5
+       ],
+       [
+        2.0
+       ],
+       [
+        0.1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ranges",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "ranges-unknown-direction",
+   "operation": "ranges",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ranges",
+     "args": {
+      "x": "@o",
+      "older": "up"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "range_through_diversity-missing-positions",
+   "operation": "range_through_diversity",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "range_through_diversity",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    }
+   ],
+   "raises": "missing_positions"
+  },
+  {
+   "id": "range_through_diversity-duplicated-positions",
+   "operation": "range_through_diversity",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "range_through_diversity",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "range_through_diversity-nan",
+   "operation": "range_through_diversity",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         "nan"
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "range_through_diversity",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    }
+   ],
+   "raises": "invalid_occurrence"
+  },
+  {
+   "id": "range_through_diversity-measurements",
+   "operation": "range_through_diversity",
+   "steps": [
+    {
+     "id": "o",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.5
+       ],
+       [
+        2.0
+       ],
+       [
+        0.1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "range_through_diversity",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "range_through_diversity-unknown-direction",
+   "operation": "range_through_diversity",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "range_through_diversity",
+     "args": {
+      "x": "@o",
+      "older": "up"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "turnover-missing-positions",
+   "operation": "turnover",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "turnover",
+     "args": {
+      "x": "@o",
+      "older": "larger",
+      "method": "foote"
+     }
+    }
+   ],
+   "raises": "missing_positions"
+  },
+  {
+   "id": "turnover-duplicated-positions",
+   "operation": "turnover",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "turnover",
+     "args": {
+      "x": "@o",
+      "older": "larger",
+      "method": "foote"
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "turnover-nan",
+   "operation": "turnover",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         "nan"
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      },
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "turnover",
+     "args": {
+      "x": "@o",
+      "older": "larger",
+      "method": "foote"
+     }
+    }
+   ],
+   "raises": "invalid_occurrence"
+  },
+  {
+   "id": "turnover-measurements",
+   "operation": "turnover",
+   "steps": [
+    {
+     "id": "o",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.5
+       ],
+       [
+        2.0
+       ],
+       [
+        0.1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "turnover",
+     "args": {
+      "x": "@o",
+      "older": "larger",
+      "method": "foote"
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "turnover-unknown-direction",
+   "operation": "turnover",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "turnover",
+     "args": {
+      "x": "@o",
+      "older": "up",
+      "method": "foote"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "turnover-two-bins",
+   "operation": "turnover",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "positions": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "turnover",
+     "args": {
+      "x": "@o",
+      "older": "smaller",
+      "method": "three_timer"
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "range_ci-one-horizon",
+   "operation": "range_ci",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 1,
+      "range_length": 0.0,
+      "method": "single_endpoint"
+     }
+    }
+   ],
+   "raises": "insufficient_horizons"
+  },
+  {
+   "id": "range_ci-confidence-one",
+   "operation": "range_ci",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 4,
+      "range_length": 1.0,
+      "confidence": 1.0,
+      "method": "single_endpoint"
+     }
+    }
+   ],
+   "raises": "invalid_confidence"
+  },
+  {
+   "id": "range_ci-confidence-zero",
+   "operation": "range_ci",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 4,
+      "range_length": 1.0,
+      "confidence": 0.0,
+      "method": "single_endpoint"
+     }
+    }
+   ],
+   "raises": "invalid_confidence"
+  },
+  {
+   "id": "range_ci-negative-range",
+   "operation": "range_ci",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 4,
+      "range_length": -1.0,
+      "method": "single_endpoint"
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "range_ci-nan-range",
+   "operation": "range_ci",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 4,
+      "range_length": {
+       "$array": "nan"
+      },
+      "method": "single_endpoint"
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  }
+ ]
+}

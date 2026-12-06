@@ -1,0 +1,9 @@
+{
+ "class": "r",
+ "source": {"generator": "references/r/rma_inference_reference.R", "reference": "references/r/rma-inference-reference.json",
+            "packages": {"smatr": "3.5.2"},
+            "note": "The committed sprint-13 smatr reference (slope, magnitude interval, slope test, correlation p) and base-R log-space tails for eight cases, including the 500-pair extreme-tail case whose p-values underflow; checked at 1e-10 by the ported legacy test"},
+ "operation": "rma",
+ "variants": {"transform": ["none", "log10"], "missing": ["drop_pairs"]},
+ "pytest": ["tests/test_rma.py::test_inference_matches_smatr_and_base_r_tails"]
+}

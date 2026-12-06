@@ -1,0 +1,178 @@
+{
+ "class": "edge",
+ "source": {
+  "note": "Refusals: two pairs, constant variables, zero covariance, NaN, non-positive log10, undeclared missing; a weakly constrained axis is reported as through_vertical or unbounded, never as a sorted interval"
+ },
+ "operation": "major_axis",
+ "cases": [
+  {
+   "id": "two-pairs",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       2
+      ],
+      "y": [
+       3,
+       5
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_pairs"
+  },
+  {
+   "id": "constant-x",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       2,
+       2,
+       2
+      ],
+      "y": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "raises": "zero_variance"
+  },
+  {
+   "id": "zero-covariance",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       -1,
+       0,
+       1
+      ],
+      "y": [
+       1,
+       0,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "zero_covariance"
+  },
+  {
+   "id": "nan",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "nan",
+        3
+       ]
+      },
+      "y": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "nonpositive-log10",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       -1,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       2,
+       3
+      ],
+      "transform": "log10"
+     }
+    }
+   ],
+   "raises": "nonpositive_log"
+  },
+  {
+   "id": "undeclared-missing",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       2,
+       null,
+       4
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    }
+   ],
+   "raises": "missing_pairs"
+  },
+  {
+   "id": "unbounded-is-flagged",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       3,
+       2
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "value": "unbounded_slope_interval",
+     "compare": "contains_code"
+    },
+    {
+     "path": "r.slope_interval",
+     "value": null,
+     "compare": "exact",
+     "reason": "no finite interval"
+    }
+   ]
+  }
+ ]
+}

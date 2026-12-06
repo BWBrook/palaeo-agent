@@ -1,0 +1,104 @@
+{
+ "class": "exact",
+ "source": {
+  "derivation": "One variable, two groups of three: the discriminant coefficient is 1/s_p with s_p^2 = SSW/(N - g), scores are (x - grand mean)/s_p (equal priors here, so the prior-weighted centre is the grand mean), and the single W^-1 B eigenvalue is SSB/SSW"
+ },
+ "operation": "lda",
+ "cases": [
+  {
+   "id": "one-variable-two-groups",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "x": [
+        1.0,
+        2.0,
+        3.0,
+        5.0,
+        6.0,
+        8.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "lda",
+     "args": {
+      "x": "@m",
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.coefficients",
+     "value": [
+      [
+       0.7745966692414834
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision",
+     "compare": "abs"
+    },
+    {
+     "path": "r.scores",
+     "value": [
+      [
+       -2.452889452598031
+      ],
+      [
+       -1.6782927833565475
+      ],
+      [
+       -0.9036961141150642
+      ],
+      [
+       0.6454972243679026
+      ],
+      [
+       1.420093893609386
+      ],
+      [
+       2.969287232092353
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision",
+     "compare": "column_sign"
+    },
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      4.225
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.proportion_of_trace",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    }
+   ]
+  }
+ ]
+}

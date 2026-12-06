@@ -1,0 +1,69 @@
+{
+ "class": "exact",
+ "source": {
+  "note": "Hand-computed: three groups of three with ranks (1,2,3), (4,5,6), (7,8,9): rank sums 6, 15, 24, H = 12/(9*10) (36 + 225 + 576)/3 - 30 = 7.2, no ties; Dunn: sigma^2 = 9*10/12 = 7.5, mean-rank differences 3 and 6, z = 3/sqrt(7.5 * 2/3) = 3/sqrt(5) and 6/sqrt(5)"
+ },
+ "operation": "kruskal_wallis",
+ "cases": [
+  {
+   "id": "hand-ranks",
+   "steps": [
+    {
+     "id": "r",
+     "op": "kruskal_wallis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "c",
+       "c",
+       "c"
+      ],
+      "adjust": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 7.2,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.df",
+     "value": 2,
+     "compare": "exact",
+     "reason": "k - 1"
+    },
+    {
+     "path": "r.posthoc.z",
+     "value": [
+      1.3416407864998738,
+      2.6832815729997477,
+      1.3416407864998738
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    }
+   ]
+  }
+ ]
+}

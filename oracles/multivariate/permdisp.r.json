@@ -1,0 +1,347 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/multivariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "vegan": "2.7.6",
+      "permute": "0.9.10"
+    },
+    "note": "Distances and F from vegan::betadisper; P-values from vegan::permutest on all 5039 nonidentity residual permutations of seven samples."
+  },
+  "cases": [
+    {
+      "id": "vegan-betadisper-centroid",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 3, 0, 5, 1, 0],
+              [9, 5, 1, 4, 0, 2],
+              [14, 2, 0, 7, 2, 1],
+              [3, 11, 4, 0, 6, 1],
+              [2, 9, 6, 1, 5, 0],
+              [4, 13, 3, 2, 8, 2],
+              [1, 8, 5, 0, 4, 3],
+              [0, 2, 10, 3, 1, 9],
+              [1, 1, 12, 5, 0, 7],
+              [2, 0, 9, 2, 2, 11],
+              [0, 3, 14, 4, 1, 8],
+              [1, 1, 8, 6, 0, 12]
+            ],
+            "samples": ["a01", "a02", "a03", "a04", "a05", "a06", "a07", "a08", "a09", "a10", "a11", "a12"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6"]
+          }
+        },
+        {
+          "id": "d",
+          "op": "distance",
+          "args": {
+            "x": "@c",
+            "method": "bray_curtis"
+          }
+        },
+        {
+          "id": "r",
+          "op": "permdisp",
+          "args": {
+            "x": "@d",
+            "groups": ["north", "north", "north", "mid", "mid", "mid", "mid", "south", "south", "south", "south", "south"],
+            "centre": "centroid",
+            "permutations": 9999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.distances.distance",
+          "value": [0.078801161119456439, 0.18101835048990317, 0.14582588937527965, 0.074825175293906754, 0.12004532147432292, 0.17650936533377692, 0.16250241647138353, 0.081735827436490618, 0.11846907385083252, 0.16211051606314039, 0.14572910494008701, 0.14114434456970476],
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "eigenvectors from different LAPACK drivers"
+        },
+        {
+          "path": "r.group_means.mean",
+          "value": [0.13521513366154642, 0.13347056964334753, 0.12983777337205105],
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "eigenvectors from different LAPACK drivers"
+        },
+        {
+          "path": "r.statistic",
+          "value": 0.01768011568782691,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "lm/anova QR fit; eigenvectors from different LAPACK drivers"
+        }
+      ],
+      "operation": "permdisp"
+    },
+    {
+      "id": "vegan-betadisper-median",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 3, 0, 5, 1, 0],
+              [9, 5, 1, 4, 0, 2],
+              [14, 2, 0, 7, 2, 1],
+              [3, 11, 4, 0, 6, 1],
+              [2, 9, 6, 1, 5, 0],
+              [4, 13, 3, 2, 8, 2],
+              [1, 8, 5, 0, 4, 3],
+              [0, 2, 10, 3, 1, 9],
+              [1, 1, 12, 5, 0, 7],
+              [2, 0, 9, 2, 2, 11],
+              [0, 3, 14, 4, 1, 8],
+              [1, 1, 8, 6, 0, 12]
+            ],
+            "samples": ["a01", "a02", "a03", "a04", "a05", "a06", "a07", "a08", "a09", "a10", "a11", "a12"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6"]
+          }
+        },
+        {
+          "id": "d",
+          "op": "distance",
+          "args": {
+            "x": "@c",
+            "method": "bray_curtis"
+          }
+        },
+        {
+          "id": "r",
+          "op": "permdisp",
+          "args": {
+            "x": "@d",
+            "groups": ["north", "north", "north", "mid", "mid", "mid", "mid", "south", "south", "south", "south", "south"],
+            "centre": "median",
+            "permutations": 9999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.distances.distance",
+          "value": [0, 0.21850351522895001, 0.14689301758757559, 0, 0.1210894348634033, 0.17549801512353938, 0.18515491362829439, 0.071245143860622764, 0.11651660911194033, 0.17442558746126868, 0.12661515622160072, 0.15554958818575285],
+          "rtol": 0,
+          "atol": 1.5089514522809682e-06,
+          "reason": "vegan optim BFGS median: tolerance = vegan's own gap to a converged Weiszfeld median (measured in R) + 1e-10"
+        },
+        {
+          "path": "r.group_means.mean",
+          "value": [0.1217988442721752, 0.12043559090380927, 0.12887041696823706],
+          "rtol": 0,
+          "atol": 3.460430189811652e-07,
+          "reason": "vegan optim BFGS median: tolerance = vegan's own gap to a converged Weiszfeld median (measured in R) + 1e-10"
+        },
+        {
+          "path": "r.statistic",
+          "value": 0.015589644636770254,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.5003741540193587e-07,
+          "reason": "vegan optim BFGS median: tolerance = vegan's own gap to a converged Weiszfeld median (measured in R) + 1e-10"
+        },
+        {
+          "path": "r.distances.distance",
+          "value": [0, 0.2185030442065547, 0.14689452643902787, 0, 0.12109003013629455, 0.17549776949798651, 0.18515501274863658, 0.071244974618265053, 0.11651664064341595, 0.17442594575036621, 0.12661480770874753, 0.15554944770795734],
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Weiszfeld (Vardi-Zhang) spatial median in R iterated to 1e-14 on vegan's PCoA axes"
+        },
+        {
+          "path": "r.statistic",
+          "value": 0.015588694599354852,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "F on the converged-median distances"
+        }
+      ],
+      "operation": "permdisp"
+    },
+    {
+      "id": "betadisper-centroid-complete",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [10, 2, 0, 3, 1],
+              [8, 4, 1, 2, 0],
+              [11, 1, 2, 5, 2],
+              [3, 9, 4, 0, 5],
+              [2, 7, 7, 1, 3],
+              [4, 10, 2, 2, 6],
+              [1, 6, 5, 0, 7]
+            ],
+            "samples": ["b1", "b2", "b3", "b4", "b5", "b6", "b7"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5"]
+          }
+        },
+        {
+          "id": "d",
+          "op": "distance",
+          "args": {
+            "x": "@c",
+            "method": "bray_curtis"
+          }
+        },
+        {
+          "id": "r",
+          "op": "permdisp",
+          "args": {
+            "x": "@d",
+            "groups": ["x", "y", "x", "y", "y", "x", "y"],
+            "centre": "centroid",
+            "permutations": 9999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.distances.distance",
+          "value": [0.21482564783534766, 0.42753822053002599, 0.17998587426505133, 0.16275927408668386, 0.16222566482919568, 0.34827776055843779, 0.23509269717820155],
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "eigenvectors from different LAPACK drivers"
+        },
+        {
+          "path": "r.group_means.mean",
+          "value": [0.2476964275529456, 0.24690396415602678],
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "eigenvectors from different LAPACK drivers"
+        },
+        {
+          "path": "r.statistic",
+          "value": 8.5712959020661545e-05,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "lm/anova QR fit; eigenvectors from different LAPACK drivers"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.97162698412698412,
+          "rtol": 1e-14,
+          "atol": 0,
+          "reason": "vegan::permutest, full-model residuals, all nonidentity row permutations plus observed F"
+        },
+        {
+          "path": "r.permutations",
+          "compare": "exact",
+          "value": 5039
+        },
+        {
+          "path": "r.exact",
+          "compare": "exact",
+          "value": true
+        }
+      ],
+      "operation": "permdisp"
+    },
+    {
+      "id": "betadisper-median-complete",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [10, 2, 0, 3, 1],
+              [8, 4, 1, 2, 0],
+              [11, 1, 2, 5, 2],
+              [3, 9, 4, 0, 5],
+              [2, 7, 7, 1, 3],
+              [4, 10, 2, 2, 6],
+              [1, 6, 5, 0, 7]
+            ],
+            "samples": ["b1", "b2", "b3", "b4", "b5", "b6", "b7"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5"]
+          }
+        },
+        {
+          "id": "d",
+          "op": "distance",
+          "args": {
+            "x": "@c",
+            "method": "bray_curtis"
+          }
+        },
+        {
+          "id": "r",
+          "op": "permdisp",
+          "args": {
+            "x": "@d",
+            "groups": ["x", "y", "x", "y", "y", "x", "y"],
+            "centre": "median",
+            "permutations": 9999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.distances.distance",
+          "value": [0.13814822990670397, 0.52031056878921933, 0.077366535738903355, 0.10734916330598622, 0.1298852479337762, 0.4679719344530156, 0.16290925536162057],
+          "rtol": 0,
+          "atol": 1.4485241717543922e-06,
+          "reason": "vegan optim BFGS median: tolerance = vegan's own gap to a converged Weiszfeld median (measured in R) + 1e-10"
+        },
+        {
+          "path": "r.group_means.mean",
+          "value": [0.22782890003287432, 0.23011355884765058],
+          "rtol": 0,
+          "atol": 2.0652751370724531e-09,
+          "reason": "vegan optim BFGS median: tolerance = vegan's own gap to a converged Weiszfeld median (measured in R) + 1e-10"
+        },
+        {
+          "path": "r.statistic",
+          "value": 0.00022126849549116789,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 6.0041230984957984e-10,
+          "reason": "vegan optim BFGS median: tolerance = vegan's own gap to a converged Weiszfeld median (measured in R) + 1e-10"
+        },
+        {
+          "path": "r.distances.distance",
+          "value": [0.13814912208544983, 0.52031081018375547, 0.077365087314731601, 0.10735000096971448, 0.12988427148243148, 0.46797249423932652, 0.16290916061580149],
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "Weiszfeld (Vardi-Zhang) spatial median in R iterated to 1e-14 on vegan's PCoA axes"
+        },
+        {
+          "path": "r.statistic",
+          "value": 0.00022126789507885804,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "F on the converged-median distances"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.97162698412698412,
+          "rtol": 1e-14,
+          "atol": 0,
+          "reason": "vegan::permutest, full-model residuals, all nonidentity row permutations plus observed F"
+        },
+        {
+          "path": "r.permutations",
+          "compare": "exact",
+          "value": 5039
+        },
+        {
+          "path": "r.exact",
+          "compare": "exact",
+          "value": true
+        }
+      ],
+      "operation": "permdisp"
+    }
+  ],
+  "operation": "permdisp"
+}

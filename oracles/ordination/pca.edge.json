@@ -1,0 +1,305 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "pca",
+ "cases": [
+  {
+   "id": "pca-nan",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        2.0
+       ],
+       [
+        null,
+        3.0
+       ],
+       [
+        2.0,
+        5.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "covariance"
+     }
+    }
+   ],
+   "raises": "missing_values"
+  },
+  {
+   "id": "pca-constant-correlation",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "a": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+       ],
+       "b": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+       ],
+       "c": [
+        5.0,
+        5.0,
+        5.0,
+        5.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "correlation"
+     }
+    }
+   ],
+   "raises": "constant_columns"
+  },
+  {
+   "id": "pca-all-zero-column-correlation",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "a": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+       ],
+       "b": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+       ],
+       "z": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "correlation"
+     }
+    }
+   ],
+   "raises": "constant_columns"
+  },
+  {
+   "id": "pca-raw-counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        1,
+        4,
+        2
+       ],
+       [
+        0,
+        2,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@c",
+      "matrix": "covariance"
+     }
+    }
+   ],
+   "raises": "raw_counts"
+  },
+  {
+   "id": "pca-one-sample",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        2.0,
+        3.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "covariance"
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "pca-n-much-less-than-p-too-many-axes",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        0.0,
+        2.0,
+        5.0,
+        1.0
+       ],
+       [
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0
+       ],
+       [
+        2.0,
+        1.0,
+        0.0,
+        4.0,
+        6.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "dimensions": 3,
+      "matrix": "covariance"
+     }
+    }
+   ],
+   "raises": "insufficient_rank"
+  },
+  {
+   "id": "pca-tied-eigenvalues-cutoff",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0
+       ],
+       [
+        -1.0,
+        0.0
+       ],
+       [
+        0.0,
+        -1.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "dimensions": 1,
+      "matrix": "covariance"
+     }
+    }
+   ],
+   "raises": "nonidentifiable_axes"
+  },
+  {
+   "id": "pca-all-constant",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        2.0
+       ],
+       [
+        1.0,
+        2.0
+       ],
+       [
+        1.0,
+        2.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "covariance"
+     }
+    }
+   ],
+   "raises": "no_variation"
+  }
+ ]
+}

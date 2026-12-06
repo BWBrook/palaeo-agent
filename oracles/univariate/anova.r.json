@@ -1,0 +1,135 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/univariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {},
+    "note": "stats::aov, TukeyHSD (interval quantile re-solved tightly), bartlett.test, Brown-Forsythe Levene in base R, shapiro.test"
+  },
+  "cases": [
+    {
+      "id": "aov-tukey",
+      "steps": [
+        {
+          "id": "r",
+          "op": "anova",
+          "args": {
+            "x": [10.470000000000001, 11.1, 9.4199999999999999, 8.0099999999999998, 10.050000000000001, 12.609999999999999, 11.16, 13.449999999999999, 9.9600000000000009, 14.289999999999999, 12.539999999999999, 10.58, 11.949999999999999, 12.42, 10.449999999999999, 11.59, 15.09, 10.48, 13.35, 12.609999999999999, 10.1, 11.859999999999999, 12.68, 14.43, 12.869999999999999, 14.630000000000001],
+            "groups": ["d", "d", "d", "d", "d", "a", "a", "a", "a", "a", "a", "a", "c", "c", "c", "c", "c", "c", "b", "b", "b", "b", "b", "b", "b", "b"],
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 4.262072051592984,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "sums of squares; double precision"
+        },
+        {
+          "path": "r.df",
+          "value": [3, 22],
+          "rtol": 0,
+          "atol": 0,
+          "reason": "integers",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.016210057023978403,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pf() against scipy"
+        },
+        {
+          "path": "r.sums_of_squares.between",
+          "value": 28.790311584249075,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "double precision"
+        },
+        {
+          "path": "r.sums_of_squares.within",
+          "value": 49.536692261904726,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "double precision"
+        },
+        {
+          "path": "r.mean_square_error",
+          "value": 2.2516678300865784,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "double precision"
+        },
+        {
+          "path": "r.tukey.diff",
+          "value": [0.7319642857142874, -0.087619047619046597, -2.2742857142857105, -0.819583333333334, -3.0062499999999979, -2.1866666666666639],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-14,
+          "reason": "TukeyHSD; double precision"
+        },
+        {
+          "path": "r.tukey.p_adjusted",
+          "value": [0.78253654763799907, 0.99957279357680862, 0.073591941955425177, 0.74457797568066697, 0.0097906850517369692, 0.10519488557936385],
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "R ptukey (16-point Legendre quadrature, ?Tukey) against scipy studentized_range; measured agreement ~1e-10"
+        },
+        {
+          "path": "r.tukey.lower",
+          "value": [-1.4245581457494887, -2.4058110052788404, -4.7141123303960129, -3.0699110174861945, -5.3816898856183384, -4.7097876715609175],
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "TukeyHSD form with the quantile re-solved by uniroot on ptukey to 1e-14 (?Tukey: qtukey accurate to the 4th decimal)"
+        },
+        {
+          "path": "r.tukey.upper",
+          "value": [2.8884867171780599, 2.2305729100407437, 0.16554090182458436, 1.4307443508195266, -0.6308101143816609, 0.33645433822758575],
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "TukeyHSD form with the quantile re-solved by uniroot on ptukey to 1e-14 (?Tukey: qtukey accurate to the 4th decimal)"
+        },
+        {
+          "path": "r.checks.levene.statistic",
+          "value": 0.19367984821500595,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "anova(lm(|x - group median| ~ g)); double precision"
+        },
+        {
+          "path": "r.checks.levene.p_value",
+          "value": 0.89956968061691078,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pf() against scipy"
+        },
+        {
+          "path": "r.checks.bartlett.statistic",
+          "value": 0.59001501118333766,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "same closed form"
+        },
+        {
+          "path": "r.checks.bartlett.p_value",
+          "value": 0.89871435575696179,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pchisq() against scipy"
+        },
+        {
+          "path": "r.checks.residual_normality.W",
+          "value": 0.98723517371291891,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "both use Royston's AS R94 algorithm; SciPy 1.17 and 1.18 differ from each other at about 1e-10"
+        }
+      ],
+      "operation": "anova"
+    }
+  ],
+  "operation": "anova"
+}

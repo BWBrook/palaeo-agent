@@ -1,0 +1,518 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/univariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "smatr": "3.5.2"
+    },
+    "note": "smatr 3.5.2 slope.com and elev.com evaluated with b.com.est's stopping rule tightened from 1e-6 to 1e-13 and com.ci's uniroot tolerance from 1e-4 to 1e-13 (the same equations, converged); each case is also checked against stock sma(y ~ x * g) to 1e-4 in the common slope and LR, and sma(y ~ x + g, type = 'elevation') to 1e-3 relative in the Wald statistic. Per-group slopes from sma()$groupsummary."
+  },
+  "cases": [
+    {
+      "id": "smatr-sma-log10-error",
+      "steps": [
+        {
+          "id": "r",
+          "op": "rma_groups",
+          "args": {
+            "x": [38.390000000000001, 4.9299999999999997, 5.7999999999999998, 6.0700000000000003, 31.620000000000001, 5.3600000000000003, 9.9900000000000002, 3.6299999999999999, 34.479999999999997, 33.460000000000001, 15, 9.2200000000000006, 12.4, 5.8099999999999996, 3.4500000000000002, 5.4400000000000004, 39.159999999999997, 25.710000000000001, 11.15, 6.3099999999999996, 9.8800000000000008, 4.1200000000000001, 30.09, 7.4500000000000002, 5.6600000000000001, 13.76, 9.3300000000000001, 32.979999999999997],
+            "y": [37.100000000000001, 5.5199999999999996, 6.9800000000000004, 7.1100000000000003, 28.059999999999999, 6.0300000000000002, 10.31, 4.0800000000000001, 36.609999999999999, 38.859999999999999, 20.960000000000001, 12.27, 18.16, 9.3900000000000006, 5.0800000000000001, 9, 64.019999999999996, 34.93, 14.26, 10.44, 13.51, 4.2300000000000004, 43.219999999999999, 10.07, 8.7200000000000006, 19.609999999999999, 13.75, 57.700000000000003],
+            "groups": ["a", "a", "a", "a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c", "c", "c", "c"],
+            "method": "rma",
+            "transform": "log10",
+            "missing": "error",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.groups.slope",
+          "value": [0.91988588176560815, 0.94580694088534578, 1.1454930037500943],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.groups.slope_lower",
+          "value": [0.86591938432276794, 0.8495383664502788, 1.0036222745051531],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.groups.slope_upper",
+          "value": [0.97721572099173204, 1.052984544023241, 1.3074183933266981],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.slope_test.statistic",
+          "value": 7.1036743526887571,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 0.028671915872038101,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.common_slope.estimate",
+          "value": 0.93678368123722688,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.common_slope.variance",
+          "value": 0.00044494732152975389,
+          "rtol": 1e-08,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.common_slope.interval",
+          "value": [0.89215800400652856, 0.99737790989908826],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.statistic",
+          "value": 63.863226673824876,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.p_value",
+          "value": 1.354472090042691e-14,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.elevation_test.common_elevation",
+          "value": 0.12996644774978627,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.interval",
+          "value": [0.084826848359977891, 0.17510604713959466],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation",
+          "value": [0.094614832946721017, 0.22760033220120202, 0.214449274944713],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation_lower",
+          "value": [0.03915077411754838, 0.16708830860843876, 0.12180590719618803],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation_upper",
+          "value": [0.15007889177589365, 0.28811235579396527, 0.30709264269323799],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        }
+      ],
+      "operation": "rma_groups"
+    },
+    {
+      "id": "smatr-ma-log10-drop",
+      "steps": [
+        {
+          "id": "r",
+          "op": "rma_groups",
+          "args": {
+            "x": [38.390000000000001, 4.9299999999999997, 5.7999999999999998, null, 31.620000000000001, 5.3600000000000003, 9.9900000000000002, 3.6299999999999999, 34.479999999999997, 33.460000000000001, 15, 9.2200000000000006, 12.4, 5.8099999999999996, null, 5.4400000000000004, 39.159999999999997, 25.710000000000001, 11.15, 6.3099999999999996, 9.8800000000000008, 4.1200000000000001, 30.09, 7.4500000000000002, 5.6600000000000001, 13.76, 9.3300000000000001, 32.979999999999997],
+            "y": [37.100000000000001, 5.5199999999999996, 6.9800000000000004, 7.1100000000000003, 28.059999999999999, 6.0300000000000002, 10.31, 4.0800000000000001, 36.609999999999999, 38.859999999999999, 20.960000000000001, 12.27, 18.16, 9.3900000000000006, 5.0800000000000001, 9, 64.019999999999996, 34.93, 14.26, 10.44, 13.51, 4.2300000000000004, 43.219999999999999, 10.07, 8.7200000000000006, 19.609999999999999, 13.75, 57.700000000000003],
+            "groups": ["a", "a", "a", "a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c", "c", "c", "c"],
+            "method": "major_axis",
+            "transform": "log10",
+            "missing": "drop_pairs",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.groups.slope",
+          "value": [0.92355941273080888, 0.93094700831737398, 1.1468745384861774],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.groups.slope_lower",
+          "value": [0.86420836681309887, 0.81198722653133493, 1.0036866951131791],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.groups.slope_upper",
+          "value": [0.9866427118460579, 1.0659224194927179, 1.3137316942459614],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.slope_test.statistic",
+          "value": 6.7978448808086425,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 0.033409251030002918,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.common_slope.estimate",
+          "value": 0.93679754988517616,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.common_slope.variance",
+          "value": 0.000516202628519187,
+          "rtol": 1e-08,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.common_slope.interval",
+          "value": [0.88805557741822572, 1.0065538895283193],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.statistic",
+          "value": 58.991688975656871,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.p_value",
+          "value": 1.5487611193520934e-13,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.elevation_test.common_elevation",
+          "value": 0.12526435012648246,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.interval",
+          "value": [0.075325857093694437, 0.17520284315927048],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation",
+          "value": [0.091653280833835504, 0.2301406029701083, 0.21443481722632129],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation_lower",
+          "value": [0.028312388594584487, 0.16110378311405321, 0.11932468458699583],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation_upper",
+          "value": [0.15499417307308652, 0.29917742282616339, 0.30954494986564673],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        }
+      ],
+      "operation": "rma_groups"
+    },
+    {
+      "id": "smatr-sma-none-drop",
+      "steps": [
+        {
+          "id": "r",
+          "op": "rma_groups",
+          "args": {
+            "x": [38.390000000000001, 4.9299999999999997, 5.7999999999999998, null, 31.620000000000001, 5.3600000000000003, 9.9900000000000002, 3.6299999999999999, 34.479999999999997, 33.460000000000001, 15, 9.2200000000000006, 12.4, 5.8099999999999996, null, 5.4400000000000004, 39.159999999999997, 25.710000000000001, 11.15, 6.3099999999999996, 9.8800000000000008, 4.1200000000000001, 30.09, 7.4500000000000002, 5.6600000000000001, 13.76, 9.3300000000000001, 32.979999999999997],
+            "y": [37.100000000000001, 5.5199999999999996, 6.9800000000000004, 7.1100000000000003, 28.059999999999999, 6.0300000000000002, 10.31, 4.0800000000000001, 36.609999999999999, 38.859999999999999, 20.960000000000001, 12.27, 18.16, 9.3900000000000006, 5.0800000000000001, 9, 64.019999999999996, 34.93, 14.26, 10.44, 13.51, 4.2300000000000004, 43.219999999999999, 10.07, 8.7200000000000006, 19.609999999999999, 13.75, 57.700000000000003],
+            "groups": ["a", "a", "a", "a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c", "c", "c", "c"],
+            "method": "rma",
+            "transform": "none",
+            "missing": "drop_pairs",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.groups.slope",
+          "value": [0.95684224958315767, 1.4614703731006438, 1.6978512750691477],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.groups.slope_lower",
+          "value": [0.85838689913100752, 1.2078132980390415, 1.4729840736163409],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.groups.slope_upper",
+          "value": [1.0665902421323261, 1.7683988534641, 1.9570469252777329],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.slope_test.statistic",
+          "value": 19.372711322226436,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 6.2125398373802376e-05,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.common_slope.estimate",
+          "value": 1.540057921189586,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.common_slope.variance",
+          "value": 0.0064137291755179725,
+          "rtol": 1e-08,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.common_slope.interval",
+          "value": [1.2499947609365589, 1.7453692628534918],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.statistic",
+          "value": 5.5240589732817496,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.p_value",
+          "value": 0.063163448816720313,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.elevation_test.common_elevation",
+          "value": -1.3898317581870512,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.interval",
+          "value": [-4.33613701133907, 1.5564734949649675],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation",
+          "value": [-8.9982216279553029, -1.9755879381887631, -0.4540450916430494],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation_lower",
+          "value": [-18.090960562040081, -6.5386178995865976, -4.4774033458055991],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation_upper",
+          "value": [0.094517306129473511, 2.5874420232090714, 3.5693131625195003],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        }
+      ],
+      "operation": "rma_groups"
+    },
+    {
+      "id": "smatr-ma-none-error",
+      "steps": [
+        {
+          "id": "r",
+          "op": "rma_groups",
+          "args": {
+            "x": [38.390000000000001, 4.9299999999999997, 5.7999999999999998, 6.0700000000000003, 31.620000000000001, 5.3600000000000003, 9.9900000000000002, 3.6299999999999999, 34.479999999999997, 33.460000000000001, 15, 9.2200000000000006, 12.4, 5.8099999999999996, 3.4500000000000002, 5.4400000000000004, 39.159999999999997, 25.710000000000001, 11.15, 6.3099999999999996, 9.8800000000000008, 4.1200000000000001, 30.09, 7.4500000000000002, 5.6600000000000001, 13.76, 9.3300000000000001, 32.979999999999997],
+            "y": [37.100000000000001, 5.5199999999999996, 6.9800000000000004, 7.1100000000000003, 28.059999999999999, 6.0300000000000002, 10.31, 4.0800000000000001, 36.609999999999999, 38.859999999999999, 20.960000000000001, 12.27, 18.16, 9.3900000000000006, 5.0800000000000001, 9, 64.019999999999996, 34.93, 14.26, 10.44, 13.51, 4.2300000000000004, 43.219999999999999, 10.07, 8.7200000000000006, 19.609999999999999, 13.75, 57.700000000000003],
+            "groups": ["a", "a", "a", "a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c", "c", "c", "c"],
+            "method": "major_axis",
+            "transform": "none",
+            "missing": "error",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.groups.slope",
+          "value": [0.95378342186597975, 1.4694224430684015, 1.7063750186012019],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.groups.slope_lower",
+          "value": [0.86630295637652921, 1.2406410068493281, 1.4836121704929566],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.groups.slope_upper",
+          "value": [1.0496400945584576, 1.7600580208738892, 1.9828750875924721],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr groupsummary; summation order"
+        },
+        {
+          "path": "r.slope_test.statistic",
+          "value": 21.712413699715135,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 1.9284539411135171e-05,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.common_slope.estimate",
+          "value": 1.5587774748068788,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.common_slope.variance",
+          "value": 0.0061666543192969575,
+          "rtol": 1e-08,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.common_slope.interval",
+          "value": [1.2847967169145946, 1.7575205255760704],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.statistic",
+          "value": 5.2858238730380318,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.p_value",
+          "value": 0.071153772325524112,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.elevation_test.common_elevation",
+          "value": -1.6980749806502089,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.elevation_test.interval",
+          "value": [-4.5010075532543663, 1.1048575919539487],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation",
+          "value": [-8.5388573767956544, -2.101573074088865, -0.71909057142189425],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation_lower",
+          "value": [-16.695973967197432, -6.2109311128444684, -4.6382351391974996],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        },
+        {
+          "path": "r.groups.elevation_upper",
+          "value": [-0.38174078639387865, 2.0077849646667385, 3.2000539963537107],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr internals with convergence tightened to 1e-13; summation order"
+        }
+      ],
+      "operation": "rma_groups"
+    }
+  ],
+  "operation": "rma_groups"
+}

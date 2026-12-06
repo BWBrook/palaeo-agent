@@ -1,0 +1,1231 @@
+{
+ "class": "exact",
+ "source": {
+  "kind": "hand-computed closed forms",
+  "note": "Squared-chord distances on proportions: (1/2,1/2) vs (1,0) gives 2 - sqrt(2); disjoint compositions give 2; (1/2,1/2,0,0) vs (0,1/2,1/2,0) gives 1; a fossil-only taxon with share s adds s to every distance. Predictions are means of the qualifying (d <= cutoff) analogues among the k nearest; inverse-distance weights 1/max(d, 1e-6). sd = sample SD of the analogues' values. None of these values came from palaeokit."
+ },
+ "operation": "mat",
+ "cases": [
+  {
+   "id": "mat-k1-cutoff1-loo",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "samples": [
+       "T1",
+       "T2",
+       "T3",
+       "T4"
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 1,
+      "cutoff": 1.0,
+      "weighting": "mean",
+      "validation": "loo"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.training.predicted_cv",
+     "value": [
+      20.0,
+      10.0,
+      40.0,
+      30.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.training.fitted",
+     "value": [
+      20.0,
+      10.0,
+      40.0,
+      30.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.training.min_distance",
+     "value": [
+      0.5857864376269049,
+      0.5857864376269049,
+      0.5857864376269049,
+      0.5857864376269049
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.training.n_analogues",
+     "value": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.performance.rmse",
+     "value": [
+      10.0,
+      10.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.performance.average_bias",
+     "value": [
+      0.0,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    }
+   ]
+  },
+  {
+   "id": "mat-cutoff-excludes-all-training-analogues",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "samples": [
+       "T1",
+       "T2",
+       "T3",
+       "T4"
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "fossil",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        5
+       ],
+       [
+        1,
+        1,
+        0,
+        0,
+        2
+       ]
+      ],
+      "samples": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "taxa": [
+       "b",
+       "a",
+       "c",
+       "d",
+       "x"
+      ],
+      "positions": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 2,
+      "cutoff": 0.5,
+      "weighting": "mean",
+      "validation": "loo",
+      "fossil": "@fossil"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.training.predicted_cv",
+     "value": [
+      "nan",
+      "nan",
+      "nan",
+      "nan"
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.training.no_analogue",
+     "value": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.fossil.predicted",
+     "value": [
+      10.0,
+      "nan",
+      "nan",
+      "nan"
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.fossil.no_analogue",
+     "value": [
+      false,
+      true,
+      true,
+      true
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.performance.rmse",
+     "value": [
+      "nan",
+      "nan"
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.warnings",
+     "value": "no_analogue",
+     "compare": "contains_code"
+    }
+   ]
+  },
+  {
+   "id": "mat-cutoff-excludes-everything",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "samples": [
+       "T1",
+       "T2",
+       "T3",
+       "T4"
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "fossil",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        0,
+        2
+       ]
+      ],
+      "samples": [
+       "F2",
+       "F4"
+      ],
+      "taxa": [
+       "b",
+       "a",
+       "c",
+       "d",
+       "x"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 3,
+      "cutoff": 0.1,
+      "weighting": "inverse_distance",
+      "validation": "none",
+      "fossil": "@fossil"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.fossil.predicted",
+     "value": [
+      "nan",
+      "nan"
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.fossil.no_analogue",
+     "value": [
+      true,
+      true
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.fossil.min_distance",
+     "value": [
+      1.0,
+      0.5857864376269049
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.training.fitted",
+     "value": [
+      "nan",
+      "nan",
+      "nan",
+      "nan"
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.warnings",
+     "value": "no_analogue",
+     "compare": "contains_code"
+    }
+   ]
+  },
+  {
+   "id": "mat-k2-cutoff1.2-mean-fossil",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "samples": [
+       "T1",
+       "T2",
+       "T3",
+       "T4"
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "fossil",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        5
+       ],
+       [
+        1,
+        1,
+        0,
+        0,
+        2
+       ]
+      ],
+      "samples": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "taxa": [
+       "b",
+       "a",
+       "c",
+       "d",
+       "x"
+      ],
+      "positions": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 2,
+      "cutoff": 1.2,
+      "weighting": "mean",
+      "validation": "none",
+      "fossil": "@fossil"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.fossil.predicted",
+     "value": [
+      15.0,
+      20.0,
+      "nan",
+      15.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.fossil.min_distance",
+     "value": [
+      0.0,
+      1.0,
+      2.0,
+      0.5857864376269049
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.fossil.n_analogues",
+     "value": [
+      2,
+      2,
+      0,
+      2
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.fossil.analogue_sd",
+     "value": [
+      7.0710678118654755,
+      14.142135623730951,
+      "nan",
+      7.0710678118654755
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.fossil.unmatched_fraction",
+     "value": [
+      0.0,
+      0.0,
+      1.0,
+      0.5
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.fossil.no_shared_taxa",
+     "value": [
+      false,
+      false,
+      true,
+      false
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.fossil.position",
+     "value": [
+      10.0,
+      20.0,
+      30.0,
+      40.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.taxa.fossil_only",
+     "value": [
+      "x"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa.training_only",
+     "value": [],
+     "compare": "exact"
+    },
+    {
+     "path": "r.training.fitted",
+     "value": [
+      20.0,
+      10.0,
+      40.0,
+      30.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.warnings",
+     "value": "no_shared_taxa",
+     "compare": "contains_code"
+    }
+   ]
+  },
+  {
+   "id": "mat-k2-cutoff0.8-fossil-only-taxon-raises-distance",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "samples": [
+       "T1",
+       "T2",
+       "T3",
+       "T4"
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "fossil",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        5
+       ],
+       [
+        1,
+        1,
+        0,
+        0,
+        2
+       ]
+      ],
+      "samples": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "taxa": [
+       "b",
+       "a",
+       "c",
+       "d",
+       "x"
+      ],
+      "positions": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 2,
+      "cutoff": 0.8,
+      "weighting": "mean",
+      "validation": "loo",
+      "fossil": "@fossil"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.fossil.predicted",
+     "value": [
+      15.0,
+      "nan",
+      "nan",
+      10.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.fossil.n_analogues",
+     "value": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.fossil.no_analogue",
+     "value": [
+      false,
+      true,
+      true,
+      false
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "mat-k2-cutoff1.2-inverse-distance-fossil",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "samples": [
+       "T1",
+       "T2",
+       "T3",
+       "T4"
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "fossil",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        5
+       ],
+       [
+        1,
+        1,
+        0,
+        0,
+        2
+       ]
+      ],
+      "samples": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "taxa": [
+       "b",
+       "a",
+       "c",
+       "d",
+       "x"
+      ],
+      "positions": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 2,
+      "cutoff": 1.2,
+      "weighting": "inverse_distance",
+      "validation": "loo",
+      "fossil": "@fossil"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.fossil.predicted",
+     "value": [
+      10.00001707103867,
+      20.0,
+      "nan",
+      13.693980625181291
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    }
+   ]
+  },
+  {
+   "id": "mat-proportions-equal-counts",
+   "steps": [
+    {
+     "id": "train",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.5,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0.5,
+        0.5
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "samples": [
+       "T1",
+       "T2",
+       "T3",
+       "T4"
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "fossil",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        50,
+        50,
+        0,
+        0,
+        0
+       ],
+       [
+        50,
+        0,
+        50,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        100
+       ],
+       [
+        25,
+        25,
+        0,
+        0,
+        50
+       ]
+      ],
+      "samples": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ],
+      "taxa": [
+       "b",
+       "a",
+       "c",
+       "d",
+       "x"
+      ],
+      "basis": "percent"
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 2,
+      "cutoff": 1.2,
+      "weighting": "mean",
+      "validation": "loo",
+      "fossil": "@fossil"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.fossil.predicted",
+     "value": [
+      15.0,
+      20.0,
+      "nan",
+      15.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.training.predicted_cv",
+     "value": [
+      20.0,
+      10.0,
+      40.0,
+      30.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    }
+   ]
+  },
+  {
+   "id": "mat-environment-from-metadata",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "samples": [
+       "T1",
+       "T2",
+       "T3",
+       "T4"
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      "metadata": {
+       "temp": [
+        10.0,
+        20.0,
+        30.0,
+        40.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": "temp",
+      "k": 1,
+      "cutoff": 1.0,
+      "weighting": "mean",
+      "validation": "loo"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.training.predicted_cv",
+     "value": [
+      20.0,
+      10.0,
+      40.0,
+      30.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.environment",
+     "value": "temp",
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

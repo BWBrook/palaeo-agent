@@ -1,0 +1,292 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal or warning each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "indval",
+ "cases": [
+  {
+   "id": "indval-empty-taxon",
+   "operation": "indval",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "indval",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B"
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "empty_taxa"
+  },
+  {
+   "id": "indval-single-group",
+   "operation": "indval",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        5,
+        0,
+        2
+       ],
+       [
+        0,
+        4,
+        1
+       ],
+       [
+        0,
+        0,
+        2
+       ],
+       [
+        0,
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "indval",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "A",
+       "A"
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "insufficient_groups"
+  },
+  {
+   "id": "indval-permutation-budget",
+   "operation": "indval",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        5,
+        0,
+        2
+       ],
+       [
+        0,
+        4,
+        1
+       ],
+       [
+        0,
+        0,
+        2
+       ],
+       [
+        0,
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "indval",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "X",
+       "X",
+       "Y",
+       "Y",
+       "Y"
+      ],
+      "permutations": 10000001,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "resource_limit"
+  },
+  {
+   "id": "indval-distance-input",
+   "operation": "indval",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        5,
+        0,
+        2
+       ],
+       [
+        0,
+        4,
+        1
+       ],
+       [
+        0,
+        0,
+        2
+       ],
+       [
+        0,
+        6,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "indval",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "X",
+       "X",
+       "Y",
+       "Y",
+       "Y"
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "indval-ordered-positions-refuse",
+   "operation": "indval",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        5,
+        0,
+        2
+       ],
+       [
+        0,
+        4,
+        1
+       ],
+       [
+        0,
+        0,
+        2
+       ],
+       [
+        0,
+        6,
+        1
+       ]
+      ],
+      "positions": [
+       1.0,
+       2.0,
+       3.0,
+       4.0,
+       5.0
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "indval",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "X",
+       "X",
+       "Y",
+       "Y",
+       "Y"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "ordered_design"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "class": "edge",
+ "source": {
+  "note": "Refusals: a sample of one value, both samples constant, NaN/Inf, empty sample, bad options; strongly unequal variances under the Student test are warned"
+ },
+ "operation": "t_test",
+ "cases": [
+  {
+   "id": "sample-of-one",
+   "steps": [
+    {
+     "id": "r",
+     "op": "t_test",
+     "args": {
+      "x": [
+       1.0
+      ],
+      "y": [
+       2.0,
+       3.0,
+       4.0
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_observations"
+  },
+  {
+   "id": "both-constant",
+   "steps": [
+    {
+     "id": "r",
+     "op": "t_test",
+     "args": {
+      "x": [
+       2.0,
+       2.0,
+       2.0
+      ],
+      "y": [
+       2.0,
+       2.0
+      ]
+     }
+    }
+   ],
+   "raises": "zero_variance"
+  },
+  {
+   "id": "constant-equal-means",
+   "steps": [
+    {
+     "id": "r",
+     "op": "t_test",
+     "args": {
+      "x": [
+       5,
+       5,
+       5
+      ],
+      "y": [
+       5,
+       5,
+       5,
+       5
+      ]
+     }
+    }
+   ],
+   "raises": "zero_variance"
+  },
+  {
+   "id": "nan",
+   "steps": [
+    {
+     "id": "r",
+     "op": "t_test",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "nan",
+        3
+       ]
+      },
+      "y": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "inf",
+   "steps": [
+    {
+     "id": "r",
+     "op": "t_test",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": {
+       "$array": [
+        1,
+        "inf",
+        3
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "empty",
+   "steps": [
+    {
+     "id": "r",
+     "op": "t_test",
+     "args": {
+      "x": [],
+      "y": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_observations"
+  },
+  {
+   "id": "bad-alternative",
+   "steps": [
+    {
+     "id": "r",
+     "op": "t_test",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       4,
+       5,
+       6
+      ],
+      "alternative": "two.sided"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "student-unequal-variances-warned",
+   "steps": [
+    {
+     "id": "r",
+     "op": "t_test",
+     "args": {
+      "x": [
+       10.0,
+       10.1,
+       9.9,
+       10.05,
+       9.95,
+       10.02,
+       9.98,
+       10.01
+      ],
+      "y": [
+       2,
+       18,
+       5,
+       15,
+       9,
+       25,
+       -3,
+       11
+      ],
+      "variance": "student"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "value": "unequal_variances",
+     "compare": "contains_code"
+    }
+   ]
+  }
+ ]
+}

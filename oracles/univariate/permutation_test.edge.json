@@ -1,0 +1,116 @@
+{
+ "class": "edge",
+ "source": {
+  "note": "Refusals: all values tied, NaN, empty sample, bad options"
+ },
+ "operation": "permutation_test",
+ "cases": [
+  {
+   "id": "all-tied",
+   "steps": [
+    {
+     "id": "r",
+     "op": "permutation_test",
+     "args": {
+      "x": [
+       3,
+       3,
+       3
+      ],
+      "y": [
+       3,
+       3
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "all_tied"
+  },
+  {
+   "id": "nan",
+   "steps": [
+    {
+     "id": "r",
+     "op": "permutation_test",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "nan"
+       ]
+      },
+      "y": [
+       1,
+       2
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "empty",
+   "steps": [
+    {
+     "id": "r",
+     "op": "permutation_test",
+     "args": {
+      "x": [],
+      "y": [
+       1,
+       2
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "insufficient_observations"
+  },
+  {
+   "id": "bad-statistic",
+   "steps": [
+    {
+     "id": "r",
+     "op": "permutation_test",
+     "args": {
+      "x": [
+       1,
+       2
+      ],
+      "y": [
+       3,
+       4
+      ],
+      "statistic": "mean",
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "zero-permutations",
+   "steps": [
+    {
+     "id": "r",
+     "op": "permutation_test",
+     "args": {
+      "x": [
+       1,
+       2
+      ],
+      "y": [
+       3,
+       4
+      ],
+      "permutations": 0,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}

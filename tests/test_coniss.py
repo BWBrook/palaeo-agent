@@ -1,19 +1,23 @@
-"""CONISS: independent rounding and exact-oracle checks, the rioja 1.0-7 reference, retention, refusals, bundles."""
+"""CONISS: independent rounding and exact-oracle checks, the rioja 1.0-7 reference, retention, refusals, replay.
 
-from fractions import Fraction
+Ported from the 0.2 suite (the 0.2 suite's test_coniss.py). The bundle-tampering tests of 0.2 checked its
+saved-result validator, which palaeokit replaces with the generic manifest and replay checks below.
+"""
+
 import hashlib
 import json
 import math
-from pathlib import Path
 import struct
+import warnings
+from fractions import Fraction
+from pathlib import Path
 
+import numpy as np
 import pytest
 
-from palaeo_agent import AnalysisError, inspect_run, reproduce, run
-from palaeo_agent import coniss as module
-from palaeo_agent.coniss import _hierarchy, broken_stick, coordinates, integer_rows, nearest_double, retention
-from palaeo_agent.methods import table_files
-from bundle_helpers import rehash
+import palaeokit as pk
+from palaeokit import _coniss as module
+from palaeokit._coniss import _hierarchy, broken_stick, coordinates, integer_rows, nearest_double, retention
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = json.loads((ROOT / "references/r/coniss-reference.json").read_text())
@@ -174,14 +178,21 @@ def test_ward_identity_on_two_block_table(transform):
     assert_oracle_agrees(checked_coordinates(table_rows("two-block-30x8.dat"), transform))
 
 
-def test_reported_values_are_nearest_doubles_of_oracle(tmp_path):
+def two_block_counts(transform_rows=None):
+    values = table_rows("two-block-30x8.dat") if transform_rows is None else transform_rows
+    return pk.counts(values, samples=[f"s{i + 1}" for i in range(len(values))],
+                     taxa=[f"t{j + 1}" for j in range(len(values[0]))], positions=[10.0 * i for i in range(len(values))])
+
+
+@pytest.mark.parametrize("transform", ["relative_abundance", "hellinger"])
+def test_reported_values_are_nearest_doubles_of_oracle(transform):
     values = table_rows("two-block-30x8.dat")
-    records, stick = oracle(checked_coordinates(values, "hellinger"))
-    result = run(spec(write(tmp_path, values), transform="hellinger"), tmp_path / "runs")
-    saved = json.loads((Path(result["run_dir"]) / "results.json").read_text())
-    assert [m["cost"] for m in saved["merges"]] == [reference_round(r["cost"]) for r in records]
-    assert [m["cumulative"] for m in saved["merges"]] == [reference_round(r["cumulative"]) for r in records]
-    assert [b["expected"] for b in saved["broken_stick"]] == [reference_round(s["expected"]) for s in stick]
+    records, stick = oracle(checked_coordinates(values, transform))
+    result = pk.coniss(two_block_counts(), transform=transform)
+    assert result.merges["cost"].tolist() == [reference_round(r["cost"]) for r in records]
+    assert result.merges["cumulative"].tolist() == [reference_round(r["cumulative"]) for r in records]
+    assert result.broken_stick["expected"].tolist() == [reference_round(s["expected"]) for s in stick]
+    assert result.total_dispersion == reference_round(records[-1]["cumulative"])
 
 
 # rioja 1.0-7 reference on ordinary cases.
@@ -201,33 +212,34 @@ def test_matches_rioja(case):
     ids, taxa = [f"s{i + 1}" for i in range(n)], [f"t{j + 1}" for j in range(len(values[0]))]
     rows = coordinates(values, case["transform"], ids, taxa)
     assert rows == case["coordinates"]
-    record = module.zonation(values, transform=case["transform"], sample_ids=ids, taxon_ids=taxa,
-                             positions=[float(i) for i in range(n)])
-    flags = [w for w in record["warnings"] if w["code"].startswith("small_margin")]
-    assert flags == ([] if case["id"] != "public_tie" else
-                     [{"code": "small_margin_merge", "message": flags[0]["message"],
-                       "details": {"steps": [{"step": 1, "exact_tie": True}]}}])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        record = pk.coniss(pk.counts(values, samples=ids, taxa=taxa, positions=[float(i) for i in range(n)]),
+                           transform=case["transform"])
+    flags = [w for w in record.warnings if w.code.startswith("small_margin")]
+    assert [(w.code, w.details) for w in flags] == ([] if case["id"] != "public_tie" else
+                                                    [("small_margin_merge", {"steps": [{"step": 1, "exact_tie": True}]})])
     rtol = REFERENCE["rtol"]
-    cumulative = {m["boundary"]: m["cumulative"] for m in record["merges"]}
+    cumulative = dict(zip(record.merges["boundary"].tolist(), record.merges["cumulative"].tolist()))
     assert all(math.isclose(cumulative[b], h, rel_tol=rtol) for b, h in enumerate(reference["per_boundary"], start=1))
+    split_rank = dict(zip(record.boundaries["left_id"].tolist(), record.boundaries["split_rank"].tolist()))
     for k, partition in enumerate(reference["partitions"], start=1):
-        cuts = {b["boundary"] for b in record["boundaries"] if b["split_rank"] <= k - 1}
         labels, label = [], 1
         for i in range(n):
             labels.append(label)
-            label += (i + 1) in cuts
+            label += i + 1 < n and split_rank[ids[i]] <= k - 1
         assert labels == partition
-    stick, expected = record["broken_stick"], reference["bstick"]
-    assert [s["zones"] for s in stick[:-1]] == expected["groups"]
-    for s, gain, bs in zip(stick, expected["dispersion"], expected["expected"], strict=False):
-        assert math.isclose(s["gain"], gain, rel_tol=rtol) and math.isclose(s["expected"], bs, rel_tol=rtol)
-        assert s["exceeds"] == (gain > bs)
-    last = stick[-1]
-    assert math.isclose(last["gain"], reference["final_rank"]["gain"], rel_tol=rtol)
-    assert math.isclose(last["expected"], reference["final_rank"]["expected"], rel_tol=rtol)
+    stick, expected = record.broken_stick, reference["bstick"]
+    assert stick["zones"].tolist()[:-1] == expected["groups"]
+    for gain, bs, ours_gain, ours_bs, exceeds in zip(expected["dispersion"], expected["expected"], stick["gain"],
+                                                     stick["expected"], stick["exceeds"], strict=False):
+        assert math.isclose(ours_gain, gain, rel_tol=rtol) and math.isclose(ours_bs, bs, rel_tol=rtol)
+        assert bool(exceeds) == (gain > bs)
+    assert math.isclose(stick["gain"][-1], reference["final_rank"]["gain"], rel_tol=rtol)
+    assert math.isclose(stick["expected"][-1], reference["final_rank"]["expected"], rel_tol=rtol)
     if case["id"].startswith("two_block"):
-        costs = [m["cost"] for m in record["merges"]]
-        assert any(b < a for a, b in zip(costs, costs[1:])) and record["retention"]["later_exceedances"]
+        costs = record.merges["cost"].tolist()
+        assert any(b < a for a, b in zip(costs, costs[1:])) and record.retention["later_exceedances"]
 
 
 # Retention rule.
@@ -249,126 +261,117 @@ def test_consecutive_prefix_retention(pairs, zones, stopped, later):
                                                "stopped_at_rank": stopped, "later_exceedances": later}
 
 
-# Public interface, refusals and bundles.
+# Public interface and refusals.
 
-def write(tmp_path, values, positions=None, abundance=False):
-    lines = [".\t" + "\t".join(f"t{j + 1}" for j in range(len(values[0])))]
-    lines += [f"s{i + 1}\t" + "\t".join(repr(v) for v in row) for i, row in enumerate(values)]
-    (tmp_path / "x.dat").write_text("\n".join(lines) + "\n")
-    positions = [str(10 * i) for i in range(len(values))] if positions is None else positions
-    (tmp_path / "m.csv").write_text("sample_id,depth\n" + "".join(f"s{i + 1},{p}\n" for i, p in enumerate(positions)))
-    return tmp_path
-
-
-def spec(path, **changes):
-    return {"method": "coniss", "input": str(path / "x.dat"), "metadata": str(path / "m.csv"), "position_column": "depth",
-            "format": "past", "orientation": "samples_by_taxa", "value_type": "count", "transform": "hellinger",
-            "missing": "error", "empty_samples": "error", **changes}
+def table(values, positions=None, kind="counts"):
+    n = len(values)
+    positions = [10.0 * i for i in range(n)] if positions is None else positions
+    ids, taxa = [f"s{i + 1}" for i in range(n)], [f"t{j + 1}" for j in range(len(values[0]))]
+    if kind == "counts":
+        return pk.counts(values, samples=ids, taxa=taxa, positions=positions)
+    return pk.abundance(values, samples=ids, taxa=taxa, basis="quantity", positions=positions)
 
 
-def refusal(request, output):
-    with pytest.raises(AnalysisError) as caught:
-        run(request, output)
-    return caught.value
+@pytest.mark.parametrize("positions", [[0, 10, 5], [0, 10, 10], [0, math.nan, 20], [0, math.inf, 20]])
+def test_positions_must_be_strictly_monotonic_and_finite(positions):
+    with pytest.raises(pk.PalaeoError) as caught:
+        table([[1, 2], [3, 1], [2, 2]], positions)
+    assert caught.value.code == "order_mismatch"
 
 
-@pytest.mark.parametrize("positions", [["0", "10", "5"], ["0", "10", "10"], ["0", "nan", "20"], ["0", "inf", "20"],
-                                       ["0", "1_0", "20"]])
-def test_positions_must_strictly_increase(tmp_path, positions):
-    assert refusal(spec(write(tmp_path, [[1, 2], [3, 1], [2, 2]], positions)), tmp_path / "r").code == "order_mismatch"
+def test_decreasing_positions_label_but_do_not_change_the_hierarchy():
+    values = table_rows("two-block-30x8.dat")
+    up = pk.coniss(table(values), transform="hellinger")
+    down = pk.coniss(table(values, [1000.0 - 10 * i for i in range(len(values))]), transform="hellinger")
+    assert down.merges["cost"].tolist() == up.merges["cost"].tolist()
+    assert down.zones["size"].tolist() == up.zones["size"].tolist()
+    assert down.zones["first_position"][0] == 1000.0
 
 
-def test_insufficient_samples(tmp_path):
-    assert refusal(spec(write(tmp_path, [[1, 2], [3, 1]])), tmp_path / "r").code == "insufficient_samples"
+def test_missing_positions_are_refused():
+    with pytest.raises(pk.PalaeoError) as caught:
+        pk.coniss(pk.counts([[1, 2], [3, 1], [2, 2]]), transform="hellinger")
+    assert caught.value.code == "missing_positions"
 
 
-def test_resource_limit_before_computing(tmp_path, monkeypatch):
+def test_three_samples_is_the_minimum():
+    with pytest.raises(pk.PalaeoError) as caught:
+        pk.coniss(table([[1, 2], [3, 1]]), transform="hellinger")
+    assert caught.value.code == "insufficient_samples"
+    assert pk.coniss(table([[1, 2], [3, 1], [2, 2]]), transform="hellinger").n == 3
+
+
+def test_resource_limit_before_computing(monkeypatch):
     monkeypatch.setattr(module, "zonation", lambda *a, **k: pytest.fail("computed"))
-    error = refusal(spec(write(tmp_path, [[1, 1]] * 2001)), tmp_path / "r")
-    assert error.code == "resource_limit"
+    with pytest.raises(pk.PalaeoError) as caught:
+        pk.coniss(table([[1, 1]] * 2001), transform="hellinger")
+    assert caught.value.code == "resource_limit"
+    with pytest.raises(pk.PalaeoError) as caught:
+        pk.coniss(table([[1] * 200_000] * 3), transform="hellinger")
+    assert caught.value.code == "resource_limit"
 
 
 @pytest.mark.parametrize("values, transform", [
     ([[3, 1e-323], [1, 1], [2, 1]], "relative_abundance"),               # coordinate below 2^-1022
     ([[1, 1e-200], [1, 2e-200], [1, 3e-200]], "relative_abundance"),     # costs below 2^-1022
 ])
-def test_numerical_range_refusals(tmp_path, values, transform):
-    request = spec(write(tmp_path, values), value_type="abundance", transform=transform)
-    assert refusal(request, tmp_path / "r").code == "numerical_range"
+def test_numerical_range_refusals(values, transform):
+    with pytest.raises(pk.PalaeoError) as caught:
+        pk.coniss(table(values, kind="abundance"), transform=transform)
+    assert caught.value.code == "numerical_range"
 
 
-def test_dropped_level_is_recorded_and_order_checked_on_retained_rows(tmp_path):
-    path = write(tmp_path, [[1, 2], [0, 0], [3, 1], [2, 2]], ["0", "99", "10", "20"])
-    assert refusal(spec(path), tmp_path / "r").code == "empty_samples"
-    result = json.loads((Path(run(spec(path, empty_samples="drop"), tmp_path / "r")["run_dir"]) / "results.json").read_text())
-    assert result["excluded"] == [{"sample_id": "s2", "reason": "empty_sample"}]
-    assert result["positions"] == [0.0, 10.0, 20.0]
-    assert [(b["left_id"], b["right_id"]) for b in result["boundaries"]] == [("s1", "s3"), ("s3", "s4")]
+def test_empty_samples_are_refused_and_must_be_excluded_explicitly():
+    c = table([[1, 2], [0, 0], [3, 1], [2, 2]], [0, 99, 100, 120])
+    with pytest.raises(pk.PalaeoError) as caught:
+        pk.coniss(c, transform="hellinger")
+    assert caught.value.code == "empty_samples"
+    r = pk.coniss(pk.exclude(c, empty=True, reason="barren level"), transform="hellinger")
+    assert r.positions.tolist() == [0.0, 100.0, 120.0]
+    assert list(zip(r.boundaries["left_id"], r.boundaries["right_id"])) == [("s1", "s3"), ("s3", "s4")]
 
 
-def test_bundle_inspects_and_reproduces_exactly(tmp_path):
-    outcome = run(spec(write(tmp_path, table_rows("two-block-30x8.dat"))), tmp_path / "runs")
-    assert inspect_run(outcome["run_dir"])["status"] == "verified"
-    reproduced = reproduce(outcome["run_dir"], tmp_path / "again")
-    assert reproduced["status"] == "reproduced" and reproduced["tolerance"] == {"rtol": 0.0, "atol": 0.0}
-    assert outcome["summary"]["selected_zones"] >= 2
+def test_tied_merge_costs_break_to_the_lowest_index_and_warn():
+    r = pk.coniss(table([[1, 0], [0, 1], [1, 0]]), transform="relative_abundance")
+    assert r.merges["boundary"].tolist() == [1, 2] and r.merges["cost"].tolist() == [1.0, 1 / 3]
+    assert any(w.code == "small_margin_merge" for w in r.warnings)
 
 
-def _bump_cost(result):
-    result["merges"][4]["cost"] = math.nextafter(result["merges"][4]["cost"], math.inf)
+def test_occurrences_and_measurements_are_refused():
+    with pytest.raises(pk.PalaeoError) as caught:
+        pk.coniss(pk.occurrences(table([[1, 0], [0, 1], [1, 1]])), transform="hellinger")
+    assert caught.value.code == "wrong_kind"
 
 
-def _drop_margin_warning(result):
-    result["warnings"] = [w for w in result["warnings"] if w["code"] != "small_margin_merge"]
+def test_abundance_and_counts_give_identical_zonations():
+    values = table_rows("dirichlet-40x12.dat")
+    counted = pk.coniss(table(values), transform="relative_abundance")
+    weighed = pk.coniss(table(np.asarray(values, dtype=float) * 0.5, kind="abundance"), transform="relative_abundance")
+    assert counted.merges["cost"].tolist() == weighed.merges["cost"].tolist()
 
 
-@pytest.mark.parametrize("update", [
-    _bump_cost,
-    lambda r: r["boundaries"][0].update(split_rank=r["boundaries"][0]["split_rank"] + 1),
-    lambda r: r["retention"].update(selected_zones=r["retention"]["selected_zones"] + 1),
-    _drop_margin_warning,
-], ids=["cost_ulp", "split_rank", "selected_zones", "margin_warning"])
-def test_rehashed_tampering_with_refreshed_tables_fails(tmp_path, update):
-    rows = table_rows("two-block-30x8.dat") + [[5, 5, 5, 5, 5, 5, 5, 5]] * 3
-    run_dir = Path(run(spec(write(tmp_path, rows)), tmp_path / "runs")["run_dir"])
-    result = json.loads((run_dir / "results.json").read_text())
-    assert any(w["code"] == "small_margin_merge" for w in result["warnings"])
-    update(result)
-    (run_dir / "results.json").write_text(json.dumps(result, indent=2) + "\n")
-    rehash(run_dir, "results.json")
-    for name, data in table_files(result).items():
-        (run_dir / name).write_bytes(data)
-        rehash(run_dir, name)
-    with pytest.raises(AnalysisError) as caught:
-        inspect_run(run_dir)
-    assert caught.value.code == "invalid_bundle"
+def test_save_and_replay_reproduce_exactly(tmp_path):
+    result = pk.coniss(two_block_counts(), transform="hellinger")
+    bundle = pk.save(result, tmp_path / "bundle")
+    assert pk.inspect_bundle(bundle).intact
+    assert pk.replay(bundle, rtol=0.0, atol=0.0).ok
 
 
-def _ghost_exclusion(result):
-    result["excluded"].append({"sample_id": "ghost", "reason": "empty_sample"})
-
-
-def _duplicate_exclusion(result):
-    result["excluded"].append(dict(result["excluded"][0]))
-
-
-def _unmatched_warning_role(result):
-    result["warnings"].append({"code": "near_duplicate_labels", "message": "invented",
-                               "details": {"role": "banana", "groups": [["a", "A"]]}})
-
-
-@pytest.mark.parametrize("update", [_ghost_exclusion, _duplicate_exclusion, _unmatched_warning_role],
-                         ids=["ghost_exclusion", "duplicate_exclusion", "warning_role"])
-def test_rehashed_record_inventions_fail(tmp_path, update):
-    path = write(tmp_path, [[1, 2], [0, 0], [3, 1], [2, 2]])
-    run_dir = Path(run(spec(path, empty_samples="drop"), tmp_path / "runs")["run_dir"])
-    result = json.loads((run_dir / "results.json").read_text())
-    update(result)
-    (run_dir / "results.json").write_text(json.dumps(result, indent=2) + "\n")
-    rehash(run_dir, "results.json")
-    for name, data in table_files(result).items():
-        (run_dir / name).write_bytes(data)
-        rehash(run_dir, name)
-    with pytest.raises(AnalysisError) as caught:
-        inspect_run(run_dir)
-    assert caught.value.code == "invalid_bundle"
+def test_diagram_draws_from_the_result_alone():
+    matplotlib = pytest.importorskip("matplotlib")
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    result = pk.coniss(two_block_counts(), transform="hellinger")
+    fig, axes = result.plot(min_percent=2.0)
+    assert len(axes) >= 2
+    fig2, axes2 = result.plot(style="bars", zones=4)
+    fig3, existing = plt.subplots(1, len(axes))
+    supplied, panels = result.plot(ax=existing, min_percent=2.0)
+    assert supplied is fig3 and panels == list(existing)
+    assert all(a.has_data() and a.get_ylim() == axes[0].get_ylim() for a in panels)
+    with pytest.raises(pk.PalaeoError) as caught:
+        result.plot(ax=existing[:-1], min_percent=2.0)
+    assert caught.value.code == "invalid_axes"
+    plt.close(fig)
+    plt.close(fig2)
+    plt.close(fig3)

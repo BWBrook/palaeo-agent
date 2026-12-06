@@ -1,0 +1,16 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs and the refusal each must produce",
+  "note": "Empty samples, float64 row-sum overflow and sub-normal weights, negative and missing values, an unknown method, a single sample, the matrix memory guard"
+ },
+ "operation": "distance",
+ "pytest": [
+  "tests/test_kernel_community.py::test_empty_sample_policy_preserves_omissions",
+  "tests/test_kernel_community.py::test_abundance_range_is_refused",
+  "tests/test_kernel_community.py::test_native_positive_weights_may_not_underflow_or_overflow",
+  "tests/test_kernel_community.py::test_distance_refuses_negative_and_missing_values",
+  "tests/test_kernel_community.py::test_positive_rank_and_sample_count_requirements",
+  "tests/test_kernel_community.py::test_pairwise_memory_guard_precedes_allocation"
+ ]
+}

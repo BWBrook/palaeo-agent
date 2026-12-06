@@ -8,7 +8,7 @@ analyses against actual, versioned PAST outputs. The complete public PAST 5
 corpus has not yet been enumerated or acquired. Barry supplied the version 5.4
 manual and original 2001 case-study ZIP; the legacy corpus was archived under
 his explicit authorisation, then removed from the published history; see `THIRD_PARTY.md`. The
-[31 October validation tranche](validation-tranche-3-results.md) compared
+31 October validation tranche (`references/past/`) compared
 native PAST 5.4 outputs for declared community and RMA cases on Llanvirn and
 Dielasma. This covers two legacy datasets, not the complete current corpus.
 
@@ -24,6 +24,11 @@ The [legacy inventory](../benchmarks/past/legacy-cases.json) maps all fourteen
 captured cases to the seventeen acquired datasets. The original pages are at the
 [online index](https://palaeo-electronica.org/2001_1/past/pastprog/doc1.html);
 they are not redistributed here.
+
+`palaeokit` recomputes every captured PAST 5.4 value in `tests/test_past_captures.py`
+(`scripts/compare_past_captures.py` prints the comparison table), and the oracle cases of class
+`past` in `oracles/` cite the same captures. Differences from PAST 5.4 that are intended are listed
+per operation in [conventions.md](conventions.md).
 
 ## What a comparison means
 

@@ -1,0 +1,354 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/univariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {},
+    "note": "stats::t.test, shapiro.test and var.test"
+  },
+  "cases": [
+    {
+      "id": "t.test-welch-two_sided",
+      "steps": [
+        {
+          "id": "r",
+          "op": "t_test",
+          "args": {
+            "x": [12.460000000000001, 9.8599999999999994, 12.359999999999999, 10.210000000000001, 9.5600000000000005, 10.76, 9.2400000000000002, 7.8200000000000003, 7.1799999999999997, 8.9199999999999999, 5.9400000000000004, 10.19],
+            "y": [10.449999999999999, 11.300000000000001, 12.859999999999999, 13.359999999999999, 10.77, 12.720000000000001, 12.539999999999999, 14.19, 9.4399999999999995],
+            "variance": "welch",
+            "alternative": "two_sided",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": -3.1858060398451467,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.df",
+          "value": 18.871859877098917,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0048971422003829057,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pt() and scipy t distribution agree to ~1e-12 relative"
+        },
+        {
+          "path": "r.mean_difference",
+          "value": -2.4172222222222217,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-14,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.checks.normality.0.W",
+          "value": 0.96522149031192772,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "both use Royston's AS R94 algorithm"
+        },
+        {
+          "path": "r.checks.normality.1.p_value",
+          "value": 0.81044526742797163,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "both use Royston's AS R94 algorithm"
+        },
+        {
+          "path": "r.checks.variance_ratio.ratio",
+          "value": 1.5543160968683372,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.checks.variance_ratio.p_value",
+          "value": 0.54269990985069816,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pf() against scipy"
+        },
+        {
+          "path": "r.interval.0",
+          "value": -4.0060290378633843,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 1e-13,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.interval.1",
+          "value": -0.8284154065810595,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 1e-13,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        }
+      ],
+      "operation": "t_test"
+    },
+    {
+      "id": "t.test-student-two_sided",
+      "steps": [
+        {
+          "id": "r",
+          "op": "t_test",
+          "args": {
+            "x": [12.460000000000001, 9.8599999999999994, 12.359999999999999, 10.210000000000001, 9.5600000000000005, 10.76, 9.2400000000000002, 7.8200000000000003, 7.1799999999999997, 8.9199999999999999, 5.9400000000000004, 10.19],
+            "y": [10.449999999999999, 11.300000000000001, 12.859999999999999, 13.359999999999999, 10.77, 12.720000000000001, 12.539999999999999, 14.19, 9.4399999999999995],
+            "variance": "student",
+            "alternative": "two_sided",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": -3.083649011921207,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.df",
+          "value": 19,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0061138176819176045,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pt() and scipy t distribution agree to ~1e-12 relative"
+        },
+        {
+          "path": "r.mean_difference",
+          "value": -2.4172222222222217,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-14,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.checks.normality.0.W",
+          "value": 0.96522149031192772,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "both use Royston's AS R94 algorithm"
+        },
+        {
+          "path": "r.checks.normality.1.p_value",
+          "value": 0.81044526742797163,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "both use Royston's AS R94 algorithm"
+        },
+        {
+          "path": "r.checks.variance_ratio.ratio",
+          "value": 1.5543160968683372,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.checks.variance_ratio.p_value",
+          "value": 0.54269990985069816,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pf() against scipy"
+        },
+        {
+          "path": "r.interval.0",
+          "value": -4.0579096793233527,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 1e-13,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.interval.1",
+          "value": -0.77653476512109132,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 1e-13,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        }
+      ],
+      "operation": "t_test"
+    },
+    {
+      "id": "t.test-welch-less",
+      "steps": [
+        {
+          "id": "r",
+          "op": "t_test",
+          "args": {
+            "x": [12.460000000000001, 9.8599999999999994, 12.359999999999999, 10.210000000000001, 9.5600000000000005, 10.76, 9.2400000000000002, 7.8200000000000003, 7.1799999999999997, 8.9199999999999999, 5.9400000000000004, 10.19],
+            "y": [10.449999999999999, 11.300000000000001, 12.859999999999999, 13.359999999999999, 10.77, 12.720000000000001, 12.539999999999999, 14.19, 9.4399999999999995],
+            "variance": "welch",
+            "alternative": "less",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": -3.1858060398451467,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.df",
+          "value": 18.871859877098917,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0024485711001914529,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pt() and scipy t distribution agree to ~1e-12 relative"
+        },
+        {
+          "path": "r.mean_difference",
+          "value": -2.4172222222222217,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-14,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.checks.normality.0.W",
+          "value": 0.96522149031192772,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "both use Royston's AS R94 algorithm"
+        },
+        {
+          "path": "r.checks.normality.1.p_value",
+          "value": 0.81044526742797163,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "both use Royston's AS R94 algorithm"
+        },
+        {
+          "path": "r.checks.variance_ratio.ratio",
+          "value": 1.5543160968683372,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.checks.variance_ratio.p_value",
+          "value": 0.54269990985069816,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pf() against scipy"
+        },
+        {
+          "path": "r.interval.1",
+          "value": -1.1047909540478449,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 1e-13,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        }
+      ],
+      "operation": "t_test"
+    },
+    {
+      "id": "t.test-student-greater",
+      "steps": [
+        {
+          "id": "r",
+          "op": "t_test",
+          "args": {
+            "x": [12.460000000000001, 9.8599999999999994, 12.359999999999999, 10.210000000000001, 9.5600000000000005, 10.76, 9.2400000000000002, 7.8200000000000003, 7.1799999999999997, 8.9199999999999999, 5.9400000000000004, 10.19],
+            "y": [10.449999999999999, 11.300000000000001, 12.859999999999999, 13.359999999999999, 10.77, 12.720000000000001, 12.539999999999999, 14.19, 9.4399999999999995],
+            "variance": "student",
+            "alternative": "greater",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": -3.083649011921207,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.df",
+          "value": 19,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.99694309115904112,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pt() and scipy t distribution agree to ~1e-12 relative"
+        },
+        {
+          "path": "r.mean_difference",
+          "value": -2.4172222222222217,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-14,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.checks.normality.0.W",
+          "value": 0.96522149031192772,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "both use Royston's AS R94 algorithm"
+        },
+        {
+          "path": "r.checks.normality.1.p_value",
+          "value": 0.81044526742797163,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "both use Royston's AS R94 algorithm"
+        },
+        {
+          "path": "r.checks.variance_ratio.ratio",
+          "value": 1.5543160968683372,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        },
+        {
+          "path": "r.checks.variance_ratio.p_value",
+          "value": 0.54269990985069816,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pf() against scipy"
+        },
+        {
+          "path": "r.interval.0",
+          "value": -3.7726612624711513,
+          "rtol": 9.9999999999999994e-12,
+          "atol": 1e-13,
+          "reason": "base R and palaeokit use the same closed form; double precision"
+        }
+      ],
+      "operation": "t_test"
+    }
+  ],
+  "operation": "t_test"
+}

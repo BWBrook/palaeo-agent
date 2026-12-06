@@ -1,0 +1,308 @@
+{
+ "status": "success",
+ "message": "",
+ "data": [
+  {
+   "site": {
+    "siteid": 100,
+    "sitename": "Alpha",
+    "altitude": 700,
+    "geography": "{\"type\": \"Point\", \"coordinates\": [146.5, -42.1]}",
+    "collectionunit": {
+     "collectionunitid": 1000,
+     "handle": "H100",
+     "notes": null,
+     "defaultchronology": 10,
+     "depositionalenvironment": "Bog",
+     "collunittype": "Core",
+     "dataset": {
+      "datasetid": 1,
+      "datasetname": "D1",
+      "doi": [
+       "10.1/1"
+      ],
+      "datasetpi": [
+       {
+        "contactname": "PI, A",
+        "contactid": 9
+       }
+      ],
+      "samples": [
+       {
+        "sampleid": 12,
+        "depth": 20,
+        "thickness": null,
+        "samplename": null,
+        "analysisunitname": null,
+        "samplenotes": null,
+        "datum": [
+         {
+          "variablename": "Pinus",
+          "value": 5,
+          "units": "NISP",
+          "element": "pollen",
+          "ecologicalgroup": "TRSH",
+          "taxonid": 1,
+          "elementtype": "pollen",
+          "taxongroup": "Vascular plants"
+         },
+         {
+          "variablename": "Poaceae",
+          "value": 3,
+          "units": "NISP",
+          "element": "pollen",
+          "ecologicalgroup": "UPHE",
+          "taxonid": 2,
+          "elementtype": "pollen",
+          "taxongroup": "Vascular plants"
+         },
+         {
+          "variablename": "Sphagnum",
+          "value": 9,
+          "units": "NISP",
+          "element": "spore",
+          "ecologicalgroup": "VACR",
+          "taxonid": 3,
+          "elementtype": "spore",
+          "taxongroup": "Vascular plants"
+         }
+        ],
+        "ages": [
+         {
+          "chronologyid": 10,
+          "chronologyname": "C10",
+          "agetype": "cal BP",
+          "age": 200,
+          "ageolder": 250,
+          "ageyounger": null
+         },
+         {
+          "chronologyid": 11,
+          "chronologyname": "C11",
+          "agetype": "cal BP",
+          "age": 210,
+          "ageolder": null,
+          "ageyounger": null
+         }
+        ]
+       },
+       {
+        "sampleid": 11,
+        "depth": 10,
+        "thickness": null,
+        "samplename": null,
+        "analysisunitname": null,
+        "samplenotes": null,
+        "datum": [
+         {
+          "variablename": "Pinus",
+          "value": 2,
+          "units": "NISP",
+          "element": "pollen",
+          "ecologicalgroup": "TRSH",
+          "taxonid": 1,
+          "elementtype": "pollen",
+          "taxongroup": "Vascular plants"
+         }
+        ],
+        "ages": [
+         {
+          "chronologyid": 10,
+          "chronologyname": "C10",
+          "agetype": "cal BP",
+          "age": 100,
+          "ageolder": null,
+          "ageyounger": null
+         }
+        ]
+       },
+       {
+        "sampleid": 13,
+        "depth": 30,
+        "thickness": null,
+        "samplename": null,
+        "analysisunitname": null,
+        "samplenotes": null,
+        "datum": [
+         {
+          "variablename": "Sphagnum",
+          "value": 4,
+          "units": "NISP",
+          "element": "spore",
+          "ecologicalgroup": "VACR",
+          "taxonid": 3,
+          "elementtype": "spore",
+          "taxongroup": "Vascular plants"
+         }
+        ],
+        "ages": [
+         {
+          "chronologyid": 10,
+          "chronologyname": "C10",
+          "agetype": "cal BP",
+          "age": 300,
+          "ageolder": null,
+          "ageyounger": null
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "site": {
+    "siteid": 200,
+    "sitename": "Beta",
+    "altitude": 700,
+    "geography": "{\"type\": \"Point\", \"coordinates\": [146.5, -42.1]}",
+    "collectionunit": {
+     "collectionunitid": 2000,
+     "handle": "H200",
+     "notes": null,
+     "defaultchronology": 10,
+     "depositionalenvironment": "Bog",
+     "collunittype": "Core",
+     "dataset": {
+      "datasetid": 2,
+      "datasetname": "D2",
+      "doi": [
+       "10.1/2"
+      ],
+      "datasetpi": [
+       {
+        "contactname": "PI, A",
+        "contactid": 9
+       }
+      ],
+      "samples": [
+       {
+        "sampleid": 21,
+        "depth": 0,
+        "thickness": null,
+        "samplename": null,
+        "analysisunitname": null,
+        "samplenotes": null,
+        "datum": [
+         {
+          "variablename": "Poaceae",
+          "value": 7,
+          "units": "NISP",
+          "element": "pollen",
+          "ecologicalgroup": "UPHE",
+          "taxonid": 2,
+          "elementtype": "pollen",
+          "taxongroup": "Vascular plants"
+         }
+        ],
+        "ages": []
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "site": {
+    "siteid": 300,
+    "sitename": "Gamma",
+    "altitude": 700,
+    "geography": "{\"type\": \"Polygon\", \"coordinates\": [[[145, -41], [146, -41], [146, -42], [145, -41]]]}",
+    "collectionunit": {
+     "collectionunitid": 3000,
+     "handle": "H300",
+     "notes": null,
+     "defaultchronology": 30,
+     "depositionalenvironment": "Bog",
+     "collunittype": "Core",
+     "dataset": {
+      "datasetid": 3,
+      "datasetname": "D3",
+      "doi": [
+       "10.1/3"
+      ],
+      "datasetpi": [
+       {
+        "contactname": "PI, A",
+        "contactid": 9
+       }
+      ],
+      "samples": [
+       {
+        "sampleid": 31,
+        "depth": 5,
+        "thickness": null,
+        "samplename": null,
+        "analysisunitname": null,
+        "samplenotes": null,
+        "datum": [
+         {
+          "variablename": "Pinus",
+          "value": 1.5,
+          "units": "percent",
+          "element": "pollen",
+          "ecologicalgroup": "TRSH",
+          "taxonid": 1,
+          "elementtype": "pollen",
+          "taxongroup": "Vascular plants"
+         },
+         {
+          "variablename": "Poaceae",
+          "value": 62.25,
+          "units": "percent",
+          "element": "pollen",
+          "ecologicalgroup": "UPHE",
+          "taxonid": 2,
+          "elementtype": "pollen",
+          "taxongroup": "Vascular plants"
+         }
+        ],
+        "ages": [
+         {
+          "chronologyid": 30,
+          "chronologyname": "C30",
+          "agetype": "cal BP",
+          "age": 50,
+          "ageolder": null,
+          "ageyounger": null
+         }
+        ]
+       },
+       {
+        "sampleid": 32,
+        "depth": 15,
+        "thickness": null,
+        "samplename": null,
+        "analysisunitname": null,
+        "samplenotes": null,
+        "datum": [
+         {
+          "variablename": "Pinus",
+          "value": 12.0,
+          "units": "percent",
+          "element": "pollen",
+          "ecologicalgroup": "TRSH",
+          "taxonid": 1,
+          "elementtype": "pollen",
+          "taxongroup": "Vascular plants"
+         }
+        ],
+        "ages": [
+         {
+          "chronologyid": 30,
+          "chronologyname": "C30",
+          "agetype": "cal BP",
+          "age": 80,
+          "ageolder": null,
+          "ageyounger": null
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

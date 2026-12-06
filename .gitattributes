@@ -1,8 +1,8 @@
+* text=auto eol=lf
 benchmarks/past/legacy-data/** -text -diff linguist-vendored
-benchmarks/past/dielasma-l2-run/input.dat -text -diff
-benchmarks/past/dielasma-l2-run/used-pairs.csv -text -diff
-benchmarks/past/dielasma-l2-run/diagnostics.svg -text -diff linguist-generated
-benchmarks/past/dielasma-l2-run/diagnostics.png binary linguist-generated
-benchmarks/past/community-comparison/**/input.dat -text -diff
-benchmarks/past/community-comparison/**/diagnostics.svg -text -diff linguist-generated
-benchmarks/past/community-comparison/**/diagnostics.png binary linguist-generated
+references/** -text
+tests/fixtures/** -text
+analyses/** -text
+oracles/** -text
+docs/permanova-contract.md -text
+docs/sprint-14-contract.md -text

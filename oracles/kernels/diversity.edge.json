@@ -1,0 +1,15 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs and the refusal each must produce",
+  "note": "Samples with zero total are refused with the offending IDs"
+ },
+ "operation": [
+  "richness",
+  "shannon",
+  "simpson"
+ ],
+ "pytest": [
+  "tests/test_kernel_community.py::test_diversity_refuses_empty_samples"
+ ]
+}

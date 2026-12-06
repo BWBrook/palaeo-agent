@@ -1,19 +1,27 @@
-import csv
+"""neotoma_extract: the legacy intake tests ported to the container API (bundle, inspection, CLI and MCP tests retired)."""
+
 import copy
+import csv
 import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
-from palaeo_agent import AnalysisError, inspect_neotoma, neotoma_extract, reproduce_neotoma
-from palaeo_agent.cli import main as cli_main
+import palaeokit as pk
 
 ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "tests/fixtures/neotoma/synthetic-download.json"
 SURFACE = ROOT / "analyses/tas-surface/source/neotoma-tas-surface-download.json"
 SELINA = ROOT / "analyses/lake-selina/source/neotoma-52767-download.json"
 SURFACE_IDS = [74429, 75430, 74914, 74643, 74779, 74795, 74778, 74764, 74160, 74142, 74304, 74699, 74569, 74618,
                74701, 74780, 73988, 74777, 74303, 74141, 75423, 74644, 74798, 74766, 75421]
+SPEC = {"datasets": [1, 2], "units": "NISP", "elements": ["pollen"], "ecological_groups": ["TRSH", "UPHE"],
+        "absent_taxa": "zero", "row_order": "source"}
+
+
+def _download():
+    return json.loads(FIXTURE.read_text())
 
 
 def _datum(label, value, units="NISP", element="pollen", group="TRSH", taxonid=1, **extra):
@@ -21,115 +29,13 @@ def _datum(label, value, units="NISP", element="pollen", group="TRSH", taxonid=1
             "taxonid": taxonid, "elementtype": element, "taxongroup": "Vascular plants", **extra}
 
 
-def _download():
-    point = json.dumps({"type": "Point", "coordinates": [146.5, -42.1]})
-    polygon = json.dumps({"type": "Polygon", "coordinates": [[[145, -41], [146, -41], [146, -42], [145, -41]]]})
-
-    def record(dataset_id, site_id, sitename, geography, samples, default=10):
-        return {"site": {"siteid": site_id, "sitename": sitename, "altitude": 700, "geography": geography,
-                         "collectionunit": {"collectionunitid": site_id * 10, "handle": f"H{site_id}", "notes": None,
-                                            "defaultchronology": default, "depositionalenvironment": "Bog",
-                                            "collunittype": "Core",
-                                            "dataset": {"datasetid": dataset_id, "datasetname": f"D{dataset_id}",
-                                                        "doi": [f"10.1/{dataset_id}"],
-                                                        "datasetpi": [{"contactname": "PI, A", "contactid": 9}],
-                                                        "samples": samples}}}}
-
-    def sample(sid, depth, data, ages=()):
-        return {"sampleid": sid, "depth": depth, "thickness": None, "samplename": None, "analysisunitname": None,
-                "samplenotes": None, "datum": data, "ages": list(ages)}
-
-    age = lambda c, a, lo=None: {"chronologyid": c, "chronologyname": f"C{c}", "agetype": "cal BP", "age": a,
-                                 "ageolder": lo, "ageyounger": None}
-    return {"status": "success", "message": "", "data": [
-        record(1, 100, "Alpha", point, [
-            sample(12, 20, [_datum("Pinus", 5), _datum("Poaceae", 3, group="UPHE", taxonid=2),
-                            _datum("Sphagnum", 9, element="spore", group="VACR", taxonid=3)], [age(10, 200, 250), age(11, 210)]),
-            sample(11, 10, [_datum("Pinus", 2)], [age(10, 100)]),
-            sample(13, 30, [_datum("Sphagnum", 4, element="spore", group="VACR", taxonid=3)])]),
-        record(2, 200, "Beta", point, [sample(21, 0, [_datum("Poaceae", 7, group="UPHE", taxonid=2)])]),
-        record(3, 300, "Gamma", polygon, [sample(31, 5, [_datum("Pinus", 1.5, units="percent")])]),
-    ]}
+def _extract(document=None, raw=None, **changes):
+    data = raw.encode() if raw is not None else json.dumps(document or _download()).encode()
+    return pk.neotoma_extract(data, **{**SPEC, **changes})
 
 
-def _write(tmp_path, document, name="download.json"):
-    data = json.dumps(document).encode()
-    path = tmp_path / name
-    path.write_bytes(data)
-    return path, hashlib.sha256(data).hexdigest()
-
-
-def _spec(path, digest, **changes):
-    return {"source": str(path), "source_sha256": digest, "datasets": [1, 2], "units": "NISP",
-            "elements": ["pollen"], "ecological_groups": ["TRSH", "UPHE"], "absent_taxa": "zero",
-            "row_order": "source", **changes}
-
-
-def _extract(tmp_path, document=None, **changes):
-    path, digest = _write(tmp_path, document or _download())
-    return neotoma_extract(_spec(path, digest, **changes), tmp_path / "out")
-
-
-def _rows(path):
-    return list(csv.DictReader(open(path, encoding="utf-8")))
-
-
-def test_synthetic_extraction_fills_zeros_keeps_ids_and_encodes_metadata(tmp_path):
-    out = _extract(tmp_path)
-    bundle = Path(out["bundle"])
-    assert out["kind"] == "counts" and out["all_zero_samples"] == ["13"]
-    assert (bundle / "table.tsv").read_text() == "sample_id\tPinus\tPoaceae\n12\t5\t3\n11\t2\t0\n13\t0\t0\n21\t0\t7\n"
-    samples = _rows(bundle / "samples.csv")
-    assert [s["sample_id"] for s in samples] == ["12", "11", "13", "21"]
-    first = samples[0]
-    assert first["thickness"] == "" and first["samplename"] == "" and first["collectionunit_notes"] == ""
-    assert first["doi"] == '["10.1/1"]'
-    assert first["dataset_pi"] == '[{"contactid":9,"contactname":"PI, A"}]'
-    assert (first["geometry_type"], first["lon"], first["lat"]) == ("Point", "146.5", "-42.1")
-    assert first["shares_coordinates_with"] == "Beta" and samples[3]["shares_coordinates_with"] == "Alpha"
-    ages = _rows(bundle / "ages.csv")
-    assert [(a["sample_id"], a["chronologyid"], a["is_default_chronology"], a["ageyounger"]) for a in ages] == [
-        ("12", "10", "true", ""), ("12", "11", "false", ""), ("11", "10", "true", "")]
-    assert ages[0]["ageolder"] == "250"
-    taxa = _rows(bundle / "taxa.csv")
-    assert [(t["label"], t["taxonid"], t["ecologicalgroup"], t["n_samples_positive"]) for t in taxa] == [
-        ("Pinus", "1", "TRSH", "2"), ("Poaceae", "2", "UPHE", "2")]
-    record = json.loads((bundle / "extract.json").read_text())
-    assert record["dropped"] == [{"element": "spore", "ecologicalgroup": "VACR", "units": "NISP", "n": 2}]
-    assert record["specification"]["source"] == "source.json"
-    assert inspect_neotoma(bundle)["status"] == "verified"
-
-
-def test_depth_order_and_polygon_geometry(tmp_path):
-    out = _extract(tmp_path, row_order="depth")
-    assert [s["sample_id"] for s in _rows(Path(out["bundle"]) / "samples.csv")] == ["11", "12", "13", "21"]
-    (tmp_path / "p").mkdir()
-    poly = _extract(tmp_path / "p", datasets=[3], units="percent")
-    row = _rows(Path(poly["bundle"]) / "samples.csv")[0]
-    assert (row["geometry_type"], row["lon"], row["lat"]) == ("Polygon", "", "")
-    assert poly["kind"] == "abundance"
-
-
-def test_inspection_parses_only_the_environment_bytes_it_verified(tmp_path, monkeypatch):
-    bundle = Path(_extract(tmp_path)["bundle"])
-    path = bundle / "environment.json"
-    verified = path.read_bytes()
-    changed = json.loads(verified)
-    changed["python"] = "unhashed replacement"
-    read_bytes = Path.read_bytes
-    reads = []
-
-    def change_after_read(self):
-        data = read_bytes(self)
-        if self == path:
-            reads.append(data)
-            self.write_text(json.dumps(changed))
-        return data
-
-    monkeypatch.setattr(Path, "read_bytes", change_after_read)
-    inspected = inspect_neotoma(bundle)
-    assert inspected["environment"] == json.loads(verified)
-    assert reads == [verified]
+def _samples(d, index):
+    return d["data"][index]["site"]["collectionunit"]["dataset"]["samples"]
 
 
 def _mutate(change):
@@ -138,253 +44,191 @@ def _mutate(change):
     return document
 
 
+def test_reads_a_path_and_records_the_source_hash():
+    digest = hashlib.sha256(FIXTURE.read_bytes()).hexdigest()
+    c = pk.neotoma_extract(str(FIXTURE), **SPEC, source_sha256=digest)
+    assert c.attrs["extraction"]["source_sha256"] == digest
+    assert c.record.inputs["source"] == digest
+    assert c.values.tolist() == [[5, 3], [2, 0], [0, 0], [0, 7]]
+
+
+def test_synthetic_extraction_fills_zeros_keeps_ids_and_encodes_metadata():
+    c = _extract()
+    assert isinstance(c, pk.Counts) and c.attrs["extraction"]["all_zero_samples"] == ("13",)
+    assert c.samples == ("12", "11", "13", "21") and c.taxa == ("Pinus", "Poaceae")
+    assert c.meta("thickness")[0] is None and c.meta("samplename")[0] is None
+    assert c.meta("doi")[0] == '["10.1/1"]' and c.meta("dataset_pi")[0] == '[{"contactid":9,"contactname":"PI, A"}]'
+    assert (c.meta("geometry_type")[0], c.meta("lon")[0], c.meta("lat")[0]) == ("Point", 146.5, -42.1)
+    assert c.meta("shares_coordinates_with") == ("Beta", "Beta", "Beta", "Alpha")
+    ages = c.attrs["ages"]
+    assert [(a["sample_id"], a["chronologyid"], a["is_default_chronology"], a["ageyounger"]) for a in ages] == [
+        ("12", 10, True, None), ("12", 11, False, None), ("11", 10, True, None), ("13", 10, True, None)]
+    assert ages[0]["ageolder"] == 250
+    assert [(t["label"], t["taxonid"], t["ecologicalgroup"], t["n_samples_positive"]) for t in c.attrs["taxa"]] == [
+        ("Pinus", 1, "TRSH", 2), ("Poaceae", 2, "UPHE", 2)]
+    assert c.attrs["extraction"]["dropped"] == ({"element": "spore", "ecologicalgroup": "VACR", "units": "NISP", "n": 2},)
+    assert "all_zero_samples" in [w.code for w in c.warnings]
+
+
+def test_depth_order_and_polygon_geometry():
+    assert _extract(row_order="depth").samples == ("11", "12", "13", "21")
+    poly = _extract(datasets=[3], units="percent")
+    assert (poly.meta("geometry_type")[0], poly.meta("lon")[0], poly.meta("lat")[0]) == ("Polygon", None, None)
+    assert isinstance(poly, pk.Abundance) and poly.basis == "quantity" and poly.attrs["source_units"] == "percent"
+
+
+def test_positions_are_attached_only_when_declared_and_monotonic():
+    depth = _extract(datasets=[1], row_order="depth", positions="depth")
+    assert depth.positions.values == (10.0, 20.0, 30.0)
+    age = _extract(datasets=[1], row_order="depth", positions="age", chronology=10)
+    assert (age.positions.name, age.positions.unit, age.positions.values) == ("age", "cal BP", (100.0, 200.0, 300.0))
+    assert _extract().positions is None
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(row_order="depth", positions="depth")
+    assert error.value.code == "order_mismatch"
+
+
+def test_extraction_is_deterministic_and_feeds_analyses():
+    first, second = _extract(row_order="depth"), _extract(row_order="depth")
+    assert first.hash == second.hash and first.record.id == second.record.id
+    with pytest.raises(pk.PalaeoError) as error:
+        pk.shannon(first)
+    assert error.value.code == "empty_samples"
+    kept = first.exclude(empty=True, reason="no kept pollen")
+    assert pk.shannon(kept).values.shape == (3,)
+
+
 @pytest.mark.parametrize("change,specchanges,code", [
     (lambda d: None, {"datasets": "all"}, "mixed_units"),
     (lambda d: None, {"datasets": [1, 9]}, "unknown_dataset"),
     (lambda d: d["data"].append(copy.deepcopy(d["data"][1])), {}, "duplicate_dataset"),
-    (lambda d: d["data"][1]["site"]["collectionunit"]["dataset"]["samples"][0].update(sampleid=12), {}, "duplicate_sample"),
-    (lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][0]["datum"].append(_datum("Pinus", 1)), {},
-     "repeated_label"),
-    (lambda d: d["data"][1]["site"]["collectionunit"]["dataset"]["samples"][0]["datum"].append(_datum("Pinus", 1, taxonid=7)),
-     {}, "label_collision"),
-    (lambda d: d["data"][1]["site"]["collectionunit"]["dataset"]["samples"][0]["datum"].append(
-        _datum("Pinus", 1, elementtype="stomate")), {}, "label_collision"),
-    (lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1]["datum"][0].update(value=2.5), {},
-     "invalid_count"),
-    (lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1]["datum"][0].update(value=-1), {},
-     "invalid_count"),
-    (lambda d: d["data"][2]["site"]["collectionunit"]["dataset"]["samples"][0]["datum"][0].update(value=-1.0),
-     {"datasets": [3], "units": "percent"}, "invalid_abundance"),
-    (lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1].update(depth=20), {"row_order": "depth"},
-     "depth_order"),
-    (lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1].update(depth=None), {"row_order": "depth"},
-     "depth_order"),
-    (lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1].update(depth=float("inf")),
-     {"row_order": "depth"}, "depth_order"),
-    (lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1]["ages"].append(
-        {"chronologyid": 10, "age": 1}), {}, "duplicate_age"),
+    (lambda d: _samples(d, 1)[0].update(sampleid=12), {}, "duplicate_sample"),
+    (lambda d: _samples(d, 0)[0]["datum"].append(_datum("Pinus", 1)), {}, "repeated_label"),
+    (lambda d: _samples(d, 1)[0]["datum"].append(_datum("Pinus", 1, taxonid=7)), {}, "label_collision"),
+    (lambda d: _samples(d, 1)[0]["datum"].append(_datum("Pinus", 1, elementtype="stomate")), {}, "label_collision"),
+    (lambda d: _samples(d, 0)[1]["datum"][0].update(value=2.5), {}, "invalid_count"),
+    (lambda d: _samples(d, 0)[1]["datum"][0].update(value=-1), {}, "invalid_count"),
+    (lambda d: _samples(d, 2)[0]["datum"][0].update(value=-1.0), {"datasets": [3], "units": "percent"}, "invalid_abundance"),
+    (lambda d: _samples(d, 0)[1].update(depth=20), {"row_order": "depth"}, "depth_order"),
+    (lambda d: _samples(d, 0)[1].update(depth=None), {"row_order": "depth"}, "depth_order"),
+    (lambda d: _samples(d, 0)[1]["ages"].append({"chronologyid": 10, "age": 1}), {}, "duplicate_age"),
     (lambda d: None, {"ecological_groups": ["AQVP"]}, "empty_selection"),
-    (lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][0].pop("ages"), {}, "invalid_source"),
-    (lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][0]["datum"][0].pop("units"), {},
-     "invalid_source"),
+    (lambda d: _samples(d, 0)[0].pop("ages"), {}, "invalid_source"),
+    (lambda d: _samples(d, 0)[0]["datum"][0].pop("units"), {}, "invalid_source"),
     (lambda d: d["data"][0]["site"].pop("collectionunit"), {}, "invalid_source"),
 ])
-def test_refusals(tmp_path, change, specchanges, code):
-    with pytest.raises(AnalysisError) as error:
-        _extract(tmp_path, _mutate(change), **specchanges)
+def test_refusals(change, specchanges, code):
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(_mutate(change), **specchanges)
     assert error.value.code == code
 
 
-def test_source_hash_refusal(tmp_path):
-    path, digest = _write(tmp_path, _download())
-    with pytest.raises(AnalysisError) as error:
-        neotoma_extract(_spec(path, "0" * 64), tmp_path / "out")
+def test_infinite_depth_refused_through_raw_json():
+    text = json.dumps(_download()).replace('"depth": 10,', '"depth": Infinity,', 1)
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(raw=text, row_order="depth")
+    assert error.value.code == "depth_order"
+
+
+def test_source_hash_and_non_json_refusals():
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(source_sha256="0" * 64)
     assert error.value.code == "source_hash"
-
-
-def test_inspection_and_reproduction_survive_moving_the_source(tmp_path):
-    out = _extract(tmp_path)
-    (tmp_path / "download.json").unlink()
-    assert inspect_neotoma(out["bundle"])["status"] == "verified"
-    again = reproduce_neotoma(out["bundle"], tmp_path / "again")
-    assert again["status"] == "reproduced" and again["differences"] == [] and again["environment_identical"]
-
-
-def _rehash(bundle, name):
-    manifest_path = bundle / "manifest.json"
-    manifest = json.loads(manifest_path.read_text())
-    data = (bundle / name).read_bytes()
-    manifest["files"][name] = {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
-    manifest_path.write_text(json.dumps(manifest, indent=2))
-
-
-@pytest.mark.parametrize("name,tamper,reason", [
-    ("source.json", lambda t: t.replace('"value": 5', '"value": 6'), "source_hash"),
-    ("spec.json", lambda t: t.replace('"UPHE"', '"VACR"'), "differ"),
-    ("table.tsv", lambda t: t.replace("12\t5\t3", "12\t5\t4"), "table.tsv"),
-    ("extract.json", lambda t: t.replace('"data_kept": 4', '"data_kept": 5'), "extract.json"),
-])
-def test_rehashed_tampering_fails_inspection(tmp_path, name, tamper, reason):
-    bundle = Path(_extract(tmp_path)["bundle"])
-    path = bundle / name
-    original = path.read_text()
-    changed = tamper(original)
-    assert changed != original
-    path.write_text(changed)
-    _rehash(bundle, name)
-    with pytest.raises(AnalysisError) as error:
-        inspect_neotoma(bundle)
-    assert reason in str(error.value.details)
-
-
-def test_cli_extract_resolves_source_beside_the_spec(tmp_path, capsys):
-    path, digest = _write(tmp_path, _download())
-    spec = _spec("download.json", digest)
-    (tmp_path / "spec.json").write_text(json.dumps(spec))
-    assert cli_main(["neotoma-extract", str(tmp_path / "spec.json"), "--output", str(tmp_path / "out")]) == 0
-    bundle = json.loads(capsys.readouterr().out)["bundle"]
-    assert cli_main(["neotoma-inspect", bundle]) == 0
-    assert json.loads(capsys.readouterr().out)["status"] == "verified"
-
-
-def _table(path):
-    lines = Path(path).read_text().splitlines()
-    header = lines[0].split("\t")[1:]
-    return {line.split("\t")[0]: dict(zip(header, line.split("\t")[1:])) for line in lines[1:]}, header
-
-
-def test_surface_download_matches_the_application_table_by_identity(tmp_path):
-    digest = hashlib.sha256(SURFACE.read_bytes()).hexdigest()
-    spec = {"source": str(SURFACE), "source_sha256": digest, "datasets": SURFACE_IDS, "units": "percent",
-            "elements": ["pollen", "pollen/spore", "spore"], "ecological_groups": ["TRSH", "UPHE"],
-            "absent_taxa": "zero", "row_order": "source"}
-    out = neotoma_extract(spec, tmp_path)
-    assert (out["n_samples"], out["n_labels"]) == (61, 92)
-    assert len(_rows(Path(out["bundle"]) / "ages.csv")) == 61
-    with pytest.raises(AnalysisError) as error:
-        neotoma_extract(dict(spec, datasets="all"), tmp_path)
-    assert error.value.code == "mixed_units"
-
-
-def test_selina_download_reproduces_the_count_table_and_ages(tmp_path):
-    digest = hashlib.sha256(SELINA.read_bytes()).hexdigest()
-    out = neotoma_extract({"source": str(SELINA), "source_sha256": digest, "datasets": "all", "units": "NISP",
-                           "elements": ["pollen"], "ecological_groups": ["TRSH", "UPHE"], "absent_taxa": "zero",
-                           "row_order": "depth"}, tmp_path)
-    bundle = Path(out["bundle"])
-    assert (bundle / "table.tsv").read_bytes() == (ROOT / "analyses/lake-selina/data/counts.tsv").read_bytes()
-    ages = _rows(bundle / "ages.csv")
-    assert len(ages) == 144 and sum(a["is_default_chronology"] == "true" for a in ages) == 72
-    by = {(a["sample_id"], a["chronologyid"]): a["age"] for a in ages}
-    levels = _rows(ROOT / "analyses/lake-selina/data/levels.csv")
-    assert all(by[(lv["sample_id"], "37590")] == lv["age_ippd2"] and by[(lv["sample_id"], "37589")] == lv["age_ippd1"]
-               for lv in levels)
-    assert {row["geometry_type"] for row in _rows(bundle / "samples.csv")} == {"Polygon"}
-
-
-def _raw(tmp_path, text, **changes):
-    path = tmp_path / "raw.json"
-    path.write_text(text)
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    return neotoma_extract(_spec(path, digest, **changes), tmp_path / "out")
+    with pytest.raises(pk.PalaeoError) as error:
+        pk.neotoma_extract(b"not json", **SPEC)
+    assert error.value.code == "invalid_source"
 
 
 @pytest.mark.parametrize("token", ["1e-400", "1e400", "1" + "0" * 400])
-def test_percent_values_lost_or_overflowing_in_conversion_are_refused(tmp_path, token):
+def test_percent_values_lost_or_overflowing_in_conversion_are_refused(token):
     text = json.dumps(_download()).replace('"value": 1.5', f'"value": {token}')
     assert token in text
-    with pytest.raises(AnalysisError) as error:
-        _raw(tmp_path, text, datasets=[3], units="percent")
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(raw=text, datasets=[3], units="percent")
     assert error.value.code == "invalid_abundance"
 
 
-def test_tiny_but_representable_percent_is_kept_exactly(tmp_path):
+def test_tiny_but_representable_percent_is_kept_exactly():
     text = json.dumps(_download()).replace('"value": 1.5', '"value": 1e-300')
-    out = _raw(tmp_path, text, datasets=[3], units="percent")
-    assert (Path(out["bundle"]) / "table.tsv").read_text().splitlines()[1] == "31\t1e-300"
+    assert _extract(raw=text, datasets=[3], units="percent").values[0, 0] == 1e-300
 
 
-def test_nisp_beyond_exact_float_range_is_refused(tmp_path):
-    with pytest.raises(AnalysisError) as error:
-        _extract(tmp_path, _mutate(lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1]["datum"][0]
-                                   .update(value=2**53)))
+def test_nisp_beyond_exact_float_range_is_refused():
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(_mutate(lambda d: _samples(d, 0)[1]["datum"][0].update(value=2**53)))
     assert error.value.code == "invalid_count"
 
 
-def test_quoted_label_survives_the_toolkit_table_reader(tmp_path):
-    from palaeo_agent.community import parse_table
-    document = _mutate(lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1]["datum"][0]
-                       .update(variablename='"Pinus"', taxonid=8))
-    bundle = Path(_extract(tmp_path, document)["bundle"])
-    header = parse_table((bundle / "table.tsv").read_text(), "delimited", "tab")[0]
-    assert header == ["sample_id", '"Pinus"', "Pinus", "Poaceae"]
-    assert '"Pinus"' in [row["label"] for row in _rows(bundle / "taxa.csv")]
-    assert inspect_neotoma(bundle)["status"] == "verified"
+def test_quoted_label_is_kept_as_a_distinct_taxon():
+    document = _mutate(lambda d: _samples(d, 0)[1]["datum"][0].update(variablename='"Pinus"', taxonid=8))
+    c = _extract(document)
+    assert c.taxa == ('"Pinus"', "Pinus", "Poaceae")
+    assert '"Pinus"' in [t["label"] for t in c.attrs["taxa"]]
 
 
 @pytest.mark.parametrize("label", ["Pi\tnus", "Pi\nnus", "Pi\rnus"])
-def test_control_characters_in_labels_are_refused(tmp_path, label):
-    with pytest.raises(AnalysisError) as error:
-        _extract(tmp_path, _mutate(lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1]["datum"][0]
-                                   .update(variablename=label)))
+def test_control_characters_in_labels_are_refused(label):
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(_mutate(lambda d: _samples(d, 0)[1]["datum"][0].update(variablename=label)))
     assert error.value.code == "unsupported_label"
 
 
 @pytest.mark.parametrize("field,value", [("element", []), ("ecologicalgroup", {}), ("taxonid", {"bad": 1}),
                                          ("taxonid", True), ("units", None), ("elementtype", 5), ("taxongroup", [])])
-def test_required_and_nullable_datum_types_are_checked(tmp_path, field, value):
-    with pytest.raises(AnalysisError) as error:
-        _extract(tmp_path, _mutate(lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1]["datum"][0]
-                                   .update({field: value})))
+def test_required_and_nullable_datum_types_are_checked(field, value):
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(_mutate(lambda d: _samples(d, 0)[1]["datum"][0].update({field: value})))
     assert error.value.code == "invalid_source"
 
 
-@pytest.mark.parametrize("attack", ["symlink", "list", "bool_version"])
-def test_malformed_or_external_manifests_are_invalid(tmp_path, attack):
-    bundle = Path(_extract(tmp_path)["bundle"])
-    manifest = bundle / "manifest.json"
-    record = json.loads(manifest.read_text())
-    if attack == "symlink":
-        outside = tmp_path / "outside.json"
-        outside.write_text(manifest.read_text())
-        manifest.unlink()
-        manifest.symlink_to(outside)
-    elif attack == "list":
-        manifest.write_text(json.dumps([record]))
-    else:
-        manifest.write_text(json.dumps(dict(record, schema_version=True)))
-    with pytest.raises(AnalysisError) as error:
-        inspect_neotoma(bundle)
-    assert error.value.code == "invalid_bundle"
-
-
-def test_lockfile_is_captured_when_declared(tmp_path):
-    bundle = Path(_extract(tmp_path)["bundle"])
-    environment = json.loads((bundle / "environment.json").read_text())
-    manifest = json.loads((bundle / "manifest.json").read_text())
-    assert environment["lockfile"]["available"] == ("uv.lock" in manifest["files"]) == (bundle / "uv.lock").is_file()
-    if environment["lockfile"]["available"]:
-        assert (bundle / "uv.lock").read_bytes() == (ROOT / "uv.lock").read_bytes()
-        (bundle / "uv.lock").unlink()
-        del manifest["files"]["uv.lock"]
-        (bundle / "manifest.json").write_text(json.dumps(manifest))
-        with pytest.raises(AnalysisError) as error:
-            inspect_neotoma(bundle)
-        assert "Lockfile" in str(error.value.details)
-
-
 @pytest.mark.parametrize("value", [None, {}, [], "1.5", True])
-def test_nonnumeric_percent_values_are_refused(tmp_path, value):
-    with pytest.raises(AnalysisError) as error:
-        _extract(tmp_path, _mutate(lambda d: d["data"][2]["site"]["collectionunit"]["dataset"]["samples"][0]["datum"][0]
-                                   .update(value=value)), datasets=[3], units="percent")
+def test_nonnumeric_percent_values_are_refused(value):
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(_mutate(lambda d: _samples(d, 2)[0]["datum"][0].update(value=value)), datasets=[3], units="percent")
     assert error.value.code == "invalid_abundance"
 
 
 @pytest.mark.parametrize("value", [None, {}, [], "5", True, 2.0])
-def test_nonnumeric_nisp_values_are_refused(tmp_path, value):
-    with pytest.raises(AnalysisError) as error:
-        _extract(tmp_path, _mutate(lambda d: d["data"][0]["site"]["collectionunit"]["dataset"]["samples"][1]["datum"][0]
-                                   .update(value=value)))
+def test_nonnumeric_nisp_values_are_refused(value):
+    with pytest.raises(pk.PalaeoError) as error:
+        _extract(_mutate(lambda d: _samples(d, 0)[1]["datum"][0].update(value=value)))
     assert error.value.code == "invalid_count"
 
 
-def test_mcp_returns_structured_refusal_for_null_percent(tmp_path):
-    from palaeo_agent.mcp_server import Transport
-    document = _mutate(lambda d: d["data"][2]["site"]["collectionunit"]["dataset"]["samples"][0]["datum"][0]
-                       .update(value=None))
-    path, digest = _write(tmp_path, document)
-    response = Transport(tmp_path).dispatch("neotoma_extract", {"spec": _spec("download.json", digest, datasets=[3],
-                                                                              units="percent"), "output": "out"})
-    assert response["code"] == "invalid_abundance"
+def _rows(path):
+    return list(csv.DictReader(open(path, encoding="utf-8")))
 
 
-def test_mcp_inspection_is_compact(tmp_path):
-    from palaeo_agent.mcp_server import Transport
-    path, digest = _write(tmp_path, _download())
-    transport = Transport(tmp_path)
-    bundle = transport.dispatch("neotoma_extract", {"spec": _spec("download.json", digest), "output": "out"})["bundle"]
-    response = transport.dispatch("neotoma_inspect", {"bundle": bundle})
-    assert response["status"] == "verified" and response["summary"]["n_samples"] == 4
-    assert "distributions" not in json.dumps(response) and len(json.dumps(response)) < 4000
-    assert "out/" in response["files"][0]
+@pytest.mark.skipif(not SURFACE.is_file(), reason="Tasmanian surface download not present")
+def test_surface_download_matches_the_application_table_by_identity():
+    spec = {"datasets": SURFACE_IDS, "units": "percent", "elements": ["pollen", "pollen/spore", "spore"],
+            "ecological_groups": ["TRSH", "UPHE"], "absent_taxa": "zero", "row_order": "source"}
+    c = pk.neotoma_extract(str(SURFACE), **spec)
+    assert c.shape == (61, 92) and len(c.attrs["ages"]) == 61
+    lines = (ROOT / "analyses/tas-surface/data/percent.tsv").read_text().splitlines()
+    header = lines[0].split("\t")[1:]
+    previous = {line.split("\t")[0]: dict(zip(header, map(float, line.split("\t")[1:]))) for line in lines[1:]}
+    assert set(previous) == set(c.samples) and set(header) == set(c.taxa)
+    assert all(c.values[i, j] == previous[s][t] for i, s in enumerate(c.samples) for j, t in enumerate(c.taxa))
+    with pytest.raises(pk.PalaeoError) as error:
+        pk.neotoma_extract(str(SURFACE), **dict(spec, datasets="all"))
+    assert error.value.code == "mixed_units"
+
+
+@pytest.mark.skipif(not SELINA.is_file(), reason="Lake Selina download not present")
+def test_selina_download_reproduces_the_count_table_and_ages():
+    c = pk.neotoma_extract(str(SELINA), datasets="all", units="NISP", elements=["pollen"], ecological_groups=["TRSH", "UPHE"],
+                           absent_taxa="zero", row_order="depth", positions="age", chronology=37590)
+    lines = (ROOT / "analyses/lake-selina/data/counts.tsv").read_text().splitlines()
+    header = lines[0].split("\t")
+    assert list(c.taxa) == header[1:]
+    assert [line.split("\t")[0] for line in lines[1:]] == list(c.samples)
+    assert c.values.tolist() == [[int(v) for v in line.split("\t")[1:]] for line in lines[1:]]
+    ages = c.attrs["ages"]
+    assert len(ages) == 144 and sum(a["is_default_chronology"] for a in ages) == 72
+    by = {(a["sample_id"], a["chronologyid"]): a["age"] for a in ages}
+    levels = _rows(ROOT / "analyses/lake-selina/data/levels.csv")
+    assert all(repr(by[(lv["sample_id"], 37590)]) == lv["age_ippd2"] and repr(by[(lv["sample_id"], 37589)]) == lv["age_ippd1"]
+               for lv in levels)
+    assert set(c.meta("geometry_type")) == {"Polygon"}
+    assert c.positions.name == "age" and len(c.positions) == 72

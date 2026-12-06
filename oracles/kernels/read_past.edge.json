@@ -1,0 +1,19 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs and the refusal each must produce",
+  "note": "Missing, fractional, negative and over-precise count tokens, duplicate labels, ragged rows, bad headers, Latin-1 bytes, NA and overflowing measurement tokens, unsupported abundance tokens, undeclared kind; BOM, CRLF and whitespace layouts parse identically"
+ },
+ "operation": "read_past",
+ "pytest": [
+  "tests/test_kernel_community.py::test_past_structure_rejections",
+  "tests/test_kernel_community.py::test_unsupported_abundance_tokens_are_refused",
+  "tests/test_kernel_community.py::test_count_input_still_refuses_fractions_and_points_to_abundance",
+  "tests/test_readers.py::test_past_measurement_rejections",
+  "tests/test_readers.py::test_past_bom_crlf_and_tabs_parse_identically",
+  "tests/test_readers.py::test_delimiter_is_declared_and_missing_is_refused",
+  "tests/test_readers.py::test_readers_require_a_declared_kind",
+  "tests/test_blind_archive.py::test_blind_rma_refusal",
+  "tests/test_blind_archive.py::test_blind_community_refusal"
+ ]
+}

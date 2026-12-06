@@ -1,0 +1,2786 @@
+{
+ "class": "exact",
+ "source": {
+  "kind": "truth tables and closed forms written by hand",
+  "note": "Expected values follow from the definitions (sums, label bookkeeping, exact fractions); none was taken from palaeokit output."
+ },
+ "cases": [
+  {
+   "id": "counts-labels-totals",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.values",
+     "value": [
+      [
+       3,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.samples",
+     "value": [
+      "a",
+      "b",
+      "c"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.taxa",
+     "value": [
+      "x",
+      "y",
+      "z"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.totals",
+     "value": [
+      4,
+      0,
+      8
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "counts-transposed",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      "samples": [
+       "x",
+       "y"
+      ],
+      "taxa": [
+       "a",
+       "b"
+      ],
+      "orientation": "taxa_by_samples"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.values",
+     "value": [
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.samples",
+     "value": [
+      "x",
+      "y"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.taxa",
+     "value": [
+      "a",
+      "b"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "counts-integer-valued-floats",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3.0,
+        0.0,
+        12.0
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.values",
+     "value": [
+      [
+       3,
+       0,
+       12
+      ]
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "counts-mapping-of-samples",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": {
+       "s1": {
+        "Pinus": 4,
+        "Betula": 1,
+        "Alnus": 0
+       },
+       "s2": {
+        "Pinus": 0,
+        "Betula": 2,
+        "Alnus": 7
+       }
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.values",
+     "value": [
+      [
+       4,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       7
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.taxa",
+     "value": [
+      "Pinus",
+      "Betula",
+      "Alnus"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.samples",
+     "value": [
+      "s1",
+      "s2"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "abundance-proportion",
+   "operation": "abundance",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.25,
+        0.25
+       ]
+      ],
+      "basis": "proportion"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "a.basis",
+     "value": "proportion",
+     "compare": "exact"
+    },
+    {
+     "path": "a.values",
+     "value": [
+      [
+       0.5,
+       0.25,
+       0.25
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "abundance-percent",
+   "operation": "abundance",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        50,
+        30,
+        20
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "basis": "percent"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "a.basis",
+     "value": "percent",
+     "compare": "exact"
+    },
+    {
+     "path": "a.values",
+     "value": [
+      [
+       50,
+       30,
+       20
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "abundance-quantity",
+   "operation": "abundance",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.2,
+        7.5
+       ],
+       [
+        3.1,
+        0
+       ]
+      ],
+      "basis": "quantity"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "a.basis",
+     "value": "quantity",
+     "compare": "exact"
+    },
+    {
+     "path": "a.values",
+     "value": [
+      [
+       0.2,
+       7.5
+      ],
+      [
+       3.1,
+       0
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "abundance-partial-percent",
+   "operation": "abundance",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        40,
+        30
+       ]
+      ],
+      "basis": "percent",
+      "partial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "a.attrs.partial",
+     "value": true,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "occurrences-raw",
+   "operation": "occurrences",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "o.values",
+     "value": [
+      [
+       true,
+       false,
+       true
+      ],
+      [
+       false,
+       false,
+       true
+      ]
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "occurrences-from-counts",
+   "operation": "occurrences",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "o.values",
+     "value": [
+      [
+       true,
+       false,
+       true
+      ],
+      [
+       false,
+       false,
+       false
+      ],
+      [
+       true,
+       true,
+       true
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "o.attrs.source_kind",
+     "value": "counts",
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "measurements-missing-none",
+   "operation": "measurements",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.5,
+        null
+       ],
+       [
+        2.0,
+        3.0
+       ]
+      ],
+      "variables": [
+       "L",
+       "W"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "m.missing",
+     "value": [
+      [
+       false,
+       true
+      ],
+      [
+       false,
+       false
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "m.variables",
+     "value": [
+      "L",
+      "W"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "measurements-nan-declared",
+   "operation": "measurements",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         1.5,
+         "nan"
+        ],
+        [
+         2.0,
+         3.0
+        ]
+       ]
+      },
+      "missing": "nan"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "m.missing",
+     "value": [
+      [
+       false,
+       true
+      ],
+      [
+       false,
+       false
+      ]
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "as-distance-condensed",
+   "operation": "as_distance",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        1,
+        0,
+        1.5
+       ],
+       [
+        2,
+        1.5,
+        0
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "d.values",
+     "value": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       1,
+       0,
+       1.5
+      ],
+      [
+       2,
+       1.5,
+       0
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    },
+    {
+     "path": "d.samples",
+     "value": [
+      "a",
+      "b",
+      "c"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "d.metric",
+     "value": "precomputed",
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "read-past-counts",
+   "operation": "read_past",
+   "steps": [
+    {
+     "id": "c",
+     "op": "read_past",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/tiny.dat"
+      },
+      "kind": "counts"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.values",
+     "value": [
+      [
+       3,
+       0,
+       1
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.samples",
+     "value": [
+      "a",
+      "b"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.taxa",
+     "value": [
+      "x",
+      "y",
+      "z"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "read-past-counts-taxa-rows",
+   "operation": "read_past",
+   "steps": [
+    {
+     "id": "c",
+     "op": "read_past",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/tiny.dat"
+      },
+      "kind": "counts",
+      "orientation": "taxa_by_samples"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.values",
+     "value": [
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.samples",
+     "value": [
+      "x",
+      "y",
+      "z"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.taxa",
+     "value": [
+      "a",
+      "b"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "read-past-abundance",
+   "operation": "read_past",
+   "steps": [
+    {
+     "id": "a",
+     "op": "read_past",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/tiny.dat"
+      },
+      "kind": "abundance",
+      "basis": "quantity"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "a.values",
+     "value": [
+      [
+       3,
+       0,
+       1
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    },
+    {
+     "path": "a.basis",
+     "value": "quantity",
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "read-past-occurrences",
+   "operation": "read_past",
+   "steps": [
+    {
+     "id": "o",
+     "op": "read_past",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/binary.dat"
+      },
+      "kind": "occurrences"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "o.values",
+     "value": [
+      [
+       true,
+       false
+      ],
+      [
+       true,
+       true
+      ]
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "read-past-measurements-missing",
+   "operation": "read_past",
+   "steps": [
+    {
+     "id": "m",
+     "op": "read_past",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/measure.dat"
+      },
+      "kind": "measurements"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "m.values.0",
+     "value": [
+      1.5,
+      0.25
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    },
+    {
+     "path": "m.missing",
+     "value": [
+      [
+       false,
+       false
+      ],
+      [
+       false,
+       true
+      ],
+      [
+       false,
+       false
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "m.samples",
+     "value": [
+      "1",
+      "2",
+      "3"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "m.variables",
+     "value": [
+      "L",
+      "W"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "read-table-comma-counts",
+   "operation": "read_table",
+   "steps": [
+    {
+     "id": "c",
+     "op": "read_table",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/tiny.csv"
+      },
+      "kind": "counts",
+      "delimiter": "comma"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.values",
+     "value": [
+      [
+       3,
+       0,
+       1
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.samples",
+     "value": [
+      "a",
+      "b"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "c.taxa",
+     "value": [
+      "x",
+      "y",
+      "z"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "read-table-tab-counts",
+   "operation": "read_table",
+   "steps": [
+    {
+     "id": "c",
+     "op": "read_table",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/tiny.tsv"
+      },
+      "kind": "counts",
+      "delimiter": "tab"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.values",
+     "value": [
+      [
+       3,
+       0,
+       1
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "read-table-abundance",
+   "operation": "read_table",
+   "steps": [
+    {
+     "id": "a",
+     "op": "read_table",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/tiny.csv"
+      },
+      "kind": "abundance",
+      "basis": "quantity"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "a.values",
+     "value": [
+      [
+       3,
+       0,
+       1
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "read-table-occurrences",
+   "operation": "read_table",
+   "steps": [
+    {
+     "id": "o",
+     "op": "read_table",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/binary.csv"
+      },
+      "kind": "occurrences"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "o.values",
+     "value": [
+      [
+       true,
+       false
+      ],
+      [
+       true,
+       true
+      ]
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "read-table-measurements-na",
+   "operation": "read_table",
+   "steps": [
+    {
+     "id": "m",
+     "op": "read_table",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/measure.csv"
+      },
+      "kind": "measurements",
+      "columns": {
+       "$tuple": [
+        "W",
+        "L"
+       ]
+      },
+      "id_column": "id"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "m.variables",
+     "value": [
+      "W",
+      "L"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "m.missing",
+     "value": [
+      [
+       false,
+       false
+      ],
+      [
+       true,
+       false
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "m.values.0",
+     "value": [
+      0.25,
+      1.5
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "select-keeps-table-order",
+   "operation": "select",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "select",
+     "args": {
+      "x": "@c",
+      "samples": [
+       "c",
+       "a"
+      ],
+      "reason": "same bed"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.samples",
+     "value": [
+      "a",
+      "c"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "s.values",
+     "value": [
+      [
+       3,
+       0,
+       1
+      ],
+      [
+       2,
+       2,
+       4
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "s.attrs.excluded_samples",
+     "value": [
+      {
+       "sample_id": "b",
+       "reason": "same bed"
+      }
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "exclude-listed",
+   "operation": "exclude",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "exclude",
+     "args": {
+      "x": "@c",
+      "samples": [
+       "a"
+      ],
+      "reason": "reworked"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.samples",
+     "value": [
+      "b",
+      "c"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "s.attrs.excluded_samples",
+     "value": [
+      {
+       "sample_id": "a",
+       "reason": "reworked"
+      }
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "exclude-empty",
+   "operation": "exclude",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "exclude",
+     "args": {
+      "x": "@c",
+      "empty": true,
+      "reason": "barren"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.samples",
+     "value": [
+      "a",
+      "c"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "s.attrs.excluded_samples",
+     "value": [
+      {
+       "sample_id": "b",
+       "reason": "empty_sample"
+      }
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "exclude-taxa",
+   "operation": "exclude_taxa",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "exclude_taxa",
+     "args": {
+      "x": "@c",
+      "taxa": [
+       "y"
+      ],
+      "reason": "exotic marker"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.taxa",
+     "value": [
+      "x",
+      "z"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "s.values",
+     "value": [
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "s.attrs.excluded_taxa",
+     "value": [
+      {
+       "taxon_id": "y",
+       "reason": "exotic marker"
+      }
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "map-taxa-sums-merged",
+   "operation": "map_taxa",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "map_taxa",
+     "args": {
+      "x": "@c",
+      "mapping": {
+       "x": "g",
+       "z": "g"
+      },
+      "reason": "genus level"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.taxa",
+     "value": [
+      "g",
+      "y"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "s.values",
+     "value": [
+      [
+       4,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       2
+      ]
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "map-taxa-occurrences-or",
+   "operation": "map_taxa",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "map_taxa",
+     "args": {
+      "x": "@o",
+      "mapping": {
+       "x": "g",
+       "y": "g"
+      },
+      "reason": "lump"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.values",
+     "value": [
+      [
+       true,
+       false
+      ],
+      [
+       false,
+       true
+      ]
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "join-metadata-reorders",
+   "operation": "join_metadata",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "join_metadata",
+     "args": {
+      "x": "@c",
+      "metadata": {
+       "sample_id": [
+        "c",
+        "a",
+        "b"
+       ],
+       "site": [
+        "north",
+        "south",
+        "east"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.metadata.site",
+     "value": [
+      "south",
+      "east",
+      "north"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "join-metadata-records",
+   "operation": "join_metadata",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "join_metadata",
+     "args": {
+      "x": "@c",
+      "metadata": [
+       {
+        "sample_id": "b",
+        "depth": "2"
+       },
+       {
+        "sample_id": "a",
+        "depth": "1"
+       },
+       {
+        "sample_id": "c",
+        "depth": "3"
+       }
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.metadata.depth",
+     "value": [
+      "1",
+      "2",
+      "3"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "set-positions",
+   "operation": "set_positions",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "set_positions",
+     "args": {
+      "x": "@c",
+      "positions": [
+       10.0,
+       12.5,
+       30.0
+      ],
+      "name": "depth",
+      "unit": "cm"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.positions.values",
+     "value": [
+      10.0,
+      12.5,
+      30.0
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "s.positions.name",
+     "value": "depth",
+     "compare": "exact"
+    },
+    {
+     "path": "s.positions.unit",
+     "value": "cm",
+     "compare": "exact"
+    },
+    {
+     "path": "s.positions.increasing",
+     "value": true,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "set-positions-decreasing-age",
+   "operation": "set_positions",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "set_positions",
+     "args": {
+      "x": "@c",
+      "positions": [
+       9.0,
+       5.0,
+       1.0
+      ],
+      "name": "age"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "s.positions.increasing",
+     "value": false,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "check-table-duplicated-block",
+   "operation": "check_table",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        9,
+        9
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        5,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "check_table",
+     "args": {
+      "x": "@m"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.clean",
+     "value": false,
+     "compare": "exact"
+    },
+    {
+     "path": "r.findings",
+     "value": [
+      "repeated_pairs",
+      "repeated_block"
+     ],
+     "compare": "codes"
+    },
+    {
+     "path": "r.findings.1.details.first",
+     "value": [
+      "1",
+      "2",
+      "3"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.findings.1.details.repeat",
+     "value": [
+      "5",
+      "6",
+      "7"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "check-table-empty-and-near-duplicates",
+   "operation": "check_table",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "Pinus",
+       "pinus ",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "check_table",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.findings",
+     "value": [
+      "near_duplicate_labels",
+      "empty_samples",
+      "empty_taxa"
+     ],
+     "compare": "codes"
+    },
+    {
+     "path": "r.empty_samples",
+     "value": [
+      "2"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.empty_taxa",
+     "value": [
+      "pinus "
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "check-table-clean",
+   "operation": "check_table",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        1,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "check_table",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.clean",
+     "value": true,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "relative-exact",
+   "operation": "relative",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "relative",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "t.values",
+     "value": [
+      [
+       0.25,
+       0.25,
+       0.5
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    },
+    {
+     "path": "t.basis",
+     "value": "proportion",
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "hellinger-exact",
+   "operation": "hellinger",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "hellinger",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "t.values",
+     "value": [
+      [
+       0.5,
+       0.0,
+       0.8660254037844386
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "chord-exact",
+   "operation": "chord",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "chord",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "t.values",
+     "value": [
+      [
+       0.6,
+       0.8
+      ]
+     ],
+     "rtol": 4e-16,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "sqrt-exact",
+   "operation": "sqrt",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "sqrt",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "t.values",
+     "value": [
+      [
+       2.0,
+       3.0,
+       0.0
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "log1p-exact",
+   "operation": "log1p",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "log1p",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "t.values",
+     "value": [
+      [
+       0.0,
+       0.6931471805599453
+      ]
+     ],
+     "rtol": 2e-16,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "wisconsin-exact",
+   "operation": "wisconsin",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        10
+       ],
+       [
+        4,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "wisconsin",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "t.values",
+     "value": [
+      [
+       0.3333333333333333,
+       0.6666666666666666
+      ],
+      [
+       0.6666666666666666,
+       0.3333333333333333
+      ]
+     ],
+     "rtol": 4e-16,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "clr-exact",
+   "operation": "clr",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        10,
+        100
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "clr",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "t.values",
+     "value": [
+      [
+       -2.302585092994046,
+       0.0,
+       2.302585092994046
+      ]
+     ],
+     "rtol": 4e-16,
+     "atol": 1e-15,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "distance-identical-rows",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        1,
+        0
+       ],
+       [
+        4,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "d.values",
+     "value": [
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       1,
+       1,
+       0
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "distance-disjoint-jaccard",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "jaccard"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "d.values",
+     "value": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "distance-proportional-raw-bray",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        4,
+        6
+       ],
+       [
+        1,
+        2,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "d.values",
+     "value": [
+      [
+       0,
+       0.3333333333333333
+      ],
+      [
+       0.3333333333333333,
+       0
+      ]
+     ],
+     "rtol": 4e-16,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "distance-euclidean-345",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@m",
+      "method": "euclidean"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "d.values",
+     "value": [
+      [
+       0,
+       5
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "distance-cosine-orthogonal",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        7
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "cosine"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "d.values",
+     "value": [
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "distance-squared-chord-disjoint",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        5,
+        0
+       ],
+       [
+        0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "squared_chord"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "d.values",
+     "value": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "exact binary fractions or one rounding"
+    }
+   ]
+  },
+  {
+   "id": "check-table-block-in-named-columns",
+   "operation": "check_table",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1,
+        10,
+        20
+       ],
+       [
+        2,
+        11,
+        21
+       ],
+       [
+        3,
+        12,
+        22
+       ],
+       [
+        4,
+        13,
+        23
+       ],
+       [
+        5,
+        10,
+        20
+       ],
+       [
+        6,
+        11,
+        21
+       ],
+       [
+        7,
+        12,
+        22
+       ],
+       [
+        8,
+        null,
+        5
+       ]
+      ],
+      "variables": [
+       "a",
+       "L",
+       "W"
+      ]
+     }
+    },
+    {
+     "id": "whole",
+     "op": "check_table",
+     "args": {
+      "x": "@m"
+     }
+    },
+    {
+     "id": "r",
+     "op": "check_table",
+     "args": {
+      "x": "@m",
+      "columns": {
+       "$tuple": [
+        "L",
+        "W"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "whole.clean",
+     "value": true,
+     "compare": "exact"
+    },
+    {
+     "path": "r.findings",
+     "value": [
+      "repeated_pairs",
+      "repeated_block"
+     ],
+     "compare": "codes"
+    },
+    {
+     "path": "r.findings.1.details.first",
+     "value": [
+      "1",
+      "2",
+      "3"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.findings.1.details.repeat",
+     "value": [
+      "5",
+      "6",
+      "7"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.n_samples",
+     "value": 7,
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

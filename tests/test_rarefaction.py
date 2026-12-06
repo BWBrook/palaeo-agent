@@ -1,33 +1,45 @@
-import copy
+"""Individual rarefaction and coverage: the ported kernel against enumeration, exact fractions, R and PAST 5.4."""
+
+import decimal
+import hashlib
+import json
+import math
 from fractions import Fraction
 from itertools import combinations
-import math
+from pathlib import Path
 
+import numpy as np
 import pytest
-from pydantic import ValidationError
 
-from palaeo_agent.core import AnalysisError
-from palaeo_agent.rarefaction import (
-    RarefactionResult, RarefactionSpec, analyse_rarefaction,
-    calculate_rarefaction, validate_rarefaction,
-)
+import palaeokit as pk
 
-
-def specification(**changes):
-    return RarefactionSpec.model_validate({"method": "rarefaction", "input": "counts.dat", "format": "past",
-        "orientation": "samples_by_taxa", "value_type": "count", "missing": "error", "empty_samples": "error", **changes})
+ROOT = Path(__file__).resolve().parents[1]
+REFERENCE = json.loads((ROOT / "benchmarks/past/references/assemblages-r.json").read_text())
+PAST = json.loads((ROOT / "benchmarks/past/references/rarefaction-past.json").read_text())
+LLANVIRN = ROOT / REFERENCE["input"]["path"]
 
 
-def analyse(rows, sizes="minimum_total", **changes):
-    return analyse_rarefaction(rows, sample_ids=[f"s{i}" for i in range(len(rows))],
-        taxon_ids=[f"t{i}" for i in range(len(rows[0]))], empty_samples="error", sizes=sizes, **changes)
+def analyse(rows, sizes="minimum_total", samples=None, taxa=None):
+    samples = samples or [f"s{i}" for i in range(len(rows))]
+    taxa = taxa or [f"t{i}" for i in range(len(rows[0]))]
+    return pk.rarefy(pk.counts(rows, samples=samples, taxa=taxa), sizes=sizes)
+
+
+def by_sample(result):
+    """{sample: {"sample": per-sample row, "estimates": [estimate rows]}} from the result tables."""
+    out = {}
+    for row in result.samples.rows():
+        out[row["sample"]] = {"sample": row, "estimates": []}
+    for row in result.estimates.rows():
+        out[row["sample"]]["estimates"].append(row)
+    return out
 
 
 def enumerated(counts, m):
     population = [taxon for taxon, count in enumerate(counts) for _ in range(count)]
     richness = [len({population[index] for index in draw}) for draw in combinations(range(len(population)), m)]
     mean = Fraction(sum(richness), len(richness))
-    variance = sum((value - mean)**2 for value in richness) / len(richness)
+    variance = sum((value - mean) ** 2 for value in richness) / len(richness)
     return float(mean), float(variance)
 
 
@@ -37,11 +49,20 @@ def exact_coverage(counts, m):
                          for x in counts if x and n - x >= m))
 
 
+@pytest.fixture(scope="module")
+def llanvirn():
+    if not LLANVIRN.is_file():
+        pytest.skip("llanvirn.dat not fetched")
+    data = LLANVIRN.read_bytes()
+    assert hashlib.sha256(data).hexdigest() == REFERENCE["input"]["sha256"]
+    return pk.read_past(data, kind="counts", orientation="taxa_by_samples")
+
+
 def test_enumerated_conditional_moments_and_exact_rational_coverage():
     for counts in ([3, 2, 1, 1], [4, 3, 2], [1, 1], [2, 2], [2, 1], [1, 0, 3]):
         total = sum(counts)
-        result = analyse([counts], sizes=list(range(1, total + 1)))
-        for estimate in result["samples"][0]["estimates"]:
+        result = by_sample(analyse([counts], sizes=list(range(1, total + 1))))["s0"]
+        for estimate in result["estimates"]:
             expected, variance = enumerated(counts, estimate["size"])
             assert estimate["expected_richness"] == pytest.approx(expected, rel=1e-12, abs=1e-14)
             assert estimate["variance"] == pytest.approx(variance, rel=1e-12, abs=1e-14)
@@ -50,201 +71,200 @@ def test_enumerated_conditional_moments_and_exact_rational_coverage():
                 assert estimate["coverage"] == pytest.approx(exact_coverage(counts, estimate["size"]), abs=1e-14)
 
 
-def test_single_specimen_and_one_taxon_do_not_require_ordination():
-    single = analyse([[1]])["samples"][0]
-    assert single["full_coverage"] is None
-    assert single["coverage_unavailable_reason"] == "coverage_unavailable_single_specimen"
-    assert single["estimates"][0] == {"size": 1, "expected_richness": 1, "variance": 0,
-        "conditional_sd": 0, "coverage": None, "coverage_unavailable_reason": "coverage_unavailable_single_specimen",
-        "variance_clamped": False}
-    one_taxon = analyse([[10, 0]], sizes=[1, 4, 10])["samples"][0]
-    assert one_taxon["full_coverage"] == 1
-    assert one_taxon["coverage_boundary"]
-    assert "does not establish" in one_taxon["coverage_note"]
-    assert all(row["expected_richness"] == 1 and row["variance"] == 0 and row["coverage"] == 1
-               for row in one_taxon["estimates"])
+def test_single_specimen_and_one_taxon():
+    single = analyse([[1]])
+    row = single.samples.rows()[0]
+    assert math.isnan(row["full_coverage"]) and math.isnan(single.estimates["coverage"][0])
+    assert single.value == 1 and single.estimates["variance"][0] == 0
+    assert "coverage_unavailable_single_specimen" in [d.code for d in single.diagnostics]
+    one_taxon = by_sample(analyse([[10, 0]], sizes=[1, 4, 10]))["s0"]
+    assert one_taxon["sample"]["full_coverage"] == 1 and one_taxon["sample"]["coverage_boundary"]
+    assert all(row["expected_richness"] == 1 and row["variance"] == 0 and row["coverage"] == 1 for row in one_taxon["estimates"])
 
 
 def test_all_singletons_and_f2_zero_boundaries():
-    singletons = analyse([[1, 1, 1, 1]], sizes=[1, 2, 4])["samples"][0]
-    assert singletons["full_coverage"] == pytest.approx(2 / 11)
-    assert not singletons["coverage_boundary"]
+    singletons = by_sample(analyse([[1, 1, 1, 1]], sizes=[1, 2, 4]))["s0"]
+    assert singletons["sample"]["full_coverage"] == pytest.approx(2 / 11)
+    assert not singletons["sample"]["coverage_boundary"]
     for estimate in singletons["estimates"]:
-        assert estimate["expected_richness"] == estimate["size"]
-        assert estimate["variance"] == 0
+        assert estimate["expected_richness"] == estimate["size"] and estimate["variance"] == 0
         if estimate["size"] < 4:
             assert estimate["coverage"] == 0
-    assert analyse([[5, 1]])["samples"][0]["coverage_boundary"]
-    assert analyse([[5, 1]])["samples"][0]["full_coverage"] == 1
-    assert analyse([[5, 1, 1]])["samples"][0]["full_coverage"] == pytest.approx(11 / 14)
-    with_doubleton = analyse([[3, 2, 1, 1]])["samples"][0]
-    assert with_doubleton["full_coverage"] == pytest.approx(37 / 49)
+    assert analyse([[5, 1]]).samples["coverage_boundary"][0]
+    assert analyse([[5, 1]]).samples["full_coverage"][0] == 1
+    assert analyse([[5, 1, 1]]).samples["full_coverage"][0] == pytest.approx(11 / 14)
+    assert analyse([[3, 2, 1, 1]]).samples["full_coverage"][0] == pytest.approx(37 / 49)
 
 
 @pytest.mark.parametrize("n", [3, 7, 19])
 def test_all_singleton_interpolated_coverage_is_exactly_zero(n):
-    result = analyse([[1] * n], sizes=[1, n - 1])
-    assert all(estimate["coverage"] == 0 for estimate in result["samples"][0]["estimates"])
+    assert np.all(analyse([[1] * n], sizes=[1, n - 1]).estimates["coverage"] == 0)
 
 
 @pytest.mark.parametrize("n", [10**9, 2**53 - 1])
 def test_extreme_imbalance_retains_tiny_variance(n):
-    estimate = analyse([[n - 1, 1]], sizes=[2])["samples"][0]["estimates"][0]
+    estimate = analyse([[n - 1, 1]], sizes=[2]).estimates.rows()[0]
     assert estimate["expected_richness"] == 1 + 2 / n
     assert estimate["variance"] == pytest.approx((2 / n) * (1 - 2 / n), rel=2e-15, abs=0)
     assert estimate["coverage"] == 1 - 1 / n
 
 
-def test_large_balanced_counts_are_explicitly_refused_without_long_products():
-    data = b".\tx\ty\na\t1000000000\t1000000000\n"
-    spec = specification(sizes=[10**9])
-    for function in (calculate_rarefaction, validate_rarefaction):
-        with pytest.raises(AnalysisError) as caught:
-            function(spec, data)
-        assert caught.value.code == "resource_limit"
-        assert caught.value.details["product_factors"] > caught.value.details["limit"]
-
-
-def test_resource_budget_is_for_whole_operation(monkeypatch):
-    import palaeo_agent.rarefaction as operation
-    monkeypatch.setattr(operation, "MAX_PAIR_TERMS", 3)
-    assert analyse([[3, 2, 1]], sizes=[2])["n"] == 1
-    with pytest.raises(AnalysisError) as caught:
-        analyse([[3, 2, 1], [3, 2, 1]], sizes=[2])
-    assert caught.value.code == "resource_limit"
-
-
-def test_taxon_and_sample_order_invariance_with_equal_weights():
-    matrix = [[3, 2, 2, 1], [1, 4, 1, 2], [2, 2, 2, 2]]
-    labels = ["z", "a", "y", "b"]
-    first = analyse_rarefaction(matrix, sample_ids=["a", "b", "c"], taxon_ids=labels,
-                                empty_samples="error", sizes=[4, 1, 3])
-    index = [2, 0, 3, 1]
-    second = analyse_rarefaction([[matrix[i][j] for j in index] for i in [2, 0, 1]],
-        sample_ids=["c", "a", "b"], taxon_ids=[labels[j] for j in index], empty_samples="error", sizes=[4, 1, 3])
-    assert first["sizes"] == [1, 3, 4]
-    assert {row["sample_id"]: row for row in first["samples"]} == {row["sample_id"]: row for row in second["samples"]}
-
-
-def test_identical_samples_repeated_blocks_and_zero_taxon_labels_are_retained():
-    result = analyse([[3, 2, 0], [2, 1, 0], [1, 3, 0]] * 2, sizes=[2])
-    assert result["taxon_ids"] == ["t0", "t1", "t2"]
-    assert all(row[2] == 0 for row in result["retained_counts"])
-    assert result["n"] == 6
-    assert {warning["code"] for warning in result["warnings"]} == {"identical_samples", "repeated_block"}
-
-
 def test_near_limit_multi_taxon_moments_against_exact_fractions():
     row = [2**53 - 5, 2, 2]
     n = sum(row)
-    result = analyse([row], sizes=[2, 3, 9])
-    for estimate in result["samples"][0]["estimates"]:
+    for estimate in analyse([row], sizes=[2, 3, 9]).estimates.rows():
         m = estimate["size"]
         denominator = math.comb(n, m)
         q = [Fraction(math.comb(n - x, m), denominator) if n - x >= m else Fraction(0) for x in row]
         expected = sum(1 - value for value in q)
-        covariance = sum((Fraction(math.comb(n - row[i] - row[j], m), denominator)
-                          if n - row[i] - row[j] >= m else Fraction(0)) - q[i] * q[j]
-                         for i in range(len(row)) for j in range(i))
+        covariance = sum((Fraction(math.comb(n - row[i] - row[j], m), denominator) if n - row[i] - row[j] >= m else Fraction(0))
+                         - q[i] * q[j] for i in range(len(row)) for j in range(i))
         variance = sum(value * (1 - value) for value in q) + 2 * covariance
         assert estimate["expected_richness"] == float(expected)
         assert estimate["variance"] == pytest.approx(float(variance), rel=2e-15, abs=0)
 
 
-@pytest.mark.parametrize("sizes", [[], [1, 1], [True], ["2"], [2.0], [1.5], [0], [-1], "2", (1, 2)])
-def test_strict_size_specification_and_in_memory_api(sizes):
-    with pytest.raises(ValidationError):
-        specification(sizes=sizes)
-    with pytest.raises(AnalysisError) as caught:
+def test_large_balanced_counts_are_refused_before_long_products():
+    with pytest.raises(pk.PalaeoError) as caught:
+        analyse([[10**9, 10**9]], sizes=[10**9])
+    assert caught.value.code == "resource_limit"
+    assert caught.value.details["product_factors"] > caught.value.details["limit"]
+
+
+def test_resource_budget_is_for_whole_operation(monkeypatch):
+    import palaeokit._rarefaction as module
+    monkeypatch.setattr(module, "MAX_PAIR_TERMS", 3)
+    assert len(analyse([[3, 2, 1]], sizes=[2]).samples) == 1
+    with pytest.raises(pk.PalaeoError) as caught:
+        analyse([[3, 2, 1], [3, 2, 1]], sizes=[2])
+    assert caught.value.code == "resource_limit"
+
+
+def test_taxon_and_sample_order_invariance():
+    matrix = [[3, 2, 2, 1], [1, 4, 1, 2], [2, 2, 2, 2]]
+    labels = ["z", "a", "y", "b"]
+    first = analyse(matrix, sizes=[4, 1, 3], samples=["a", "b", "c"], taxa=labels)
+    index = [2, 0, 3, 1]
+    second = analyse([[matrix[i][j] for j in index] for i in [2, 0, 1]], sizes=[4, 1, 3], samples=["c", "a", "b"],
+                     taxa=[labels[j] for j in index])
+    assert list(first.sizes) == [1, 3, 4]
+    assert by_sample(first) == by_sample(second)
+
+
+def test_identical_samples_and_repeated_blocks_are_warned_not_dropped():
+    with pytest.warns(pk.PalaeoWarning):
+        result = analyse([[3, 2, 0], [2, 1, 0], [1, 3, 0]] * 2, sizes=[2])
+    assert len(result.samples) == 6
+    assert {warning.code for warning in result.warnings} == {"identical_samples", "repeated_block"}
+
+
+@pytest.mark.parametrize("sizes", [[], [1, 1], [True], ["2"], [2.0], [1.5], [0], [-1], "2"])
+def test_strict_sizes(sizes):
+    with pytest.raises(pk.PalaeoError) as caught:
         analyse([[2, 1]], sizes=sizes)
     assert caught.value.code == "invalid_sizes"
 
 
-@pytest.mark.parametrize("value", [True, -1, 1.5, float("nan"), float("inf"), 2**53])
-def test_invalid_counts(value):
-    with pytest.raises(AnalysisError) as caught:
-        analyse([[value, 1]])
-    assert caught.value.code in {"invalid_count", "count_range"}
-
-
-def test_size_extrapolation_names_sample_and_total():
-    with pytest.raises(AnalysisError) as caught:
+def test_size_above_a_sample_total_is_refused_with_sample_and_total():
+    with pytest.raises(pk.PalaeoError) as caught:
         analyse([[2, 1], [1, 1]], sizes=[3])
     assert caught.value.code == "size_exceeds_total"
     assert caught.value.details == {"sample_id": "s1", "total": 2, "size": 3}
 
 
-def test_empty_policy_and_metadata_align_before_minimum_total():
-    data = b".\tx\ty\nempty\t0\t0\na\t2\t1\nb\t1\t1\n"
-    with pytest.raises(AnalysisError, match="Empty samples"):
-        calculate_rarefaction(specification(), data)
-    result = calculate_rarefaction(specification(empty_samples="drop", metadata="meta.csv"), data,
-                                  b"sample_id,group\nb,B\nempty,E\na,A\n")
-    assert result["sample_ids"] == ["a", "b"]
-    assert result["sizes"] == [2]
-    assert result["excluded"] == [{"sample_id": "empty", "reason": "empty_sample"}]
-    assert result["metadata"] == [{"sample_id": "a", "group": "A"}, {"sample_id": "b", "group": "B"}]
-    with pytest.raises(AnalysisError):
-        calculate_rarefaction(specification(empty_samples="drop"), b".\tx\na\t0\n")
-    with pytest.raises(AnalysisError):
-        analyse_rarefaction([], sample_ids=[], taxon_ids=["x"], empty_samples="drop")
+def test_proportions_and_empty_samples_are_refused():
+    with pytest.raises(pk.PalaeoError) as caught:
+        pk.rarefy(pk.abundance([[0.5, 0.5]], basis="proportion"))
+    assert caught.value.code == "requires_counts" and "Use the original specimen counts" in caught.value.hint
+    with pytest.raises(pk.PalaeoError) as caught:
+        analyse([[0, 0], [2, 1]])
+    assert caught.value.code == "empty_samples"
 
 
-def test_parser_orientation_delimiter_missing_and_validation_no_estimates(monkeypatch):
-    result = calculate_rarefaction(specification(format="delimited", delimiter="comma", orientation="taxa_by_samples"),
-                                  b"taxon,a,b\nx,2,1\ny,1,1\n")
-    assert result["orientation"] == "taxa_by_samples"
-    assert result["canonical_orientation"] == "samples_by_taxa"
-    assert result["retained_counts"] == [[2, 1], [1, 1]]
-    with pytest.raises(AnalysisError) as caught:
-        calculate_rarefaction(specification(), b".\tx\na\t.\n")
-    assert caught.value.code == "missing_counts"
-    import palaeo_agent.rarefaction as operation
-    def forbidden(*args, **kwargs):
-        raise AssertionError("preflight must not compute ratios")
-    monkeypatch.setattr(operation, "_absence", forbidden)
-    validation = validate_rarefaction(specification(sizes=[2]), b".\tx\ty\na\t3\t2\n")
-    assert validation["status"] == "valid"
-    assert validation["sizes"] == [2]
-
-
-@pytest.mark.parametrize("mutation", [
-    lambda r: r.update(n=2),
-    lambda r: r.update(sample_ids=["wrong"]),
-    lambda r: r.update(taxon_ids=["x"] * 4),
-    lambda r: r.update(sizes=[1]),
-    lambda r: r.update(sizes_requested=[1, 1]),
-    lambda r: r["retained_counts"][0].__setitem__(0, 5),
-    lambda r: r["retained_counts"][0].__setitem__(0, 3.5),
-    lambda r: r["samples"][0].update(f1=5),
-    lambda r: r["samples"][0].update(coverage_boundary=True),
-    lambda r: r["samples"][0].update(full_coverage=None),
-    lambda r: r["samples"][0]["estimates"][0].update(expected_richness=float("nan")),
-    lambda r: r["samples"][0]["estimates"][0].update(expected_richness=3),
-    lambda r: r["samples"][0]["estimates"][0].update(variance=-1),
-    lambda r: r["samples"][0]["estimates"][0].update(conditional_sd=1),
-    lambda r: r["samples"][0]["estimates"][0].update(coverage=None),
-    lambda r: r["samples"][0]["estimates"][0].update(coverage_unavailable_reason="coverage_unavailable_single_specimen"),
-    lambda r: r["samples"][0]["estimates"][0].update(coverage=1.1),
-])
-def test_result_tampering_is_rejected(mutation):
-    result = copy.deepcopy(analyse([[3, 2, 1, 1]], sizes=[2, 7]))
-    mutation(result)
-    with pytest.raises(ValidationError):
-        RarefactionResult.model_validate(result)
-
-
-def test_single_specimen_result_cannot_claim_coverage():
-    result = analyse([[1]])
-    result["samples"][0]["estimates"][0]["coverage"] = 1
-    with pytest.raises(ValidationError):
-        RarefactionResult.model_validate(result)
+def test_curve_mode_grids_each_sample_to_its_own_total():
+    result = pk.rarefy(pk.counts([[5, 3, 1, 1], [2, 1, 0, 0]], samples=["s0", "s1"]), sizes="curve", points=4)
+    sizes = {name: [int(s) for s, n in zip(result.estimates["size"], result.estimates.index) if n == name] for name in ("s0", "s1")}
+    assert sizes == {"s0": [1, 4, 7, 10], "s1": [1, 2, 3]} and result.sizes is None
+    curve = [r["expected_richness"] for r in result.estimates.rows() if r["sample"] == "s0"]
+    assert curve == sorted(curve) and curve[-1] == 4
 
 
 def test_results_do_not_depend_on_the_ambient_decimal_context():
-    import decimal
-    expected = analyse([[4, 2, 1], [1, 1, 5]], sizes=[2, 3])
+    expected = by_sample(analyse([[4, 2, 1], [1, 1, 5]], sizes=[2, 3]))
     with decimal.localcontext() as context:
         context.prec, context.rounding = 5, decimal.ROUND_FLOOR
         context.traps[decimal.Inexact] = True
-        assert analyse([[4, 2, 1], [1, 1, 5]], sizes=[2, 3]) == expected
+        assert by_sample(analyse([[4, 2, 1], [1, 1, 5]], sizes=[2, 3])) == expected
+
+
+def test_coverage_operation_equals_the_kernel_full_coverage():
+    rows = [[3, 2, 1, 1], [5, 1, 0, 0], [1, 1, 1, 1], [7, 0, 0, 0]]
+    coverage = pk.coverage(pk.counts(rows))
+    np.testing.assert_array_equal(coverage.values, analyse(rows, sizes=[1]).samples["full_coverage"])
+    assert coverage.boundary.tolist() == [False, True, False, True]
+    assert math.isnan(pk.coverage([[1, 0]]).value)
+
+
+# Committed independent references (vegan, pinned iNEXT source, PAST 5.4) ---------------------------------------------
+
+def check_reference_sample(actual, expected):
+    for key in ("total", "observed_richness", "f1", "f2"):
+        assert actual["sample"][key] == expected[key]
+    if expected["full_coverage"] is None:
+        assert math.isnan(actual["sample"]["full_coverage"])
+    else:
+        assert actual["sample"]["full_coverage"] == pytest.approx(expected["full_coverage"], rel=1e-10, abs=1e-12)
+    by_size = {item["size"]: item for item in expected["estimates"]}
+    for estimate in actual["estimates"]:
+        ref = by_size[estimate["size"]]
+        for key in ("expected_richness", "variance", "coverage"):
+            if ref[key] is None:
+                assert math.isnan(estimate[key])
+            else:
+                assert estimate[key] == pytest.approx(ref[key], rel=1e-10, abs=1e-12)
+        deterministic = (estimate["size"] in (1, expected["total"]) or expected["observed_richness"] == 1
+                         or expected["f1"] == expected["total"])
+        if deterministic:
+            assert estimate["variance"] == estimate["conditional_sd"] == 0
+        else:
+            assert estimate["conditional_sd"] == pytest.approx(ref["sd"], rel=1e-10, abs=1e-12)
+
+
+def test_reference_provenance():
+    script = ROOT / REFERENCE["generator"]
+    assert hashlib.sha256(script.read_bytes()).hexdigest() == REFERENCE["generator_sha256"]
+    assert REFERENCE["coverage_reference"]["function_name"] == "Chat.Ind"
+
+
+def test_llanvirn_minimum_total_matches_vegan_and_inext(llanvirn):
+    result = pk.rarefy(llanvirn)
+    assert list(result.sizes) == [13]
+    actual = by_sample(result)
+    for expected in REFERENCE["rarefaction"]["llanvirn"]:
+        check_reference_sample(actual[expected["sample_id"]], expected)
+
+
+@pytest.mark.parametrize("case", REFERENCE["rarefaction"]["fixtures"] + REFERENCE["rarefaction"]["llanvirn"],
+                         ids=lambda case: case["sample_id"])
+def test_rarefaction_boundaries_and_curves_match_r(case):
+    result = analyse([case["counts"]], sizes=[e["size"] for e in case["estimates"]], samples=[case["sample_id"]])
+    check_reference_sample(by_sample(result)[case["sample_id"]], case)
+
+
+def test_coverage_matches_inext_reference():
+    cases = REFERENCE["rarefaction"]["fixtures"] + REFERENCE["rarefaction"]["llanvirn"]
+    for case in cases:
+        value = float(pk.coverage(pk.counts([case["counts"]])))
+        if case["full_coverage"] is None:
+            assert math.isnan(value) and case["raw_inext_full_coverage"] == 1
+        else:
+            assert value == pytest.approx(case["full_coverage"], rel=1e-10, abs=1e-12)
+
+
+def test_fresh_past_export_matches_expectations_and_conditional_sd(llanvirn):
+    assert hashlib.sha256(LLANVIRN.read_bytes()).hexdigest() == PAST["input"]["sha256"]
+    result = pk.rarefy(llanvirn, sizes=list(range(1, 14)))
+    estimates = {(row["sample"], row["size"]): row for row in result.estimates.rows()}
+    for row in PAST["comparisons"]:
+        actual = estimates[row["sample_id"], row["size"]][row["quantity"]]
+        assert actual == pytest.approx(row["past"], rel=0, abs=row["tolerance"])

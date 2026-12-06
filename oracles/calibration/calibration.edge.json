@@ -1,0 +1,2929 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal or flag each must produce",
+  "note": "Refusal codes are part of the public contract; expected values follow from the definitions."
+ },
+ "cases": [
+  {
+   "id": "mat-constant-environment",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "k": 1,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "constant_environment"
+  },
+  {
+   "id": "mat-nan-environment",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": {
+       "$array": [
+        10,
+        "nan",
+        30,
+        40
+       ]
+      },
+      "k": 1,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "mat-inf-environment",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": {
+       "$array": [
+        10,
+        "inf",
+        30,
+        40
+       ]
+      },
+      "k": 1,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "mat-environment-length",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       1.0,
+       2.0,
+       3.0
+      ],
+      "k": 1,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "mat-two-training-samples",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       1.0,
+       2.0
+      ],
+      "k": 1,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "mat-all-zero-training-sample",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 1,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "mat-all-zero-fossil-sample",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "f",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 1,
+      "cutoff": 2.0,
+      "fossil": "@f"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "mat-occurrences-refused",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 1,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "mat-undeclared-float-table",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": {
+       "$array": [
+        [
+         1,
+         1,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         0,
+         1
+        ]
+       ]
+      },
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 1,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "undeclared_kind"
+  },
+  {
+   "id": "mat-unknown-validation",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 1,
+      "cutoff": 2.0,
+      "validation": "kfold"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "mat-one-bootstrap-replicate",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 1,
+      "cutoff": 2.0,
+      "validation": "bootstrap",
+      "n_boot": 1,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "mat-missing-metadata-column",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": "temperature",
+      "k": 1,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "missing_metadata_column"
+  },
+  {
+   "id": "wa-constant-environment",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ]
+     }
+    }
+   ],
+   "raises": "constant_environment"
+  },
+  {
+   "id": "wa-nan-environment",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": {
+       "$array": [
+        10,
+        "nan",
+        30,
+        40
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "wa-inf-environment",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": {
+       "$array": [
+        10,
+        "inf",
+        30,
+        40
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "wa-environment-length",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       1.0,
+       2.0,
+       3.0
+      ]
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "wa-two-training-samples",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       1.0,
+       2.0
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "wa-all-zero-training-sample",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ]
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "wa-all-zero-fossil-sample",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "f",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "fossil": "@f"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "wa-occurrences-refused",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ]
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "wa-undeclared-float-table",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": {
+       "$array": [
+        [
+         1,
+         1,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         0,
+         1
+        ]
+       ]
+      },
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ]
+     }
+    }
+   ],
+   "raises": "undeclared_kind"
+  },
+  {
+   "id": "wa-unknown-validation",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "validation": "kfold"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "wa-one-bootstrap-replicate",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "validation": "bootstrap",
+      "n_boot": 1,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "wa-missing-metadata-column",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": "temperature"
+     }
+    }
+   ],
+   "raises": "missing_metadata_column"
+  },
+  {
+   "id": "wapls-constant-environment",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       5.0,
+       5.0,
+       5.0,
+       5.0
+      ],
+      "components": 1
+     }
+    }
+   ],
+   "raises": "constant_environment"
+  },
+  {
+   "id": "wapls-nan-environment",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": {
+       "$array": [
+        10,
+        "nan",
+        30,
+        40
+       ]
+      },
+      "components": 1
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "wapls-inf-environment",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": {
+       "$array": [
+        10,
+        "inf",
+        30,
+        40
+       ]
+      },
+      "components": 1
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "wapls-environment-length",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       1.0,
+       2.0,
+       3.0
+      ],
+      "components": 1
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "wapls-two-training-samples",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       1.0,
+       2.0
+      ],
+      "components": 1
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "wapls-all-zero-training-sample",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "components": 1
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "wapls-all-zero-fossil-sample",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "f",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "components": 1,
+      "fossil": "@f"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "wapls-occurrences-refused",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "components": 1
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "wapls-undeclared-float-table",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": {
+       "$array": [
+        [
+         1,
+         1,
+         0,
+         0
+        ],
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         0,
+         0,
+         1
+        ]
+       ]
+      },
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "components": 1
+     }
+    }
+   ],
+   "raises": "undeclared_kind"
+  },
+  {
+   "id": "wapls-unknown-validation",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "components": 1,
+      "validation": "kfold"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "wapls-one-bootstrap-replicate",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "components": 1,
+      "validation": "bootstrap",
+      "n_boot": 1,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "wapls-missing-metadata-column",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": "temperature",
+      "components": 1
+     }
+    }
+   ],
+   "raises": "missing_metadata_column"
+  },
+  {
+   "id": "mat-training-smaller-than-k-plus-one",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 4,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "mat-k-zero",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 0,
+      "cutoff": 2.0
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "mat-negative-cutoff",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 1,
+      "cutoff": -0.1
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "mat-unknown-weighting",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "k": 1,
+      "cutoff": 2.0,
+      "weighting": "median"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "wa-unknown-deshrink",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "deshrink": "monotonic"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "wa-identical-assemblages",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ]
+     }
+    }
+   ],
+   "raises": "degenerate_fit"
+  },
+  {
+   "id": "wapls-too-many-components",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "components": 4
+     }
+    }
+   ],
+   "raises": "insufficient_components"
+  },
+  {
+   "id": "wapls-zero-components",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "components": 0
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "mat-duplicated-training-samples-warn",
+   "operation": "mat",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "mat",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       12.0,
+       30.0,
+       40.0,
+       20.0
+      ],
+      "k": 1,
+      "cutoff": 2.0,
+      "weighting": "inverse_distance",
+      "validation": "loo"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "value": "zero_distances",
+     "compare": "contains_code"
+    },
+    {
+     "path": "r.training.predicted_cv",
+     "value": [
+      12.0,
+      10.0,
+      40.0,
+      30.0,
+      10.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "each duplicate is the other's only nearest analogue (distance 0, floored to 1e-6 for weights)"
+    },
+    {
+     "path": "r.training.min_distance",
+     "value": [
+      0.0,
+      0.0,
+      0.5857864376269049,
+      0.5857864376269049,
+      0.5857864376269049
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "2 - sqrt(2) between (1/2,1/2) and (1,0)"
+    }
+   ]
+  },
+  {
+   "id": "wa-fossil-without-shared-taxa-withheld",
+   "operation": "wa",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "f",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        0,
+        0,
+        3
+       ],
+       [
+        1,
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wa",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "fossil": "@f",
+      "validation": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.fossil.no_shared_taxa",
+     "value": [
+      true,
+      false
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.warnings",
+     "value": "no_shared_taxa",
+     "compare": "contains_code"
+    }
+   ]
+  },
+  {
+   "id": "wapls-fossil-near-duplicate-taxon-name",
+   "operation": "wapls",
+   "steps": [
+    {
+     "id": "train",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "f",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        2,
+        3
+       ]
+      ],
+      "taxa": [
+       "a",
+       "b",
+       "c",
+       "D",
+       "e"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "wapls",
+     "args": {
+      "training": "@train",
+      "environment": [
+       10.0,
+       20.0,
+       30.0,
+       40.0
+      ],
+      "fossil": "@f",
+      "components": 1,
+      "validation": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "value": "near_duplicate_taxa",
+     "compare": "contains_code"
+    },
+    {
+     "path": "r.taxa.fossil_only",
+     "value": [
+      "D",
+      "e"
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.taxa.training_only",
+     "value": [
+      "d"
+     ],
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

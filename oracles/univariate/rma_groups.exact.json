@@ -1,0 +1,315 @@
+{
+ "class": "exact",
+ "source": {
+  "note": "Closed forms for a group and its copy shifted by +1 in y: the groups share covariances, so the common slope equals the group slope (SMA sign(Sxy) sqrt(Syy/Sxx); MA (d + sqrt(d^2 + 4 Sxy^2))/(2 Sxy)), the likelihood-ratio statistic is 0, the elevations differ by exactly 1 and the Wald statistic is 1/(2 varres/n), varres = SS(y - b x)/(n - 2), because the x means coincide (computed with Python floats from the definitions)"
+ },
+ "operation": "rma_groups",
+ "cases": [
+  {
+   "id": "shifted-copy-rma",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "y": [
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8,
+       2.1,
+       3.3,
+       3.9,
+       5.2,
+       5.8
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "method": "rma",
+      "transform": "none",
+      "missing": "error"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.common_slope.estimate",
+     "value": 0.9365895579174476,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "closed form; summation order"
+    },
+    {
+     "path": "r.groups.slope",
+     "value": [
+      0.9365895579174476,
+      0.9365895579174476
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "closed form; summation order"
+    },
+    {
+     "path": "r.slope_test.statistic",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "identical group covariances give l1b l2b = det at the common slope"
+    },
+    {
+     "path": "r.groups.elevation",
+     "value": [
+      0.2502313262476572,
+      1.2502313262476572
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "elevations differ by the shift"
+    },
+    {
+     "path": "r.elevation_test.statistic",
+     "value": 60.76110687773269,
+     "rtol": 1e-10,
+     "atol": 0.0,
+     "reason": "Wald: (a_b - a_a)^2 / (2 varres/n) with equal x means"
+    }
+   ]
+  },
+  {
+   "id": "shifted-copy-rma-log10-drop",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [10.0, 100.0, 1000.0, 10000.0, 100000.0, null, 10.0, 100.0, 1000.0, 10000.0, 100000.0],
+      "y": [12.589254117941673, 199.52623149688798, 794.3282347242815, 15848.93192461114, 63095.7344480193, 1.0,
+            125.89254117941673, 1995.2623149688798, 7943.282347242815, 158489.3192461114, 630957.344480193],
+      "groups": ["a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b"],
+      "method": "rma",
+      "transform": "log10",
+      "missing": "drop_pairs"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.common_slope.estimate",
+     "value": 0.9365895579174476,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "10^x, 10^y recover the exact shifted-copy values after log10 and dropping the null pair"
+    },
+    {
+     "path": "r.slope_test.statistic",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "identical group covariances"
+    },
+    {
+     "path": "r.elevation_test.statistic",
+     "value": 60.76110687773269,
+     "rtol": 1e-10,
+     "atol": 0.0,
+     "reason": "Wald statistic preserved under exact 10^y"
+    }
+   ]
+  },
+  {
+   "id": "shifted-copy-major_axis-log10-error",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [10.0, 100.0, 1000.0, 10000.0, 100000.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0],
+      "y": [12.589254117941673, 199.52623149688798, 794.3282347242815, 15848.93192461114, 63095.7344480193,
+            125.89254117941673, 1995.2623149688798, 7943.282347242815, 158489.3192461114, 630957.344480193],
+      "groups": ["a", "a", "a", "a", "a", "b", "b", "b", "b", "b"],
+      "method": "major_axis",
+      "transform": "log10",
+      "missing": "error"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.common_slope.estimate",
+     "value": 0.9361555444367908,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "10^x, 10^y recover the exact shifted-copy MA values after log10"
+    },
+    {
+     "path": "r.slope_test.statistic",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "identical group covariances"
+    },
+    {
+     "path": "r.elevation_test.statistic",
+     "value": 60.78834839570015,
+     "rtol": 1e-10,
+     "atol": 0.0,
+     "reason": "Wald statistic preserved under exact 10^y"
+    }
+   ]
+  },
+  {
+   "id": "shifted-copy-major_axis-none-drop",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [1, 2, 3, 4, 5, null, 1, 2, 3, 4, 5],
+      "y": [1.1, 2.3, 2.9, 4.2, 4.8, 9.0, 2.1, 3.3, 3.9, 5.2, 5.8],
+      "groups": ["a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b"],
+      "method": "major_axis",
+      "transform": "none",
+      "missing": "drop_pairs"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.common_slope.estimate",
+     "value": 0.9361555444367908,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact shifted-copy MA after dropping incomplete pair"
+    },
+    {
+     "path": "r.slope_test.statistic",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "identical group covariances"
+    },
+    {
+     "path": "r.n",
+     "value": 10,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "shifted-copy-major_axis",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "y": [
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8,
+       2.1,
+       3.3,
+       3.9,
+       5.2,
+       5.8
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "method": "major_axis",
+      "transform": "none",
+      "missing": "error"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.common_slope.estimate",
+     "value": 0.9361555444367908,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "closed form; summation order"
+    },
+    {
+     "path": "r.groups.slope",
+     "value": [
+      0.9361555444367908,
+      0.9361555444367908
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "closed form; summation order"
+    },
+    {
+     "path": "r.slope_test.statistic",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "identical group covariances give l1b l2b = det at the common slope"
+    },
+    {
+     "path": "r.groups.elevation",
+     "value": [
+      0.2515333666896278,
+      1.2515333666896278
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "elevations differ by the shift"
+    },
+    {
+     "path": "r.elevation_test.statistic",
+     "value": 60.78834839570015,
+     "rtol": 1e-10,
+     "atol": 0.0,
+     "reason": "Wald: (a_b - a_a)^2 / (2 varres/n) with equal x means"
+    }
+   ]
+  }
+ ]
+}

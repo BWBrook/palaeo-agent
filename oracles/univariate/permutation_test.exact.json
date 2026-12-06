@@ -1,0 +1,84 @@
+{
+ "class": "exact",
+ "source": {
+  "kind": "hand enumeration",
+  "note": "Six equally likely allocations of C(4, 2) = 6 for two samples of size 2: x = (10, 11), y = (1, 2) has mean difference +9.0, exceeded only by the observed allocation (p = 1/6); x = (1, 2), y = (10, 11) has median difference -9.0, with only the observed allocation <= -9.0 (p = 1/6)."
+ },
+ "operation": "permutation_test",
+ "cases": [
+  {
+   "id": "hand-mean-greater",
+   "steps": [
+    {
+     "id": "r",
+     "op": "permutation_test",
+     "args": {
+      "x": [10.0, 11.0],
+      "y": [1.0, 2.0],
+      "statistic": "mean_difference",
+      "alternative": "greater",
+      "permutations": 99
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 9.0,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "10.5 - 1.5"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.16666666666666666,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "1 / C(4, 2)"
+    },
+    {
+     "path": "r.exact",
+     "value": true,
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "hand-median-less",
+   "steps": [
+    {
+     "id": "r",
+     "op": "permutation_test",
+     "args": {
+      "x": [1.0, 2.0],
+      "y": [10.0, 11.0],
+      "statistic": "median_difference",
+      "alternative": "less",
+      "permutations": 99
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": -9.0,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "1.5 - 10.5"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.16666666666666666,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "1 / C(4, 2)"
+    },
+    {
+     "path": "r.exact",
+     "value": true,
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

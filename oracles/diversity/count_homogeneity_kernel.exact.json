@@ -1,0 +1,15 @@
+{
+ "class": "exact",
+ "operation": "count_homogeneity",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Weighted enumeration of fixed-margin tables (tail 3/5), exact integer Fisher tails in log10, hand Holm values"
+ },
+ "pytest": [
+  "tests/test_count_homogeneity.py::test_exact_weighted_enumeration_and_replay",
+  "tests/test_count_homogeneity.py::test_underflowed_fisher_values_are_flagged_and_bracketed",
+  "tests/test_count_homogeneity.py::test_ordinary_fisher_values_carry_no_bounds",
+  "tests/test_count_homogeneity.py::test_fisher_holm_effect_and_zero_limits_known_values",
+  "tests/test_count_homogeneity.py::test_holm_envelope_matches_holm_of_interval_bounds"
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal or warning each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "simper",
+ "cases": [
+  {
+   "id": "simper-single-group",
+   "operation": "simper",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "simper",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "A",
+       "A",
+       "A"
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_groups"
+  },
+  {
+   "id": "simper-empty-sample",
+   "operation": "simper",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "simper",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B"
+      ]
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "simper-negative-values",
+   "operation": "simper",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "clr",
+     "args": {
+      "x": "@c",
+      "zeros": "error"
+     }
+    },
+    {
+     "id": "r",
+     "op": "simper",
+     "args": {
+      "x": "@t",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B"
+      ]
+     }
+    }
+   ],
+   "raises": "negative_values"
+  },
+  {
+   "id": "simper-measurements",
+   "operation": "simper",
+   "steps": [
+    {
+     "id": "c",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        2.0
+       ],
+       [
+        2.0,
+        1.0
+       ],
+       [
+        0.5,
+        3.0
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "simper",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B"
+      ]
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "simper-distance-input",
+   "operation": "simper",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "simper",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ]
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "simper-singletons",
+   "operation": "simper",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        1
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "simper",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "single_pair"
+    }
+   ]
+  }
+ ]
+}

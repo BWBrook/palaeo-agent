@@ -1,0 +1,294 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/univariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "smatr": "3.5.2"
+    },
+    "note": "smatr::sma(method = 'MA', slope.test = k): coefficients and intervals from line.cis, test from slope.test"
+  },
+  "cases": [
+    {
+      "id": "smatr-ma-none-error",
+      "steps": [
+        {
+          "id": "r",
+          "op": "major_axis",
+          "args": {
+            "x": [25.050000000000001, 19.48, 28.219999999999999, 15.08, 26.170000000000002, 16.59, 23.100000000000001, 19.23, 5.3799999999999999, 5.6299999999999999, 11.289999999999999, 4, 20.75, 18, 6.2000000000000002, 14.4],
+            "y": [33.07, 21.809999999999999, 34.619999999999997, 17.030000000000001, 32.32, 20.949999999999999, 29.34, 25.899999999999999, 10.890000000000001, 3.7999999999999998, 12.210000000000001, 3.3100000000000001, 23.34, 23.43, 7.6600000000000001, 16.170000000000002],
+            "transform": "none",
+            "missing": "error",
+            "confidence": 0.94999999999999996,
+            "null_slope": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.slope",
+          "value": 1.3022223370679065,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": -1.3041018559780362,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.interval_shape",
+          "value": "bounded",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "category",
+          "compare": "exact"
+        },
+        {
+          "path": "r.intercept_interval",
+          "value": [-3.9432817273081655, 1.3350780153520931],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.slope_test.F",
+          "value": 25.320830845348524,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 1e-14,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 0.00018332664877274141,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.slope_interval",
+          "value": [1.1634585576959744, 1.4624691566956087],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        }
+      ],
+      "operation": "major_axis"
+    },
+    {
+      "id": "smatr-ma-log10-drop",
+      "steps": [
+        {
+          "id": "r",
+          "op": "major_axis",
+          "args": {
+            "x": [25.050000000000001, 19.48, 28.219999999999999, 15.08, 26.170000000000002, 16.59, 23.100000000000001, 19.23, 5.3799999999999999, 5.6299999999999999, 11.289999999999999, 4, 20.75, 18, 6.2000000000000002, 14.4],
+            "y": [33.07, 21.809999999999999, 34.619999999999997, 17.030000000000001, null, 20.949999999999999, 29.34, 25.899999999999999, 10.890000000000001, 3.7999999999999998, 12.210000000000001, 3.3100000000000001, 23.34, 23.43, 7.6600000000000001, 16.170000000000002],
+            "transform": "log10",
+            "missing": "drop_pairs",
+            "confidence": 0.94999999999999996,
+            "null_slope": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.slope",
+          "value": 1.1733840098880095,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": -0.12530662365686429,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.interval_shape",
+          "value": "bounded",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "category",
+          "compare": "exact"
+        },
+        {
+          "path": "r.intercept_interval",
+          "value": [-0.39294300535469151, 0.14232975804096293],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.slope_test.F",
+          "value": 3.0642444329536223,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 1e-14,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 0.1035791967055959,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.slope_interval",
+          "value": [0.96297318236130369, 1.4389702660807064],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        }
+      ],
+      "operation": "major_axis"
+    },
+    {
+      "id": "smatr-ma-negative",
+      "steps": [
+        {
+          "id": "r",
+          "op": "major_axis",
+          "args": {
+            "x": [1.2, 2.8999999999999999, 4.0999999999999996, 5.5, 6, 7.7999999999999998, 9.0999999999999996, 10.4],
+            "y": [9.8000000000000007, 9.0999999999999996, 8.3000000000000007, 6, 6.4000000000000004, 4.0999999999999996, 3.5, 1.8999999999999999],
+            "transform": "none",
+            "missing": "error",
+            "confidence": 0.94999999999999996,
+            "null_slope": -1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.slope",
+          "value": -0.90265671345668175,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": 11.440608191558006,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.interval_shape",
+          "value": "bounded",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "category",
+          "compare": "exact"
+        },
+        {
+          "path": "r.intercept_interval",
+          "value": [10.54729552990093, 12.333920853215082],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.slope_test.F",
+          "value": 2.763924246976182,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 1e-14,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 0.14747297197404829,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.slope_interval",
+          "value": [-1.0497627574474491, -0.77432977074167519],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        }
+      ],
+      "operation": "major_axis"
+    },
+    {
+      "id": "smatr-ma-through-vertical",
+      "steps": [
+        {
+          "id": "r",
+          "op": "major_axis",
+          "args": {
+            "x": [1, 1.3, 1.1000000000000001, 1.6000000000000001, 1.2],
+            "y": [2, 6.5, 1, 4.5, 7],
+            "transform": "none",
+            "missing": "error",
+            "confidence": 0.94999999999999996,
+            "null_slope": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.slope",
+          "value": 25.343961634940719,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": -27.22651242732649,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.interval_shape",
+          "value": "through_vertical",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "category",
+          "compare": "exact"
+        },
+        {
+          "path": "r.intercept_interval",
+          "value": [-141.13216156610505, 86.679136711452088],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.slope_test.F",
+          "value": 124.11154861038175,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 1e-14,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 0.0015498746581423806,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.slope_bounds",
+          "value": [-9.4933862295038232, 5.3786084064303328],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        }
+      ],
+      "operation": "major_axis"
+    }
+  ],
+  "operation": "major_axis"
+}

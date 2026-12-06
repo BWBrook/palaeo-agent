@@ -1,0 +1,296 @@
+{
+ "class": "exact",
+ "operation": "range_ci",
+ "source": {
+  "kind": "closed form",
+  "formula": "single endpoint: C = 1 - (1 + alpha)^-(H-1); total range: C = 1 - 2(1 + alpha)^-(H-1) + (1 + 2 alpha)^-(H-1) (PAST 5.4 manual, 'Range confidence intervals', citing Strauss & Sadler 1989 and Marshall 1990)",
+  "note": "each case chooses a rational alpha and H, evaluates C exactly as a fraction, passes its binary64 rounding as the confidence and expects alpha back; H = 2 total range uses the quadratic closed form alpha = (3C + sqrt(C^2 + 8C)) / (4(1 - C)) derived from C(1 + alpha)(1 + 2 alpha) = 2 alpha^2"
+ },
+ "cases": [
+  {
+   "id": "single-H3-alpha-half",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 3,
+      "range_length": 10,
+      "confidence": 0.5555555555555556,
+      "method": "single_endpoint"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.alpha",
+     "value": 0.5,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "confidence is the binary64 rounding of 5/9"
+    },
+    {
+     "path": "r.extension",
+     "value": 5.0,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "confidence is the binary64 rounding of 5/9"
+    }
+   ]
+  },
+  {
+   "id": "single-H11-alpha-one",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 11,
+      "range_length": 7,
+      "confidence": 0.9990234375,
+      "method": "single_endpoint"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.alpha",
+     "value": 1.0,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "confidence 1 - 2^-10 is exact in binary64"
+    },
+    {
+     "path": "r.extension",
+     "value": 7.0,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "confidence 1 - 2^-10 is exact in binary64"
+    }
+   ]
+  },
+  {
+   "id": "single-H2-median",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 2,
+      "range_length": 4,
+      "confidence": 0.5,
+      "method": "single_endpoint"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.alpha",
+     "value": 1.0,
+     "rtol": 1e-15,
+     "atol": 0,
+     "reason": "limit identity: H = 2, C = 1/2 gives alpha = 1"
+    },
+    {
+     "path": "r.extension",
+     "value": 4.0,
+     "rtol": 1e-15,
+     "atol": 0,
+     "reason": "limit identity: H = 2, C = 1/2 gives alpha = 1"
+    }
+   ]
+  },
+  {
+   "id": "total-H3-alpha-half",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 3,
+      "range_length": 10,
+      "confidence": 0.3611111111111111,
+      "method": "total_range"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.alpha",
+     "value": 0.5,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "confidence is the binary64 rounding of 13/36; root found by Brent's method to a few ulp"
+    },
+    {
+     "path": "r.extension",
+     "value": 5.0,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "confidence is the binary64 rounding of 13/36; root found by Brent's method to a few ulp"
+    }
+   ]
+  },
+  {
+   "id": "total-H11-alpha-one",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 11,
+      "range_length": 7,
+      "confidence": 0.9980638100878084,
+      "method": "total_range"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.alpha",
+     "value": 1.0,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "confidence 1 - 2/1024 + 3^-10 rounded to binary64; root found by Brent's method"
+    },
+    {
+     "path": "r.extension",
+     "value": 7.0,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "confidence 1 - 2/1024 + 3^-10 rounded to binary64; root found by Brent's method"
+    }
+   ]
+  },
+  {
+   "id": "total-H2-closed-form",
+   "steps": [
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "horizons": 2,
+      "range_length": 1.0,
+      "confidence": 0.95,
+      "method": "total_range"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.alpha",
+     "value": 28.829523311823305,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "quadratic closed form in double precision versus Brent's root"
+    }
+   ]
+  },
+  {
+   "id": "from-ranges-single-endpoint",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "t1",
+       "t2",
+       "t3",
+       "t4"
+      ],
+      "positions": [
+       10,
+       20,
+       30,
+       40
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "op": "ranges",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    },
+    {
+     "id": "r",
+     "op": "range_ci",
+     "args": {
+      "ranges": "@g",
+      "confidence": 0.95,
+      "method": "single_endpoint"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.alpha",
+     "value": [
+      3.472135954999578,
+      null,
+      null
+     ],
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "(1 - 0.95)^(-1/2) - 1 for t1 (H = 3); t2 and t3 have one horizon, so no interval"
+    },
+    {
+     "path": "r.table.first_bound",
+     "value": [
+      144.16407864998735,
+      null,
+      null
+     ],
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "first appearance at depth 40 extended deeper (older) by alpha * 30"
+    },
+    {
+     "path": "r.table.last_bound",
+     "value": [
+      -94.16407864998733,
+      null,
+      null
+     ],
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "last appearance at depth 10 extended shallower (younger) by alpha * 30"
+    },
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "single_horizon"
+    }
+   ]
+  }
+ ]
+}

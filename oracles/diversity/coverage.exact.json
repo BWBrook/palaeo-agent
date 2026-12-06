@@ -1,0 +1,76 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "oracles/diversity/exact_generator.py",
+  "kind": "closed forms and exact enumeration",
+  "note": "Chao-Jost coverage as exact rationals, including f2 = 0 and f1 = 0 boundaries"
+ },
+ "cases": [
+  {
+   "id": "rational-coverage",
+   "operation": "coverage",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        1,
+        1
+       ],
+       [
+        5,
+        1,
+        1,
+        0
+       ],
+       [
+        3,
+        2,
+        1,
+        1
+       ],
+       [
+        5,
+        1,
+        0,
+        0
+       ],
+       [
+        6,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "coverage",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      0.18181818181818182,
+      0.7857142857142857,
+      0.7551020408163265,
+      1.0,
+      1.0
+     ],
+     "rtol": 1e-15,
+     "atol": 0.0,
+     "reason": "2/11, 11/14, 37/49 and boundary values 1 as exact rationals"
+    }
+   ]
+  }
+ ]
+}

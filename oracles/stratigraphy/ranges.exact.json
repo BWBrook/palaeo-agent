@@ -1,0 +1,219 @@
+{
+ "class": "exact",
+ "operation": "ranges",
+ "source": {
+  "kind": "hand truth table",
+  "note": "t1 at depths 10, 20, 40; t2 only at 20 (a single-level taxon); t3 only at 30; t4 absent. Older is deeper (older='larger'), or, read as forward bin numbers, older is smaller"
+ },
+ "cases": [
+  {
+   "id": "single-level-taxon-depths",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "t1",
+       "t2",
+       "t3",
+       "t4"
+      ],
+      "positions": [
+       10,
+       20,
+       30,
+       40
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ranges",
+     "args": {
+      "x": "@o",
+      "older": "larger"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.ranges.first_appearance",
+     "value": [
+      40,
+      20,
+      30
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "positions"
+    },
+    {
+     "path": "r.ranges.last_appearance",
+     "value": [
+      10,
+      20,
+      30
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "positions"
+    },
+    {
+     "path": "r.ranges.horizons",
+     "value": [
+      3,
+      1,
+      1
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "counts"
+    },
+    {
+     "path": "r.ranges.range_length",
+     "value": [
+      30,
+      0,
+      0
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "differences"
+    },
+    {
+     "path": "r.ranges.levels_spanned",
+     "value": [
+      4,
+      1,
+      1
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "counts"
+    },
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "absent_taxa"
+    }
+   ]
+  },
+  {
+   "id": "single-level-taxon-bins",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0
+       ]
+      ],
+      "taxa": [
+       "t1",
+       "t2",
+       "t3",
+       "t4"
+      ],
+      "positions": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ranges",
+     "args": {
+      "x": "@o",
+      "older": "smaller"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.ranges.first_appearance",
+     "value": [
+      1,
+      2,
+      3
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "positions"
+    },
+    {
+     "path": "r.ranges.last_appearance",
+     "value": [
+      4,
+      2,
+      3
+     ],
+     "rtol": 0,
+     "atol": 0,
+     "reason": "positions"
+    },
+    {
+     "path": "r.ranges.first_sample",
+     "compare": "exact",
+     "value": [
+      "1",
+      "2",
+      "3"
+     ]
+    }
+   ]
+  }
+ ]
+}

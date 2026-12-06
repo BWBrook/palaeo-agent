@@ -1,0 +1,312 @@
+{
+ "class": "exact",
+ "source": {
+  "derivation": "b = 2a exactly: one non-null axis; covariance eigenvalue var(a) + var(b) = 5 var(a) with var(a) = 5/3, loading (1, 2)/sqrt(5); correlation eigenvalues (2, 0); a constant or all-zero column adds nothing under covariance and, when dropped, leaves the correlation result unchanged"
+ },
+ "operation": "pca",
+ "cases": [
+  {
+   "id": "collinear-covariance",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "a": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+       ],
+       "b": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "covariance",
+      "constant": "error"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      8.333333333333334,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.explained",
+     "value": [
+      1.0,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.rank",
+     "value": 1,
+     "rtol": 0,
+     "atol": 0,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.loadings",
+     "value": [
+      [
+       0.4472135954999579
+      ],
+      [
+       0.8944271909999159
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision",
+     "compare": "column_sign"
+    },
+    {
+     "path": "r.scores",
+     "value": [
+      [
+       -3.3541019662496847
+      ],
+      [
+       -1.118033988749895
+      ],
+      [
+       1.118033988749895
+      ],
+      [
+       3.3541019662496847
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision",
+     "compare": "column_sign"
+    }
+   ]
+  },
+  {
+   "id": "collinear-correlation",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "a": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+       ],
+       "b": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "correlation",
+      "constant": "error"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      2.0,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.total_variance",
+     "value": 2.0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    }
+   ]
+  },
+  {
+   "id": "collinear-correlation-constant-dropped",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "a": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+       ],
+       "b": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+       ],
+       "c": [
+        5.0,
+        5.0,
+        5.0,
+        5.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "correlation",
+      "constant": "drop"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      2.0,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.dropped_columns",
+     "value": [
+      "c"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "collinear-covariance-zero-column-kept",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "a": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+       ],
+       "b": [
+        2.0,
+        4.0,
+        6.0,
+        8.0
+       ],
+       "z": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "covariance",
+      "constant": "error"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      8.333333333333334,
+      0.0,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    }
+   ]
+  },
+  {
+   "id": "collinear-covariance-constant-dropped",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "a": [1.0, 2.0, 3.0, 4.0],
+       "b": [2.0, 4.0, 6.0, 8.0],
+       "c": [5.0, 5.0, 5.0, 5.0]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "pca",
+     "args": {
+      "x": "@m",
+      "matrix": "covariance",
+      "constant": "drop"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [8.333333333333334, 0.0],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "dropping a constant column leaves the covariance spectrum unchanged"
+    },
+    {
+     "path": "r.dropped_columns",
+     "value": ["c"],
+     "compare": "exact"
+    }
+   ]
+  }
+ ]
+}

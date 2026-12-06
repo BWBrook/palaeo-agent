@@ -1,0 +1,10 @@
+{
+ "class": "edge",
+ "source": {"note": "Ported legacy refusals: degenerate replicates refused rather than dropped, the index budget refused before allocation, unbounded Monte Carlo endpoint bands, overflow inside the bootstrap and in the summaries"},
+ "operation": "rma_paired",
+ "pytest": ["tests/test_rma_paired.py::test_degenerate_draws_are_refused_not_dropped",
+            "tests/test_rma_paired.py::test_budget_is_refused_before_allocation",
+            "tests/test_rma_paired.py::test_extreme_endpoint_bands_keep_unbounded_limits",
+            "tests/test_rma_paired.py::test_overflow_only_in_bootstrap_is_a_structured_refusal",
+            "tests/test_rma_paired.py::test_summary_overflow_is_a_structured_refusal"]
+}

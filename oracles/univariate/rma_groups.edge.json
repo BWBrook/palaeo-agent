@@ -1,0 +1,320 @@
+{
+ "class": "edge",
+ "source": {
+  "note": "Refusals: one group, a group of one or two pairs, a group on an exact line, zero covariance in a group, misaligned labels, missing labels, NaN, non-positive log10"
+ },
+ "operation": "rma_groups",
+ "cases": [
+  {
+   "id": "one-group",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "y": [
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a"
+      ]
+     }
+    }
+   ],
+   "raises": "too_few_groups"
+  },
+  {
+   "id": "group-of-one",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       3
+      ],
+      "y": [
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8,
+       3.0
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "group_too_small"
+  },
+  {
+   "id": "exact-line-group",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "y": [
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "degenerate_inference"
+  },
+  {
+   "id": "zero-covariance-group",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       -1,
+       0,
+       1
+      ],
+      "y": [
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8,
+       1,
+       0,
+       1
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "zero_covariance"
+  },
+  {
+   "id": "misaligned-groups",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "y": [
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a"
+      ]
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "missing-label",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "y": [
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8
+      ],
+      "groups": [
+       "a",
+       "a",
+       null,
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "missing_group_label"
+  },
+  {
+   "id": "nan",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "nan",
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      "y": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       7
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "nonpositive-log10",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma_groups",
+     "args": {
+      "x": [
+       0,
+       2,
+       3,
+       4,
+       5,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "y": [
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8,
+       1.1,
+       2.3,
+       2.9,
+       4.2,
+       4.8
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b"
+      ],
+      "transform": "log10"
+     }
+    }
+   ],
+   "raises": "nonpositive_log"
+  }
+ ]
+}

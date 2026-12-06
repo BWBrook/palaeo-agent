@@ -1,0 +1,18 @@
+{
+ "class": "edge",
+ "operation": "rarefy",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Refusals, resource budget, degenerate samples, table-hygiene warnings and decimal-context independence"
+ },
+ "pytest": [
+  "tests/test_rarefaction.py::test_strict_sizes",
+  "tests/test_rarefaction.py::test_size_above_a_sample_total_is_refused_with_sample_and_total",
+  "tests/test_rarefaction.py::test_large_balanced_counts_are_refused_before_long_products",
+  "tests/test_rarefaction.py::test_resource_budget_is_for_whole_operation",
+  "tests/test_rarefaction.py::test_proportions_and_empty_samples_are_refused",
+  "tests/test_rarefaction.py::test_single_specimen_and_one_taxon",
+  "tests/test_rarefaction.py::test_identical_samples_and_repeated_blocks_are_warned_not_dropped",
+  "tests/test_rarefaction.py::test_results_do_not_depend_on_the_ambient_decimal_context"
+ ]
+}

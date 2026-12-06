@@ -1,0 +1,73 @@
+{
+  "class": "past",
+  "source": {
+    "extractor": "references/r/ordination_oracles.R",
+    "capture": "references/past/captures/c4-bray-raw/capture.json",
+    "comparator": "PAST 5.4 (bundle 1.0.12), Multivariate > Ordination > Principal coordinates, Bray-Curtis, c = 2, eigenvalue scale on",
+    "note": "Expected values are read by the generator from the native PAST Copy exports (eigenvalues.tsv, scores.tsv); coordinates compared on the first four axes only, as in the capture notes"
+  },
+  "operation": "pcoa",
+  "cases": [
+    {
+      "id": "past-c4-bray-raw",
+      "steps": [
+        {
+          "id": "c",
+          "op": "read_past",
+          "args": {
+            "source": {
+              "$file": "benchmarks/past/legacy-data/llanvirn.dat",
+              "sha256": "a39a2ec7ef405623efdac5e5cd2b9be7dd38e5ca98c4fe9efa4dab2cda076f37"
+            },
+            "kind": "counts",
+            "orientation": "taxa_by_samples"
+          }
+        },
+        {
+          "id": "d",
+          "op": "distance",
+          "args": {
+            "x": "@c",
+            "method": "bray_curtis"
+          }
+        },
+        {
+          "id": "r",
+          "op": "pcoa",
+          "args": {
+            "x": "@d",
+            "dimensions": 4
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.eigenvalues",
+          "value": [1.3213999999999999, 0.32967999999999997, 0.27854000000000001, 0.10866000000000001, 0.047808000000000003, 0.042285999999999997, 0.018796, 0.0014672000000000001, 1.3556e-16, -0.0014012],
+          "rtol": 5.0000000000000002e-05,
+          "atol": 1.0000000000000001e-09,
+          "reason": "PAST exports 5 significant digits: a half unit in the last place is at most 5e-5 relative; atol covers exported zeros and the structural null eigenvalue"
+        },
+        {
+          "path": "r.scores",
+          "value": [
+            [0.36149999999999999, 0.015935999999999999, -0.10754, 0.070300000000000001],
+            [0.30879000000000001, -0.029694999999999999, -0.063889000000000001, -0.068861000000000006],
+            [0.33807999999999999, -0.0066709999999999998, -0.096362000000000003, 0.049414],
+            [0.11981, -0.20075000000000001, -0.038484999999999998, -0.23286999999999999],
+            [0.36426999999999998, 0.073029999999999998, -0.12035999999999999, 0.12019000000000001],
+            [0.24121999999999999, 0.19902, 0.44377, -0.025877000000000001],
+            [-0.51781999999999995, 0.056557000000000003, -0.051286999999999999, 0.070344000000000004],
+            [-0.36529, -0.23213, 0.14402999999999999, 0.11858],
+            [-0.34597, -0.23630999999999999, 0.020223999999999999, -0.011518],
+            [-0.50458000000000003, 0.36101, -0.13009999999999999, -0.089704000000000006]
+          ],
+          "rtol": 5.0000000000000002e-05,
+          "atol": 1.0000000000000001e-09,
+          "reason": "PAST exports 5 significant digits: a half unit in the last place is at most 5e-5 relative; atol covers exported zeros and the structural null eigenvalue",
+          "compare": "column_sign"
+        }
+      ]
+    }
+  ]
+}

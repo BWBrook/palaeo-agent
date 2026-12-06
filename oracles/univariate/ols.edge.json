@@ -1,0 +1,212 @@
+{
+ "class": "edge",
+ "source": {
+  "note": "Refusals: two pairs (no residual df), constant x, constant y, NaN/Inf, non-positive log10, undeclared missing, misaligned inputs, invalid confidence"
+ },
+ "operation": "ols",
+ "cases": [
+  {
+   "id": "two-pairs",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2
+      ],
+      "y": [
+       3,
+       5
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_pairs"
+  },
+  {
+   "id": "constant-x",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       2,
+       2,
+       2
+      ],
+      "y": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "raises": "zero_variance"
+  },
+  {
+   "id": "constant-y",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       4,
+       4,
+       4
+      ]
+     }
+    }
+   ],
+   "raises": "zero_variance"
+  },
+  {
+   "id": "nan",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "nan",
+        3
+       ]
+      },
+      "y": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "inf",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": {
+       "$array": [
+        1,
+        "inf",
+        3
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "nonpositive-log10",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       0,
+       2,
+       3
+      ],
+      "transform": "log10"
+     }
+    }
+   ],
+   "raises": "nonpositive_log"
+  },
+  {
+   "id": "undeclared-missing",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       null,
+       4
+      ],
+      "y": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    }
+   ],
+   "raises": "missing_pairs"
+  },
+  {
+   "id": "misaligned",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "pair_alignment"
+  },
+  {
+   "id": "bad-confidence",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       3,
+       2
+      ],
+      "confidence": 95.0
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "class": "exact",
+  "operation": "range_ci",
+  "source": {
+    "kind": "closed-form binomial coverage",
+    "note": "For five iid continuous gaps, the second and fourth order statistics bracket the population median with probability (10+10)/32. At q=C=0.95 a finite upper rank first exists when 0.95^n <= 0.025, at n=72.",
+    "reference": "https://doi.org/10.1017/S0094837300012938"
+  },
+  "variants": {"method": ["marshall"]},
+  "pytest": ["tests/test_ranges.py::test_marshall_binomial_quantile_interval", "tests/test_ranges.py::test_marshall_small_sample_reports_open_bound"]
+}

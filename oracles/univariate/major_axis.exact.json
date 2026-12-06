@@ -1,0 +1,224 @@
+{
+ "class": "exact",
+ "source": {
+  "note": "Hand-computed: x = (1,2,3), y = (1,3,2): Sxx = Syy = 2, Sxy = 1, so d = 0 and the major axis has slope (0 + sqrt(4))/2 = 1 and intercept 2 - 2 = 0; with one residual df the interval covers every slope (discriminant 4 - 4 F(0.95;1,1) * 3 < 0). Exact line y = 1 + 2x: slope 2 and a degenerate interval [2, 2]"
+ },
+ "operation": "major_axis",
+ "cases": [
+  {
+   "id": "hand-three-points",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       3,
+       2
+      ],
+      "transform": "none",
+      "missing": "error",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.interval_shape",
+     "value": "unbounded",
+     "compare": "exact",
+     "reason": "F(0.95;1,1) = 161.4"
+    }
+   ]
+  },
+  {
+   "id": "exact-line",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       3,
+       5,
+       7,
+       9
+      ],
+      "transform": "none",
+      "missing": "error",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.intercept",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.slope_interval",
+     "value": [
+      2,
+      2
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.warnings",
+     "value": "perfect_fit",
+     "compare": "contains_code"
+    }
+   ]
+  },
+  {
+   "id": "power-law-log10-drop",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [
+       1,
+       10,
+       100,
+       null
+      ],
+      "y": [
+       10,
+       1000,
+       100000,
+       3
+      ],
+      "transform": "log10",
+      "missing": "drop_pairs",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "log10 of exact powers of ten"
+    },
+    {
+     "path": "r.intercept",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "log10 of exact powers of ten"
+    }
+   ]
+  },
+  {
+   "id": "power-law-log10-error",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [1, 10, 100],
+      "y": [10, 1000, 100000],
+      "transform": "log10",
+      "missing": "error",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "log10 of exact powers of ten"
+    },
+    {
+     "path": "r.intercept",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "log10 of exact powers of ten"
+    }
+   ]
+  },
+  {
+   "id": "hand-three-points-drop-pairs",
+   "steps": [
+    {
+     "id": "r",
+     "op": "major_axis",
+     "args": {
+      "x": [1, 2, null, 3],
+      "y": [1, 3, 9, 2],
+      "transform": "none",
+      "missing": "drop_pairs",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic after dropping incomplete pair"
+    },
+    {
+     "path": "r.intercept",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "double-precision arithmetic after dropping incomplete pair"
+    },
+    {
+     "path": "r.n",
+     "value": 3,
+     "compare": "exact",
+     "reason": "count"
+    }
+   ]
+  }
+ ]
+}

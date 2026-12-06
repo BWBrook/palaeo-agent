@@ -1,0 +1,12 @@
+{
+ "class": "past",
+ "operation": "rarefy",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Committed benchmarks/past/references/rarefaction-past.json: PAST 5.4 Individual rarefaction export, all ten llanvirn samples, sizes 1-13, expectation and conditional SD at six significant digits"
+ },
+ "variants": {"sizes": ["<specified>"]},
+ "pytest": [
+  "tests/test_rarefaction.py::test_fresh_past_export_matches_expectations_and_conditional_sd"
+ ]
+}

@@ -1,0 +1,10 @@
+title = "palaeokit gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Committed benchmark expectation key names (non-secret snake_case metric labels)"
+paths = [
+  '''^recipes/analyses/expected\.json$''',
+]

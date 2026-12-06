@@ -1,0 +1,779 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal or warning each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "permdisp",
+ "cases": [
+  {
+   "id": "permdisp-single-group",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "A",
+       "A",
+       "A"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "insufficient_groups"
+  },
+  {
+   "id": "permdisp-group-of-one",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "C"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "small_groups"
+  },
+  {
+   "id": "permdisp-identical-samples",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "zero_total_variation"
+  },
+  {
+   "id": "permdisp-blank-label",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "missing_group_label"
+  },
+  {
+   "id": "permdisp-permutation-budget",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 10000001,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "resource_limit"
+  },
+  {
+   "id": "permdisp-counts-not-distance",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "permdisp-strata-single-group-blocks",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "strata": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "no_alternative_allocation"
+  },
+  {
+   "id": "permdisp-ordered-positions-refuse",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ],
+      "positions": [
+       1.0,
+       2.0,
+       3.0,
+       4.0,
+       5.0,
+       6.0
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "ordered_design"
+  },
+  {
+   "id": "permdisp-strata-block-with-one-group",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "strata": [
+       "k",
+       "k",
+       "m",
+       "m",
+       "m",
+       "n"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "single_group_strata"
+    }
+   ]
+  },
+  {
+   "id": "permdisp-equal-distances-to-centroid",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "undefined_observed_statistic"
+  },
+  {
+   "id": "permdisp-unknown-centre",
+   "operation": "permdisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permdisp",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "centre": "mean",
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}

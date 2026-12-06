@@ -1,0 +1,8 @@
+{
+ "class": "exact",
+ "source": {"note": "Ported legacy check: every one of 999 replicate slopes recomputed in pure Python (closed form sign(Sxy) sqrt(Syy/Sxx)) from the seeded PCG64 index draw, the percentile interval against numpy.quantile, and the identity, swap and shared-column controls"},
+ "operation": "rma_paired",
+ "variants": {"transform": ["log10", "none"], "missing": ["error"]},
+ "pytest": ["tests/test_rma_paired.py::test_replicates_recompute_independently_and_replay",
+            "tests/test_rma_paired.py::test_identity_and_swap_controls"]
+}

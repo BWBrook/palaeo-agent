@@ -1,0 +1,235 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "hclust",
+ "cases": [
+  {
+   "id": "hclust-bootstrap-on-distance",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        0,
+        1,
+        2
+       ],
+       [
+        2,
+        1,
+        0,
+        1
+       ],
+       [
+        3,
+        2,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hclust",
+     "args": {
+      "x": "@d",
+      "method": "average",
+      "bootstrap": 10
+     }
+    }
+   ],
+   "raises": "bootstrap_needs_table"
+  },
+  {
+   "id": "hclust-table-without-metric",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        5,
+        0,
+        3,
+        1
+       ],
+       [
+        5,
+        0,
+        3,
+        1
+       ],
+       [
+        0,
+        4,
+        1,
+        6
+       ],
+       [
+        0,
+        4,
+        1,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hclust",
+     "args": {
+      "x": "@c",
+      "method": "average"
+     }
+    }
+   ],
+   "raises": "missing_metric"
+  },
+  {
+   "id": "hclust-k-too-large",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        0,
+        1,
+        2
+       ],
+       [
+        2,
+        1,
+        0,
+        1
+       ],
+       [
+        3,
+        2,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hclust",
+     "args": {
+      "x": "@d",
+      "method": "average",
+      "k": 5
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "hclust-nan",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         0,
+         "nan",
+         1
+        ],
+        [
+         "nan",
+         0,
+         1
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "hclust",
+     "args": {
+      "x": "@d",
+      "method": "single"
+     }
+    }
+   ],
+   "raises": "invalid_distance"
+  },
+  {
+   "id": "hclust-unknown-method",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        2,
+        3
+       ],
+       [
+        1,
+        0,
+        1,
+        2
+       ],
+       [
+        2,
+        1,
+        0,
+        1
+       ],
+       [
+        3,
+        2,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hclust",
+     "args": {
+      "x": "@d",
+      "method": "centroid"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "class": "r",
+ "operation": "coverage",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Committed assemblages-r.json: unmodified iNEXT 3.0.2 Chat.Ind executed from pinned source (single-specimen value recorded separately; palaeokit reports NaN)"
+ },
+ "pytest": [
+  "tests/test_rarefaction.py::test_coverage_matches_inext_reference"
+ ]
+}

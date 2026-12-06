@@ -1,0 +1,711 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal or warning each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "permanova",
+ "cases": [
+  {
+   "id": "permanova-single-group",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "A",
+       "A",
+       "A"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "insufficient_groups"
+  },
+  {
+   "id": "permanova-group-of-one",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "C"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "small_groups"
+  },
+  {
+   "id": "permanova-identical-samples",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "zero_total_variation"
+  },
+  {
+   "id": "permanova-blank-label",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "missing_group_label"
+  },
+  {
+   "id": "permanova-permutation-budget",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 10000001,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "resource_limit"
+  },
+  {
+   "id": "permanova-counts-not-distance",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "permanova-strata-single-group-blocks",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "strata": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "no_alternative_allocation"
+  },
+  {
+   "id": "permanova-ordered-positions-refuse",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ],
+      "positions": [
+       1.0,
+       2.0,
+       3.0,
+       4.0,
+       5.0,
+       6.0
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "ordered_design"
+  },
+  {
+   "id": "permanova-strata-block-with-one-group",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "strata": [
+       "k",
+       "k",
+       "m",
+       "m",
+       "m",
+       "n"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "single_group_strata"
+    }
+   ]
+  },
+  {
+   "id": "permanova-zero-residual",
+   "operation": "permanova",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "undefined_observed_statistic"
+  }
+ ],
+ "pytest": [
+  "tests/test_permanova.py::test_invalid_inputs_and_undefined_statistics_refuse",
+  "tests/test_permanova.py::test_invalid_permutation_settings_refuse",
+  "tests/test_permanova.py::test_permutation_budget_guard_precedes_any_computation",
+  "tests/test_permanova.py::test_zero_f_and_infinite_permutations_are_preserved",
+  "tests/test_permanova.py::test_small_true_variation_is_not_refused_by_absolute_floor",
+  "tests/test_permanova.py::test_negative_semimetric_between_group_variation_is_not_clamped",
+  "tests/test_permanova.py::test_strata_with_single_group_blocks",
+  "tests/test_permanova.py::test_ordered_positions_require_a_design",
+  "tests/test_blind_permanova.py::test_undefined_permutation_judgment_keeps_infinite_exceedances"
+ ]
+}

@@ -1,0 +1,497 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "rda",
+ "cases": [
+  {
+   "id": "rda-misaligned-env",
+   "steps": [
+    {
+     "id": "y",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        12,
+        0,
+        3,
+        7
+       ],
+       [
+        4,
+        9,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        15,
+        2
+       ],
+       [
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        20
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "e"
+      ]
+     }
+    },
+    {
+     "id": "h",
+     "op": "hellinger",
+     "args": {
+      "x": "@y"
+     }
+    },
+    {
+     "id": "e",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "temp": [
+        12.5,
+        9.1,
+        15.2,
+        11.0,
+        7.4
+       ],
+       "depth": [
+        3.1,
+        7.4,
+        1.2,
+        4.4,
+        9.8
+       ]
+      },
+      "samples": [
+       "a",
+       "b",
+       "c",
+       "e",
+       "d"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "rda",
+     "args": {
+      "x": "@h",
+      "env": "@e"
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "rda-missing-env",
+   "steps": [
+    {
+     "id": "y",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        12,
+        0,
+        3,
+        7
+       ],
+       [
+        4,
+        9,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        15,
+        2
+       ],
+       [
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        20
+       ]
+      ]
+     }
+    },
+    {
+     "id": "h",
+     "op": "hellinger",
+     "args": {
+      "x": "@y"
+     }
+    },
+    {
+     "id": "e",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "temp": [
+        1.0,
+        null,
+        2.0,
+        3.0,
+        4.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "rda",
+     "args": {
+      "x": "@h",
+      "env": "@e"
+     }
+    }
+   ],
+   "raises": "missing_values"
+  },
+  {
+   "id": "rda-too-many-constraints",
+   "steps": [
+    {
+     "id": "y",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        12,
+        0,
+        3,
+        7
+       ],
+       [
+        4,
+        9,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        15,
+        2
+       ],
+       [
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        20
+       ]
+      ]
+     }
+    },
+    {
+     "id": "h",
+     "op": "hellinger",
+     "args": {
+      "x": "@y"
+     }
+    },
+    {
+     "id": "e",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "temp": [
+        12.5,
+        9.1,
+        15.2,
+        11.0,
+        7.4
+       ],
+       "depth": [
+        3.1,
+        7.4,
+        1.2,
+        4.4,
+        9.8
+       ],
+       "ph": [
+        7.1,
+        6.5,
+        8.0,
+        7.7,
+        6.9
+       ],
+       "o2": [
+        3.0,
+        1.0,
+        4.0,
+        1.5,
+        9.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "rda",
+     "args": {
+      "x": "@h",
+      "env": "@e"
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "rda-constant-env",
+   "steps": [
+    {
+     "id": "y",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        12,
+        0,
+        3,
+        7
+       ],
+       [
+        4,
+        9,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        15,
+        2
+       ],
+       [
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        20
+       ]
+      ]
+     }
+    },
+    {
+     "id": "h",
+     "op": "hellinger",
+     "args": {
+      "x": "@y"
+     }
+    },
+    {
+     "id": "e",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "k": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "rda",
+     "args": {
+      "x": "@h",
+      "env": "@e"
+     }
+    }
+   ],
+   "raises": "no_constraints"
+  },
+  {
+   "id": "rda-env-not-measurements",
+   "steps": [
+    {
+     "id": "y",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        12,
+        0,
+        3,
+        7
+       ],
+       [
+        4,
+        9,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        15,
+        2
+       ],
+       [
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        20
+       ]
+      ]
+     }
+    },
+    {
+     "id": "h",
+     "op": "hellinger",
+     "args": {
+      "x": "@y"
+     }
+    },
+    {
+     "id": "r",
+     "op": "rda",
+     "args": {
+      "x": "@h",
+      "env": [
+       [
+        1.0
+       ],
+       [
+        2.0
+       ],
+       [
+        3.0
+       ],
+       [
+        4.0
+       ],
+       [
+        5.0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "rda-raw-counts",
+   "steps": [
+    {
+     "id": "y",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        12,
+        0,
+        3,
+        7
+       ],
+       [
+        4,
+        9,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        15,
+        2
+       ],
+       [
+        8,
+        8,
+        8,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        20
+       ]
+      ]
+     }
+    },
+    {
+     "id": "e",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "temp": [
+        12.5,
+        9.1,
+        15.2,
+        11.0,
+        7.4
+       ],
+       "depth": [
+        3.1,
+        7.4,
+        1.2,
+        4.4,
+        9.8
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "rda",
+     "args": {
+      "x": "@y",
+      "env": "@e"
+     }
+    }
+   ],
+   "raises": "raw_counts"
+  }
+ ]
+}

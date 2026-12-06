@@ -1,0 +1,110 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "oracles/diversity/exact_generator.py",
+  "kind": "closed forms and exact enumeration",
+  "note": "Hill numbers of a 1/2, 1/4, 1/4 sample and an even sample, from the definition"
+ },
+ "cases": [
+  {
+   "id": "hand-hill-q2",
+   "operation": "hill",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hill",
+     "args": {
+      "x": "@c",
+      "q": 2
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 2.6666666666666665,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact rational value rounded once to double"
+    }
+   ]
+  },
+  {
+   "id": "hand-hill-profile",
+   "operation": "hill",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        1,
+        1
+       ],
+       [
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hill",
+     "args": {
+      "x": "@c",
+      "q": {
+       "$array": [
+        0,
+        1,
+        2,
+        0.5,
+        "inf"
+       ]
+      }
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.profile",
+     "value": [
+      [
+       3.0,
+       2.8284271247461903,
+       2.6666666666666665,
+       2.914213562373095,
+       2.0
+      ],
+      [
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0
+      ]
+     ],
+     "rtol": 1e-14,
+     "atol": 0.0,
+     "reason": "D0 = 3, D1 = 2^1.5, D2 = 8/3, D0.5 = (sqrt(1/2) + 1)^2, Dinf = 2; even sample gives 3"
+    }
+   ]
+  }
+ ]
+}

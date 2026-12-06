@@ -1,0 +1,257 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/ordination_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "vegan": "2.7.6"
+    },
+    "note": "vegan::cca(x) without constraints; scores(..., scaling = 1, 2, 3)"
+  },
+  "cases": [
+    {
+      "id": "vegan-cca-unconstrained-sites",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 0, 3, 7, 0, 1, 4],
+              [4, 9, 0, 0, 2, 5, 1],
+              [0, 1, 15, 2, 6, 0, 0],
+              [8, 8, 8, 0, 0, 3, 2],
+              [1, 0, 0, 20, 4, 2, 6],
+              [5, 2, 1, 1, 1, 9, 3],
+              [0, 13, 4, 6, 0, 0, 1],
+              [3, 3, 2, 9, 5, 1, 7]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "ca",
+          "args": {
+            "x": "@c",
+            "dimensions": 3,
+            "scaling": "sites"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.eigenvalues",
+          "value": [0.36376292132788535, 0.32960713199936814, 0.20658415516680145, 0.12154088931332156, 0.028821114418077793, 0.009023255709917171],
+          "rtol": 1e-10,
+          "atol": 1e-14,
+          "reason": "LAPACK SVD/eigen in R and NumPy agree to about 1e-12 relative on well-conditioned problems"
+        },
+        {
+          "path": "r.total_inertia",
+          "value": 1.0593394679353711,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.scores",
+          "value": [
+            [0.27964444523386056, 0.26817009841747808, 0.53856407592715028],
+            [-0.56989164359301059, 0.65182831950147213, -0.29288284062724168],
+            [-0.51085239951748329, -1.3450056293129513, 0.35892377561984035],
+            [-0.6590073920904066, 0.1108704891754122, 0.1378219957964934],
+            [1.0582566145485701, -0.12098780037752031, -0.19571804002862794],
+            [-0.19243193509534509, 0.78552207718726996, 0.4987825696533138],
+            [-0.39496831410835587, -0.069032153104115507, -0.98425746300237282],
+            [0.48597567612585651, -0.11654043535139778, -0.063134699640223058]
+          ],
+          "rtol": 1e-08,
+          "atol": 1e-10,
+          "reason": "LAPACK SVD/eigen in R and NumPy agree to about 1e-12 relative on well-conditioned problems; axis signs are arbitrary in both implementations; compared column by column up to sign",
+          "compare": "column_sign"
+        },
+        {
+          "path": "r.species_scores",
+          "value": [
+            [-0.22007910513534287, 0.93493487141543996, 1.247214111148957],
+            [-1.1434081234939941, 0.48310190636805234, -1.7697431010717097],
+            [-1.0743149050156293, -1.6739209758072449, 0.66560417988092779],
+            [1.460809681369774, -0.26362100393314847, -0.58104264994513133],
+            [0.34600912459488226, -1.187863394150652, 0.26032271960403658],
+            [-0.48124416626418609, 1.5272302770627131, 0.81186519812941538],
+            [0.9174675986652514, 0.34031346954442282, 0.20832038202232714]
+          ],
+          "rtol": 1e-08,
+          "atol": 1e-10,
+          "reason": "LAPACK SVD/eigen in R and NumPy agree to about 1e-12 relative on well-conditioned problems; axis signs are arbitrary in both implementations; compared column by column up to sign",
+          "compare": "column_sign"
+        }
+      ]
+    },
+    {
+      "id": "vegan-cca-unconstrained-species",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 0, 3, 7, 0, 1, 4],
+              [4, 9, 0, 0, 2, 5, 1],
+              [0, 1, 15, 2, 6, 0, 0],
+              [8, 8, 8, 0, 0, 3, 2],
+              [1, 0, 0, 20, 4, 2, 6],
+              [5, 2, 1, 1, 1, 9, 3],
+              [0, 13, 4, 6, 0, 0, 1],
+              [3, 3, 2, 9, 5, 1, 7]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "ca",
+          "args": {
+            "x": "@c",
+            "dimensions": 3,
+            "scaling": "species"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.eigenvalues",
+          "value": [0.36376292132788535, 0.32960713199936814, 0.20658415516680145, 0.12154088931332156, 0.028821114418077793, 0.009023255709917171],
+          "rtol": 1e-10,
+          "atol": 1e-14,
+          "reason": "LAPACK SVD/eigen in R and NumPy agree to about 1e-12 relative on well-conditioned problems"
+        },
+        {
+          "path": "r.total_inertia",
+          "value": 1.0593394679353711,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.scores",
+          "value": [
+            [0.46365717264341838, 0.46710234889906649, 1.1849195825405776],
+            [-0.94489396333430675, 1.135363490988766, -0.64438500219660588],
+            [-0.84700548584221347, -2.3427492194021582, 0.78968469933534424],
+            [-1.0926500038726779, 0.1931157359565196, 0.30322850896237707],
+            [1.7546147552562708, -0.21073820712290051, -0.43060825749868914],
+            [-0.31905674678427715, 1.3682331085065282, 1.0973944617354427],
+            [-0.65486690304207662, -0.12024114938532146, -2.1655100930478262],
+            [0.80575928399919738, -0.20299172583221087, -0.13890555513330802]
+          ],
+          "rtol": 1e-08,
+          "atol": 1e-10,
+          "reason": "LAPACK SVD/eigen in R and NumPy agree to about 1e-12 relative on well-conditioned problems; axis signs are arbitrary in both implementations; compared column by column up to sign",
+          "compare": "column_sign"
+        },
+        {
+          "path": "r.species_scores",
+          "value": [
+            [-0.13273578603833777, 0.53675939988815546, 0.56687789209630812],
+            [-0.68962101577639923, 0.27735567179600362, -0.80437531111905225],
+            [-0.64794898762541075, -0.96102182719339968, 0.30252728147358871],
+            [0.88105466073113226, -0.15134856576142575, -0.26409277258378505],
+            [0.20868765847304979, -0.68196926019897497, 0.1183206582051651],
+            [-0.29025164677109061, 0.87680461181872371, 0.3690051516158549],
+            [0.55335004565129609, 0.1953788004612273, 0.094684800296819679]
+          ],
+          "rtol": 1e-08,
+          "atol": 1e-10,
+          "reason": "LAPACK SVD/eigen in R and NumPy agree to about 1e-12 relative on well-conditioned problems; axis signs are arbitrary in both implementations; compared column by column up to sign",
+          "compare": "column_sign"
+        }
+      ]
+    },
+    {
+      "id": "vegan-cca-unconstrained-symmetric",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 0, 3, 7, 0, 1, 4],
+              [4, 9, 0, 0, 2, 5, 1],
+              [0, 1, 15, 2, 6, 0, 0],
+              [8, 8, 8, 0, 0, 3, 2],
+              [1, 0, 0, 20, 4, 2, 6],
+              [5, 2, 1, 1, 1, 9, 3],
+              [0, 13, 4, 6, 0, 0, 1],
+              [3, 3, 2, 9, 5, 1, 7]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "ca",
+          "args": {
+            "x": "@c",
+            "dimensions": 3,
+            "scaling": "symmetric"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.eigenvalues",
+          "value": [0.36376292132788535, 0.32960713199936814, 0.20658415516680145, 0.12154088931332156, 0.028821114418077793, 0.009023255709917171],
+          "rtol": 1e-10,
+          "atol": 1e-14,
+          "reason": "LAPACK SVD/eigen in R and NumPy agree to about 1e-12 relative on well-conditioned problems"
+        },
+        {
+          "path": "r.total_inertia",
+          "value": 1.0593394679353711,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.scores",
+          "value": [
+            [0.36008214732553601, 0.35392496786084171, 0.79884611785934778],
+            [-0.73381685302649047, 0.86026860709579089, -0.43442986764371222],
+            [-0.65779539740482107, -1.7751086975631731, 0.53238765372110219],
+            [-0.84856610203313332, 0.14632442076758434, 0.2044298370776382],
+            [1.3626564756880102, -0.15967702444403833, -0.29030639706659267],
+            [-0.2477835894261845, 1.0367146731239234, 0.7398386510231264],
+            [-0.50857809298070356, -0.091107109677468837, -1.4599381734475216],
+            [0.62576306445506669, -0.15380749039373029, -0.093646999427103084]
+          ],
+          "rtol": 1e-08,
+          "atol": 1e-10,
+          "reason": "LAPACK SVD/eigen in R and NumPy agree to about 1e-12 relative on well-conditioned problems; axis signs are arbitrary in both implementations; compared column by column up to sign",
+          "compare": "column_sign"
+        },
+        {
+          "path": "r.species_scores",
+          "value": [
+            [-0.17091627485629832, 0.70840319064460833, 0.84084368720998992],
+            [-0.88798551315374208, 0.36604788455424953, -1.19312097355019],
+            [-0.83432682750572407, -1.2683353636746226, 0.44873535973537304],
+            [1.1344836615006844, -0.1997464914582211, -0.39172587917246343],
+            [0.26871515406097907, -0.90004795434819118, 0.17550371941730536],
+            [-0.37374043366641579, 1.1571873444856602, 0.5473412468719866],
+            [0.71251718407698894, 0.25785662190525133, 0.1404449136478115]
+          ],
+          "rtol": 1e-08,
+          "atol": 1e-10,
+          "reason": "LAPACK SVD/eigen in R and NumPy agree to about 1e-12 relative on well-conditioned problems; axis signs are arbitrary in both implementations; compared column by column up to sign",
+          "compare": "column_sign"
+        }
+      ]
+    }
+  ],
+  "operation": "ca"
+}

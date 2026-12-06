@@ -1,0 +1,135 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "ca",
+ "cases": [
+  {
+   "id": "ca-empty-sample",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ca",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "ca-measurements",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        2.0
+       ],
+       [
+        3.0,
+        1.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ca",
+     "args": {
+      "x": "@m"
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "ca-too-many-axes",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        10,
+        5
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ca",
+     "args": {
+      "x": "@c",
+      "dimensions": 2
+     }
+    }
+   ],
+   "raises": "insufficient_rank"
+  },
+  {
+   "id": "ca-identical-profiles",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        4
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ca",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "no_variation"
+  }
+ ]
+}

@@ -1,0 +1,1086 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "oracles/morphometrics/closed_forms.py",
+  "kind": "closed forms and hand-counted truth tables"
+ },
+ "cases": [
+  {
+   "id": "diamond-triangle-waves",
+   "operation": "efa",
+   "steps": [
+    {
+     "id": "r",
+     "op": "efa",
+     "args": {
+      "x": [
+       [
+        [
+         5,
+         -2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         -1,
+         -2
+        ],
+        [
+         2,
+         -5
+        ]
+       ]
+      ],
+      "harmonics": 2,
+      "normalise": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.a",
+     "value": [
+      [
+       2.4317084074161066,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier series of orthogonal triangular waves of amplitude 3"
+    },
+    {
+     "path": "r.b",
+     "value": [
+      [
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier series of orthogonal triangular waves of amplitude 3"
+    },
+    {
+     "path": "r.c",
+     "value": [
+      [
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier series of orthogonal triangular waves of amplitude 3"
+    },
+    {
+     "path": "r.d",
+     "value": [
+      [
+       2.4317084074161066,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier series of orthogonal triangular waves of amplitude 3"
+    },
+    {
+     "path": "r.centre.x",
+     "value": [
+      2
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier series of orthogonal triangular waves of amplitude 3"
+    },
+    {
+     "path": "r.centre.y",
+     "value": [
+      -2
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier series of orthogonal triangular waves of amplitude 3"
+    },
+    {
+     "path": "r.reconstruction_error.max",
+     "value": [
+      0.5682915925838934
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Fourier series of orthogonal triangular waves of amplitude 3"
+    }
+   ]
+  },
+  {
+   "id": "diamond-size",
+   "operation": "efa",
+   "steps": [
+    {
+     "id": "r",
+     "op": "efa",
+     "args": {
+      "x": [
+       [
+        [
+         5,
+         -2
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         -1,
+         -2
+        ],
+        [
+         2,
+         -5
+        ]
+       ]
+      ],
+      "harmonics": 2,
+      "normalise": "size"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.normalisation.size",
+     "value": [
+      2.4317084074161066
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Division by the first triangular-wave amplitude gives a unit circle"
+    },
+    {
+     "path": "r.a",
+     "value": [
+      [
+       1,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Division by the first triangular-wave amplitude gives a unit circle"
+    },
+    {
+     "path": "r.b",
+     "value": [
+      [
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Division by the first triangular-wave amplitude gives a unit circle"
+    },
+    {
+     "path": "r.c",
+     "value": [
+      [
+       0,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Division by the first triangular-wave amplitude gives a unit circle"
+    },
+    {
+     "path": "r.d",
+     "value": [
+      [
+       1,
+       0
+      ]
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Division by the first triangular-wave amplitude gives a unit circle"
+    }
+   ]
+  },
+  {
+   "id": "rayleigh-four-quadrants",
+   "operation": "rayleigh",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rayleigh",
+     "args": {
+      "angles": [
+       0,
+       90,
+       180,
+       270
+      ],
+      "unit": "degrees"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Opposite unit vectors cancel"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Opposite unit vectors cancel"
+    }
+   ]
+  },
+  {
+   "id": "summary-symmetric-pair",
+   "operation": "circular_summary",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_summary",
+     "args": {
+      "angles": [
+       30,
+       90
+      ],
+      "unit": "degrees"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.mean_direction",
+     "value": 60,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Projection of both unit vectors on 60 degrees"
+    },
+    {
+     "path": "r.mean_resultant_length",
+     "value": 0.8660254037844386,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Projection of both unit vectors on 60 degrees"
+    }
+   ]
+  },
+  {
+   "id": "rao-equal-spacing",
+   "operation": "rao_spacing",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rao_spacing",
+     "args": {
+      "angles": [
+       0,
+       45,
+       90,
+       135,
+       180,
+       225,
+       270,
+       315
+      ],
+      "unit": "degrees",
+      "simulations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "All spacings equal 45 degrees, the minimum statistic"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "All spacings equal 45 degrees, the minimum statistic"
+    }
+   ]
+  },
+  {
+   "id": "rao-identical",
+   "operation": "rao_spacing",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rao_spacing",
+     "args": {
+      "angles": [
+       25,
+       25,
+       25,
+       25,
+       25,
+       25
+      ],
+      "unit": "degrees",
+      "simulations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 300,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Five zero spacings and one 360-degree spacing attain the maximum"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.01,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Five zero spacings and one 360-degree spacing attain the maximum"
+    }
+   ]
+  },
+  {
+   "id": "watson-two-separated-arcs",
+   "operation": "watson_u2",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       0,
+       10,
+       30,
+       60
+      ],
+      "y": [
+       180,
+       200,
+       225,
+       250
+      ],
+      "unit": "degrees"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.p_value",
+     "value": 0.11428571428571428,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Eight cyclic contiguous four-point arcs maximise U2 among the 70 allocations"
+    }
+   ]
+  },
+  {
+   "id": "watson-williams-pairs",
+   "operation": "watson_williams",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_williams",
+     "args": {
+      "angles": [
+       20,
+       40,
+       80,
+       100
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "unit": "degrees"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.df",
+     "value": [
+      1,
+      2
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.mean_direction",
+     "value": 60,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Two equal resultant vectors of length 2 cos(10 degrees) separated by 60 degrees"
+    },
+    {
+     "path": "r.uncorrected_statistic",
+     "value": 17.36928331481012,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Two equal resultant vectors of length 2 cos(10 degrees) separated by 60 degrees"
+    }
+   ]
+  },
+  {
+   "id": "summary-radians-axial",
+   "operation": "circular_summary",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_summary",
+     "args": {
+      "angles": [
+       0.2617993877991494,
+       0.7853981633974483
+      ],
+      "unit": "radians",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.mean_direction",
+     "value": 0.5235987755982988,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Doubled angles pi/6 and pi/2 average to pi/3 (halved back to pi/6) with resultant length cos(pi/6)"
+    },
+    {
+     "path": "r.mean_resultant_length",
+     "value": 0.8660254037844386,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Doubled angles pi/6 and pi/2 average to pi/3 (halved back to pi/6) with resultant length cos(pi/6)"
+    }
+   ]
+  },
+  {
+   "id": "rayleigh-radians-axial",
+   "operation": "rayleigh",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rayleigh",
+     "args": {
+      "angles": [
+       0,
+       0.7853981633974483,
+       1.5707963267948966,
+       2.356194490192345
+      ],
+      "unit": "radians",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Doubled angles lie at the four quadrants and cancel"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Doubled angles lie at the four quadrants and cancel"
+    }
+   ]
+  },
+  {
+   "id": "rao-radians-axial",
+   "operation": "rao_spacing",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rao_spacing",
+     "args": {
+      "angles": [
+       0.0,
+       0.7853981633974483,
+       1.5707963267948966,
+       2.356194490192345
+      ],
+      "unit": "radians",
+      "axial": true,
+      "simulations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Doubled angles are equally spaced at pi/2"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Doubled angles are equally spaced at pi/2"
+    }
+   ]
+  },
+  {
+   "id": "watson-williams-radians-axial",
+   "operation": "watson_williams",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_williams",
+     "args": {
+      "angles": [
+       0.17453292519943295,
+       0.3490658503988659,
+       0.6981317007977318,
+       0.8726646259971648
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ],
+      "unit": "radians",
+      "axial": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.df",
+     "value": [
+      1,
+      2
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.mean_direction",
+     "value": 0.5235987755982988,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Doubled axial angles match the 20/40 vs 80/100 degree pair; mean direction halves back to pi/6 radians"
+    },
+    {
+     "path": "r.uncorrected_statistic",
+     "value": 17.36928331481012,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Doubled axial angles match the 20/40 vs 80/100 degree pair; mean direction halves back to pi/6 radians"
+    }
+   ]
+  },
+  {
+   "id": "landmark-row-order",
+   "operation": "landmarks",
+   "steps": [
+    {
+     "id": "r",
+     "op": "landmarks",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        4,
+        0,
+        1,
+        3
+       ],
+       [
+        1,
+        1,
+        2,
+        5,
+        0,
+        2
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        0,
+        2
+       ]
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.columns",
+     "value": [
+      "L1",
+      "L2",
+      "L3"
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "rectangles-specimens_by_coordinates",
+   "operation": "outlines",
+   "steps": [
+    {
+     "id": "r",
+     "op": "outlines",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        5,
+        5,
+        7,
+        5,
+        7,
+        6,
+        5,
+        6,
+        5,
+        5
+       ]
+      ],
+      "layout": "specimens_by_coordinates"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.lengths",
+     "value": [
+      4,
+      4
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "rectangles-points_by_specimens",
+   "operation": "outlines",
+   "steps": [
+    {
+     "id": "r",
+     "op": "outlines",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        5,
+        5
+       ],
+       [
+        2,
+        0,
+        7,
+        5
+       ],
+       [
+        2,
+        1,
+        7,
+        6
+       ],
+       [
+        0,
+        1,
+        5,
+        6
+       ]
+      ],
+      "layout": "points_by_specimens"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       5,
+       5
+      ],
+      [
+       7,
+       5
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       5,
+       6
+      ]
+     ],
+     "compare": "exact"
+    },
+    {
+     "path": "r.lengths",
+     "value": [
+      4,
+      4
+     ],
+     "compare": "exact"
+    }
+   ]
+  },
+  {
+   "id": "clark-evans-unit-lattice",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "window": [
+       -0.5,
+       3.5,
+       -0.5,
+       2.5
+      ],
+      "correction": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Observed nearest-neighbour distances are 1, Poisson expectation 1/2"
+    },
+    {
+     "path": "r.z",
+     "value": 6.627028624949937,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Observed nearest-neighbour distances are 1, Poisson expectation 1/2"
+    }
+   ]
+  },
+  {
+   "id": "clark-evans-default-square",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.area",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Four unit-square corners enclose area 1 and each has a neighbour one unit away. The Poisson mean is 1/(2 sqrt(4))."
+    },
+    {
+     "path": "r.mean_distance",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Four unit-square corners enclose area 1 and each has a neighbour one unit away. The Poisson mean is 1/(2 sqrt(4))."
+    },
+    {
+     "path": "r.expected_distance",
+     "value": 0.25,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Four unit-square corners enclose area 1 and each has a neighbour one unit away. The Poisson mean is 1/(2 sqrt(4))."
+    },
+    {
+     "path": "r.statistic",
+     "value": 4,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "Four unit-square corners enclose area 1 and each has a neighbour one unit away. The Poisson mean is 1/(2 sqrt(4))."
+    }
+   ]
+  },
+  {
+   "id": "ripley-unit-lattice-none",
+   "operation": "ripley_k",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ripley_k",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "window": [
+       -0.5,
+       3.5,
+       -0.5,
+       2.5
+      ],
+      "radii": [
+       0,
+       0.5,
+       1,
+       1.5
+      ],
+      "correction": "none",
+      "simulations": 0
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.K",
+     "value": [
+      0,
+      0,
+      3.090909090909091,
+      5.2727272727272725
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "The 4 by 3 lattice has 17 undirected unit edges and 12 diagonals"
+    }
+   ]
+  }
+ ]
+}

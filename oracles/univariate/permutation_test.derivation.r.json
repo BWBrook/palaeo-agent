@@ -1,0 +1,215 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/univariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "note": "Exact enumeration of all choose(11, 5) = 462 splits with combn in R, written independently of palaeokit; 'as extreme' uses the same 1e-9 relative tolerance stated in the convention"
+  },
+  "cases": [
+    {
+      "id": "enumerate-mean-two_sided",
+      "steps": [
+        {
+          "id": "r",
+          "op": "permutation_test",
+          "args": {
+            "x": [12.1, 14.300000000000001, 11.800000000000001, 15, 13.6],
+            "y": [15.9, 17.199999999999999, 14.800000000000001, 16.399999999999999, 18.100000000000001, 15.199999999999999],
+            "statistic": "mean_difference",
+            "alternative": "two_sided",
+            "permutations": 9999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": -2.9066666666666663,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-14,
+          "reason": "double precision"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0064935064935064939,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "exact enumeration: a ratio of integer counts",
+          "compare": "exact"
+        },
+        {
+          "path": "r.permutations",
+          "value": 462,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "choose(11, 5)",
+          "compare": "exact"
+        },
+        {
+          "path": "r.exact",
+          "value": true,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "enumerated",
+          "compare": "exact"
+        }
+      ],
+      "operation": "permutation_test"
+    },
+    {
+      "id": "enumerate-mean-less",
+      "steps": [
+        {
+          "id": "r",
+          "op": "permutation_test",
+          "args": {
+            "x": [12.1, 14.300000000000001, 11.800000000000001, 15, 13.6],
+            "y": [15.9, 17.199999999999999, 14.800000000000001, 16.399999999999999, 18.100000000000001, 15.199999999999999],
+            "statistic": "mean_difference",
+            "alternative": "less",
+            "permutations": 9999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": -2.9066666666666663,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-14,
+          "reason": "double precision"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.004329004329004329,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "exact enumeration: a ratio of integer counts",
+          "compare": "exact"
+        },
+        {
+          "path": "r.permutations",
+          "value": 462,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "choose(11, 5)",
+          "compare": "exact"
+        },
+        {
+          "path": "r.exact",
+          "value": true,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "enumerated",
+          "compare": "exact"
+        }
+      ],
+      "operation": "permutation_test"
+    },
+    {
+      "id": "enumerate-median-greater",
+      "steps": [
+        {
+          "id": "r",
+          "op": "permutation_test",
+          "args": {
+            "x": [12.1, 14.300000000000001, 11.800000000000001, 15, 13.6],
+            "y": [15.9, 17.199999999999999, 14.800000000000001, 16.399999999999999, 18.100000000000001, 15.199999999999999],
+            "statistic": "median_difference",
+            "alternative": "greater",
+            "permutations": 9999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": -2.5499999999999989,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-14,
+          "reason": "double precision"
+        },
+        {
+          "path": "r.p_value",
+          "value": 1,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "exact enumeration: a ratio of integer counts",
+          "compare": "exact"
+        },
+        {
+          "path": "r.permutations",
+          "value": 462,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "choose(11, 5)",
+          "compare": "exact"
+        },
+        {
+          "path": "r.exact",
+          "value": true,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "enumerated",
+          "compare": "exact"
+        }
+      ],
+      "operation": "permutation_test"
+    },
+    {
+      "id": "enumerate-median-two_sided",
+      "steps": [
+        {
+          "id": "r",
+          "op": "permutation_test",
+          "args": {
+            "x": [12.1, 14.300000000000001, 11.800000000000001, 15, 13.6],
+            "y": [15.9, 17.199999999999999, 14.800000000000001, 16.399999999999999, 18.100000000000001, 15.199999999999999],
+            "statistic": "median_difference",
+            "alternative": "two_sided",
+            "permutations": 9999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": -2.5499999999999989,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1e-14,
+          "reason": "double precision"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.012987012987012988,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "exact enumeration: a ratio of integer counts",
+          "compare": "exact"
+        },
+        {
+          "path": "r.permutations",
+          "value": 462,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "choose(11, 5)",
+          "compare": "exact"
+        },
+        {
+          "path": "r.exact",
+          "value": true,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "enumerated",
+          "compare": "exact"
+        }
+      ],
+      "operation": "permutation_test"
+    }
+  ],
+  "operation": "permutation_test"
+}

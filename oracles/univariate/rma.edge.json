@@ -1,0 +1,257 @@
+{
+ "class": "edge",
+ "source": {
+  "note": "Refusals of the direct rma API: too few pairs, constant variables, zero covariance, misaligned inputs, NaN/Inf, non-positive values under log10, undeclared missing pairs, perfect correlation with inference"
+ },
+ "operation": "rma",
+ "cases": [
+  {
+   "id": "one-pair",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1
+      ],
+      "y": [
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_pairs"
+  },
+  {
+   "id": "zero-variance",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       1,
+       1
+      ],
+      "y": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "raises": "zero_variance"
+  },
+  {
+   "id": "zero-covariance",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       -1,
+       0,
+       1
+      ],
+      "y": [
+       1,
+       0,
+       1
+      ]
+     }
+    }
+   ],
+   "raises": "zero_covariance"
+  },
+  {
+   "id": "misaligned",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "pair_alignment"
+  },
+  {
+   "id": "nan",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "nan",
+        3
+       ]
+      },
+      "y": [
+       2,
+       4,
+       6
+      ],
+      "missing": "drop_pairs"
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "inf",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "inf",
+        3
+       ]
+      },
+      "y": [
+       2,
+       4,
+       6
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "nonpositive-log10",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       0,
+       1,
+       2
+      ],
+      "y": [
+       1,
+       2,
+       3
+      ],
+      "transform": "log10"
+     }
+    }
+   ],
+   "raises": "nonpositive_log"
+  },
+  {
+   "id": "negative-log10",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       -2,
+       3
+      ],
+      "transform": "log10"
+     }
+    }
+   ],
+   "raises": "nonpositive_log"
+  },
+  {
+   "id": "undeclared-missing",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       null,
+       3
+      ],
+      "y": [
+       2,
+       4,
+       6
+      ]
+     }
+    }
+   ],
+   "raises": "missing_pairs"
+  },
+  {
+   "id": "perfect-correlation-inference",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       2,
+       4,
+       6,
+       8
+      ],
+      "confidence": 0.95,
+      "null_magnitude": 1
+     }
+    }
+   ],
+   "raises": "degenerate_inference"
+  },
+  {
+   "id": "two-pairs-inference",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2
+      ],
+      "y": [
+       2,
+       3
+      ],
+      "confidence": 0.95,
+      "null_magnitude": 1
+     }
+    }
+   ],
+   "raises": "inference_unavailable"
+  }
+ ]
+}

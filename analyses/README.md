@@ -1,6 +1,8 @@
 # Worked analyses
 
-Seven completed worked analyses applying `palaeo-agent` to palaeontological and palaeoecological datasets. Each directory holds its standalone script, saved specifications, numerical outputs (`results*.json`), and report (`report*.md` / `REPORT*.md`).
+Seven completed worked analyses of palaeontological and palaeoecological datasets, made with the previous implementation (`palaeo-agent 0.2`, commit `0dae926`). Each directory holds the script, saved specifications, numerical outputs (`results*.json`) and report (`report*.md` / `REPORT*.md`) as they were produced. They are a historical record: the scripts target the retired specification-and-bundle API and are not expected to run against `palaeokit`.
+
+The living versions are in [`recipes/analyses/`](../recipes/analyses/): one script of at most 40 lines per analysis that answers the same core question with `palaeokit`, checked against the numbers recorded here by `tests/test_recipes.py`.
 
 | Analysis | Question | Report |
 | --- | --- | --- |

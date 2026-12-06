@@ -1,0 +1,33 @@
+{
+ "class": "r",
+ "source": {
+  "reference": "references/r/community-vegan.json",
+  "generator": "references/r/community_vegan.R",
+  "R": "R version 4.6.1 (2026-06-24)",
+  "packages": {
+   "vegan": "2.7.6",
+   "permute": "0.9.10"
+  },
+  "input": "benchmarks/past/legacy-data/llanvirn.dat (SHA-256 a39a2ec7...f37), taxa_by_samples",
+  "note": "vegan::diversity, vegdist (bray raw and relative, binary jaccard) and wcmdscale/cmdscale spectra and Gram matrices; tolerance 1e-10 as committed; vegan's structural null eigenvalue is excluded"
+ },
+ "operation": [
+  "richness",
+  "shannon",
+  "simpson",
+  "distance",
+  "pcoa"
+ ],
+ "variants": {
+  "method": [
+   "bray_curtis",
+   "jaccard"
+  ],
+  "form": [
+   "gini_simpson"
+  ]
+ },
+ "pytest": [
+  "tests/test_kernel_community.py::test_community_matches_vegan"
+ ]
+}

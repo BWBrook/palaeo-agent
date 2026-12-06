@@ -1,0 +1,253 @@
+{
+ "class": "exact",
+ "source": {
+  "note": "Closed forms: on an exact line y = a + b x the RMA slope is b and r = sign(b); log10 of y = 10 x^2 is a line of slope 2 and intercept 1; two pairs determine the line; dropping a declared-missing pair leaves the exact line"
+ },
+ "operation": "rma",
+ "cases": [
+  {
+   "id": "exact-line-none-error",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       5,
+       8,
+       11,
+       14
+      ],
+      "transform": "none",
+      "missing": "error"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 3,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.intercept",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.correlation",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    }
+   ]
+  },
+  {
+   "id": "exact-negative-line",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       10,
+       8,
+       6,
+       4
+      ],
+      "transform": "none",
+      "missing": "error"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": -2,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.intercept",
+     "value": 12,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.correlation",
+     "value": -1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    }
+   ]
+  },
+  {
+   "id": "power-law-log10-error",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       10,
+       100
+      ],
+      "y": [
+       10,
+       1000,
+       100000
+      ],
+      "transform": "log10",
+      "missing": "error"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "log10 of exact powers of ten"
+    },
+    {
+     "path": "r.intercept",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-14,
+     "reason": "log10 of exact powers of ten"
+    }
+   ]
+  },
+  {
+   "id": "two-pairs-drop-missing",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       null,
+       2
+      ],
+      "y": [
+       3,
+       5,
+       7
+      ],
+      "sample_ids": [
+       "a",
+       "b",
+       "c"
+      ],
+      "transform": "none",
+      "missing": "drop_pairs"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 4,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.intercept",
+     "value": -1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.n",
+     "value": 2,
+     "compare": "exact",
+     "reason": "count"
+    },
+    {
+     "path": "r.excluded",
+     "value": [
+      {
+       "sample_id": "b",
+       "reason": "declared_missing_pair",
+       "columns": [
+        "x"
+       ]
+      }
+     ],
+     "compare": "exact",
+     "reason": "declared exclusion"
+    },
+    {
+     "path": "r.warnings",
+     "value": "two_pairs",
+     "compare": "contains_code"
+    }
+   ]
+  },
+  {
+   "id": "power-law-log10-drop",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rma",
+     "args": {
+      "x": [
+       1,
+       10,
+       null,
+       100
+      ],
+      "y": [
+       10,
+       1000,
+       7,
+       100000
+      ],
+      "transform": "log10",
+      "missing": "drop_pairs"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "log10 of exact powers of ten"
+    },
+    {
+     "path": "r.n",
+     "value": 3,
+     "compare": "exact",
+     "reason": "count"
+    }
+   ]
+  }
+ ]
+}

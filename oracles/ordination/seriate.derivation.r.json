@@ -1,0 +1,411 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/ordination_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "derivation": "Criterion = embedded absences (zeros between the first and last presence of each row and of each column). Minimum by brute-force enumeration of every row and column permutation (rows fixed when constrained) in base R; banded matrices with shuffled rows and columns must be restored exactly to the band (zero criterion), oriented with presences on the descending diagonal from the top-left corner"
+  },
+  "cases": [
+    {
+      "id": "brute-force-unconstrained-5x5",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [1, 0, 0, 1, 1],
+              [1, 1, 1, 1, 0],
+              [0, 0, 1, 0, 1],
+              [1, 1, 0, 0, 1],
+              [1, 1, 0, 1, 0]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "seriate",
+          "args": {
+            "x": "@o",
+            "mode": "unconstrained"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.criterion",
+          "value": 5,
+          "compare": "exact"
+        },
+        {
+          "path": "r.criterion_initial",
+          "value": 11,
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "brute-force-unconstrained-4x6",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [0, 1, 1, 0, 0, 1],
+              [0, 1, 0, 1, 0, 1],
+              [1, 1, 1, 1, 1, 1],
+              [0, 0, 0, 0, 0, 1]
+            ],
+            "samples": ["s1", "s2", "s3", "s4"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "seriate",
+          "args": {
+            "x": "@o",
+            "mode": "unconstrained"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.criterion",
+          "value": 0,
+          "compare": "exact"
+        },
+        {
+          "path": "r.criterion_initial",
+          "value": 5,
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "brute-force-unconstrained-5x4",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [1, 0, 0, 1],
+              [0, 1, 1, 0],
+              [0, 1, 1, 0],
+              [0, 0, 1, 1],
+              [1, 0, 1, 1]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5"],
+            "taxa": ["t1", "t2", "t3", "t4"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "seriate",
+          "args": {
+            "x": "@o",
+            "mode": "unconstrained"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.criterion",
+          "value": 0,
+          "compare": "exact"
+        },
+        {
+          "path": "r.criterion_initial",
+          "value": 8,
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "brute-force-constrained-6x6",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [0, 1, 0, 0, 1, 1],
+              [0, 0, 0, 0, 1, 1],
+              [0, 0, 1, 0, 1, 0],
+              [0, 0, 1, 1, 0, 0],
+              [0, 0, 1, 0, 0, 0],
+              [0, 1, 0, 0, 1, 1]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "seriate",
+          "args": {
+            "x": "@o",
+            "mode": "constrained"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.criterion",
+          "value": 9,
+          "compare": "exact"
+        },
+        {
+          "path": "r.criterion_initial",
+          "value": 14,
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "brute-force-constrained-5x7",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [1, 1, 0, 0, 0, 1, 1],
+              [1, 1, 0, 0, 1, 1, 1],
+              [1, 1, 0, 1, 1, 1, 0],
+              [0, 0, 1, 1, 0, 1, 1],
+              [0, 0, 1, 1, 1, 1, 1]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "seriate",
+          "args": {
+            "x": "@o",
+            "mode": "constrained"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.criterion",
+          "value": 4,
+          "compare": "exact"
+        },
+        {
+          "path": "r.criterion_initial",
+          "value": 9,
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "brute-force-constrained-7x6",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [0, 1, 1, 1, 0, 0],
+              [0, 0, 1, 1, 0, 1],
+              [0, 0, 0, 0, 1, 1],
+              [1, 1, 0, 0, 0, 1],
+              [1, 0, 0, 0, 0, 1],
+              [1, 1, 1, 0, 0, 1],
+              [0, 0, 1, 0, 0, 1]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "seriate",
+          "args": {
+            "x": "@o",
+            "mode": "constrained"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.criterion",
+          "value": 9,
+          "compare": "exact"
+        },
+        {
+          "path": "r.criterion_initial",
+          "value": 18,
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "band-recovery-unconstrained-6x8",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [1, 0, 1, 1, 0, 0, 0, 0],
+              [0, 1, 1, 0, 1, 0, 0, 0],
+              [1, 0, 1, 0, 1, 0, 0, 0],
+              [0, 1, 0, 0, 1, 0, 0, 1],
+              [0, 1, 0, 0, 0, 1, 0, 1],
+              [0, 0, 0, 0, 0, 1, 1, 1]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "seriate",
+          "args": {
+            "x": "@o",
+            "mode": "unconstrained"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.criterion",
+          "value": 0,
+          "compare": "exact"
+        },
+        {
+          "path": "r.matrix",
+          "value": [
+            [1, 1, 1, 0, 0, 0, 0, 0],
+            [0, 1, 1, 1, 0, 0, 0, 0],
+            [0, 0, 1, 1, 1, 0, 0, 0],
+            [0, 0, 0, 1, 1, 1, 0, 0],
+            [0, 0, 0, 0, 1, 1, 1, 0],
+            [0, 0, 0, 0, 0, 1, 1, 1]
+          ],
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "band-recovery-unconstrained-10x12",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0],
+              [0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0],
+              [0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0],
+              [0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+              [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0],
+              [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0],
+              [0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0],
+              [0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1],
+              [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1],
+              [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "seriate",
+          "args": {
+            "x": "@o",
+            "mode": "unconstrained"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.criterion",
+          "value": 0,
+          "compare": "exact"
+        },
+        {
+          "path": "r.matrix",
+          "value": [
+            [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+          ],
+          "compare": "exact"
+        }
+      ]
+    },
+    {
+      "id": "band-recovery-constrained-9x11",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0],
+              [0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0],
+              [0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0],
+              [0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0],
+              [0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0],
+              [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0],
+              [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0],
+              [1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1],
+              [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "seriate",
+          "args": {
+            "x": "@o",
+            "mode": "constrained"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.criterion",
+          "value": 0,
+          "compare": "exact"
+        },
+        {
+          "path": "r.matrix",
+          "value": [
+            [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+            [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+            [0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+            [0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0],
+            [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+            [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0],
+            [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0],
+            [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+            [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+          ],
+          "compare": "exact"
+        }
+      ]
+    }
+  ],
+  "operation": "seriate"
+}

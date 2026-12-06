@@ -1,0 +1,131 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/diversity_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "divDyn": "0.8.3"
+    },
+    "note": "divDyn::subtrialSQS on one bin of occurrences (one row per specimen), singleton = 'occ', fcorr = 'good', excludeDominant = FALSE; subsampled richness = distinct taxa in the returned rows; seed 7112026"
+  },
+  "cases": [
+    {
+      "id": "divDyn-subtrialSQS-under",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [20, 10, 5, 2, 2, 1, 1],
+              [6, 4, 3, 3, 2, 1, 0]
+            ],
+            "samples": ["a", "b"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "sqs",
+          "args": {
+            "x": "@c",
+            "quorum": [0.40000000000000002, 0.69999999999999996],
+            "approximation": "under",
+            "trials": 40000,
+            "seed": 2026
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.curve.richness.0",
+          "value": 1.2863249999999999,
+          "rtol": 0,
+          "atol": 0.025335418626134105,
+          "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+        },
+        {
+          "path": "r.curve.richness.1",
+          "value": 2.3774250000000001,
+          "rtol": 0,
+          "atol": 0.029770754480197701,
+          "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+        },
+        {
+          "path": "r.curve.richness.2",
+          "value": 1.6499250000000001,
+          "rtol": 0,
+          "atol": 0.027558655207791223,
+          "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+        },
+        {
+          "path": "r.curve.richness.3",
+          "value": 3.47445,
+          "rtol": 0,
+          "atol": 0.022990827952784801,
+          "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+        }
+      ],
+      "operation": "sqs"
+    },
+    {
+      "id": "divDyn-subtrialSQS-over",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [20, 10, 5, 2, 2, 1, 1],
+              [6, 4, 3, 3, 2, 1, 0]
+            ],
+            "samples": ["a", "b"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "sqs",
+          "args": {
+            "x": "@c",
+            "quorum": [0.40000000000000002, 0.69999999999999996],
+            "approximation": "over",
+            "trials": 40000,
+            "seed": 2026
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.curve.richness.0",
+          "value": 1.7883249999999999,
+          "rtol": 0,
+          "atol": 0.039698527040696333,
+          "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+        },
+        {
+          "path": "r.curve.richness.1",
+          "value": 3.3785500000000002,
+          "rtol": 0,
+          "atol": 0.029940311054755638,
+          "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+        },
+        {
+          "path": "r.curve.richness.2",
+          "value": 2.6524999999999999,
+          "rtol": 0,
+          "atol": 0.027449728362773304,
+          "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+        },
+        {
+          "path": "r.curve.richness.3",
+          "value": 4.4725250000000001,
+          "rtol": 0,
+          "atol": 0.022998574895761993,
+          "reason": "Monte Carlo against Monte Carlo: 6 standard errors of the difference (40000 divDyn and 40000 palaeokit trials)"
+        }
+      ],
+      "operation": "sqs"
+    }
+  ]
+}

@@ -9,13 +9,69 @@ permissions:
   contents: read
 
 jobs:
-  checks:
+  offline-matrix:
+    name: ${{ matrix.os }} / py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: "0.13.0"
+      - run: uv sync --locked --python ${{ matrix.python }} --all-extras
+      - run: uv run --no-sync python scripts/build_index.py --check
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync pytest -q -W error::palaeokit._errors.MaturityWarning --doctest-modules src/palaeokit tests/test_recipes.py
+
+  minimal-wheel:
+    name: Minimal wheel isolation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
         with:
           version: "0.13.0"
-      - run: uv sync --locked --extra mcp
-      - run: uv run python scripts/fetch_past.py
-      - run: uv run --extra mcp pytest -q
+      - run: uv build --out-dir dist
+      - name: Install minimal wheel in isolated venv and verify zero extra dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv venv --python 3.12 /tmp/pk-min
+          uv pip install --python /tmp/pk-min/bin/python dist/*.whl
+          cd /tmp
+          /tmp/pk-min/bin/python - <<'PY'
+          import importlib.metadata, time
+          pkgs = sorted(d.metadata["Name"].lower() for d in importlib.metadata.distributions())
+          assert pkgs == ["numpy", "palaeokit", "scipy"], f"Unexpected packages: {pkgs}"
+          t0 = time.perf_counter()
+          import palaeokit as pk
+          elapsed_ms = (time.perf_counter() - t0) * 1000
+          print(f"Cold import: {elapsed_ms:.2f} ms | ops: {len(pk.catalog())}")
+          assert elapsed_ms < 300, f"Slow cold import: {elapsed_ms:.2f} ms"
+          assert len(pk.guide().splitlines()) <= 60
+          c = pk.counts([[10, 5, 1], [3, 8, 4], [1, 2, 12]])
+          p = pk.pcoa(pk.distance(c, "bray_curtis"))
+          try:
+              p.plot()
+              raise AssertionError("Expected matplotlib_missing")
+          except pk.PalaeoError as exc:
+              assert exc.code == "matplotlib_missing", exc.code
+          PY
+
+  past-datasets:
+    name: Full 17-dataset suite (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: "0.13.0"
+      - run: uv sync --locked --python 3.12 --all-extras
+      - run: uv run --no-sync python scripts/fetch_past.py
+      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync pytest -q -W error::palaeokit._errors.MaturityWarning tests/test_recipes.py
+      - run: uv run --no-sync python scripts/compare_past_captures.py > /dev/null

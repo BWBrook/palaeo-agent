@@ -1,0 +1,784 @@
+{
+ "coed_duon_llanvirn.py": {
+  "checks": [
+   {
+    "key": "bc_5_6",
+    "value": 0.6707022520976009,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: bray_curtis.proportion.5-6"
+   },
+   {
+    "key": "bc_6_7",
+    "value": 0.556980056980057,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: bray_curtis.proportion.6-7"
+   },
+   {
+    "key": "rank_5_6",
+    "equals": [
+     1,
+     1
+    ],
+    "source": "analyses/coed-duon-llanvirn/results.json: rank_of_focal_steps.{proportion,sqrt_proportion}.5-6"
+   },
+   {
+    "key": "rank_6_7",
+    "equals": [
+     2,
+     2
+    ],
+    "source": "analyses/coed-duon-llanvirn/results.json: rank_of_focal_steps.{proportion,sqrt_proportion}.6-7"
+   },
+   {
+    "key": "bc_without_sower",
+    "value": [
+     0.6851639093137255,
+     0.7449776785714286
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: without_dominants_{5_6,6_7}.bc_excl_Sower"
+   },
+   {
+    "key": "inverse_simpson",
+    "value": [
+     1.0997257116022925,
+     1.1649273017814517,
+     1.1136067865233528,
+     1.7907284768211915,
+     1.253826280423903,
+     3.2921638051974074,
+     3.755555555555555,
+     4.699186991869919,
+     2.315751960085531,
+     2.9649122807017547
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: inverse_simpson (horizons 1-10)"
+   },
+   {
+    "key": "pcoa_axis1",
+    "value": 0.576265586968207,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: pcoa_sqrt_proportion.axis1_share_of_positive_eigenvalues"
+   },
+   {
+    "key": "pcoa_negative",
+    "value": 0.009775992450980917,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: pcoa_sqrt_proportion.negative_eigenvalue_share"
+   },
+   {
+    "key": "p_holm_basil_5_6",
+    "value": 1.467286124416938e-85,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: taxa_5_6.Basil.p_holm (Fisher, Holm over the 19 taxa of the step)"
+   },
+   {
+    "key": "p_holm_talin_5_6",
+    "value": 0.003977269825176718,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: taxa_5_6.Talin.p_holm"
+   },
+   {
+    "key": "p_holm_basil_6_7",
+    "value": 2.028988864383068e-06,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: taxa_6_7.Basil.p_holm"
+   },
+   {
+    "key": "taxa_holm_lt_005_5_6",
+    "equals": [
+     "Basil",
+     "Dalma",
+     "Rostr",
+     "Sower",
+     "Talin",
+     "crino",
+     "praso"
+    ],
+    "source": "analyses/coed-duon-llanvirn/results.json: taxa_5_6 entries with p_holm < 0.05"
+   },
+   {
+    "key": "taxa_holm_lt_005_6_7",
+    "equals": [
+     "Basil"
+    ],
+    "source": "analyses/coed-duon-llanvirn/results.json: taxa_6_7 entries with p_holm < 0.05"
+   },
+   {
+    "key": "upper95_unseen_at_7",
+    "value": 0.10883035576078481,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/coed-duon-llanvirn/results.json: membership_6_7.upper95_proportion_of_taxon_unseen_at_b"
+   }
+  ]
+ },
+ "dielasma.py": {
+  "checks": [
+   {
+    "key": "repeated_block",
+    "equals": [
+     "64",
+     "65",
+     "66",
+     "67",
+     "68",
+     "69",
+     "70"
+    ],
+    "source": "analyses/dielasma/results.json: data_integrity.L2.blocks[0].repeat"
+   },
+   {
+    "key": "archived_slope",
+    "value": [
+     1.0183654435676797,
+     0.9817911055076792,
+     1.1071123900450557
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.as_archived.sma_log10_width_on_length.L1-L3.slope"
+   },
+   {
+    "key": "archived_interval",
+    "value": [
+     [
+      0.9893517975216465,
+      1.048229941311757
+     ],
+     [
+      0.9552113132256599,
+      1.009110509379274
+     ],
+     [
+      0.9855063001079701,
+      1.2437240066927937
+     ]
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.as_archived.sma_log10_width_on_length.L1-L3.ci95 (exact Warton interval)"
+   },
+   {
+    "key": "archived_p_slope_1",
+    "value": [
+     0.21458623494755275,
+     0.18640662290762905,
+     0.0845720191237416
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.as_archived.sma_log10_width_on_length.L1-L3.test_slope_1.p"
+   },
+   {
+    "key": "archived_common_slope",
+    "value": 1.001954806625916,
+    "rtol": 1e-07,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.as_archived.common_slope.slope; rtol 1e-7 because the recorded value came from a bounded scalar minimiser on a flat objective: the stationary point of that same objective, solved to 1e-15, lies 4.7e-9 (archived) and 3.4e-9 (deduplicated) from the recorded value"
+   },
+   {
+    "key": "archived_length_kruskal_p",
+    "value": 9.55641766777156e-07,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.as_archived.length_kruskal_p"
+   },
+   {
+    "key": "archived_length_mw_p_L1_L2",
+    "value": 0.004648192333219261,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.as_archived.length_pairwise.L1-L2.mann_whitney_p"
+   },
+   {
+    "key": "deduplicated_slope",
+    "value": [
+     1.0183654435676797,
+     0.976420600043458,
+     1.1071123900450557
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.block_removed.sma_log10_width_on_length.L1-L3.slope"
+   },
+   {
+    "key": "deduplicated_interval",
+    "value": [
+     [
+      0.9893517975216465,
+      1.048229941311757
+     ],
+     [
+      0.9485180038673936,
+      1.0051440081284053
+     ],
+     [
+      0.9855063001079701,
+      1.2437240066927937
+     ]
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.block_removed.sma_log10_width_on_length.L1-L3.ci95 (exact Warton interval)"
+   },
+   {
+    "key": "deduplicated_p_slope_1",
+    "value": [
+     0.21458623494755275,
+     0.10519855561034182,
+     0.0845720191237416
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.block_removed.sma_log10_width_on_length.L1-L3.test_slope_1.p"
+   },
+   {
+    "key": "deduplicated_common_slope",
+    "value": 1.000481220754204,
+    "rtol": 1e-07,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.block_removed.common_slope.slope; rtol 1e-7 because the recorded value came from a bounded scalar minimiser on a flat objective: the stationary point of that same objective, solved to 1e-15, lies 4.7e-9 (archived) and 3.4e-9 (deduplicated) from the recorded value"
+   },
+   {
+    "key": "deduplicated_length_kruskal_p",
+    "value": 1.4430031783275462e-06,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.block_removed.length_kruskal_p"
+   },
+   {
+    "key": "deduplicated_length_mw_p_L1_L2",
+    "value": 0.018242801718174675,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/dielasma/results.json: scenarios.block_removed.length_pairwise.L1-L2.mann_whitney_p"
+   }
+  ]
+ },
+ "lake_selina.py": {
+  "checks": [
+   {
+    "key": "n_pairs",
+    "equals": 76,
+    "source": "analyses/lake-selina/results-final.json: homogeneity.multiplicity.omnibus.size"
+   },
+   {
+    "key": "n_adjacent_holm_lt_005",
+    "equals": 45,
+    "source": "analyses/lake-selina/results-final.json: homogeneity.adjacent_lt_005"
+   },
+   {
+    "key": "unresolved_adjacent",
+    "equals": [
+     "531330~531307",
+     "531339~531340",
+     "531360~531361"
+    ],
+    "source": "analyses/lake-selina/results-final.json: adjacent_steps with monte_carlo_sensitive (Holm over Clopper-Pearson bounds)"
+   },
+   {
+    "key": "top6_adjacent",
+    "equals": [
+     "531312~531313",
+     "531351~531352",
+     "531343~531345",
+     "531346~531347",
+     "531345~531344",
+     "531311~531312"
+    ],
+    "source": "analyses/lake-selina/results-final.json: adjacent_steps, six largest braycurtis_proportions"
+   },
+   {
+    "key": "top6_braycurtis",
+    "value": [
+     0.45255625242734493,
+     0.39847366701160064,
+     0.38890178778732293,
+     0.3761645126010841,
+     0.3654633502091129,
+     0.34369079196665403
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/lake-selina/results-final.json: adjacent_steps, six largest braycurtis_proportions"
+   },
+   {
+    "key": "top1_taxa",
+    "equals": [
+     "Nothofagus gunnii",
+     "Pherosphaera hookeriana",
+     "Poaceae"
+    ],
+    "source": "analyses/lake-selina/results-final.json: adjacent_steps 531312->531313 taxa_holm_lt_005_by_forward_change"
+   },
+   {
+    "key": "bc_45_38ka",
+    "value": 0.2593886859243459,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/lake-selina/results-final.json: named_comparisons.historical_45_38ka.primary.braycurtis_proportions"
+   },
+   {
+    "key": "p_holm_45_38ka",
+    "value": 0.00076,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/lake-selina/results-final.json: named_comparisons.historical_45_38ka.primary.p_value_holm"
+   },
+   {
+    "key": "taxa_45_38ka",
+    "equals": [
+     "Pherosphaera hookeriana"
+    ],
+    "source": "analyses/lake-selina/results-final.json: named_comparisons.historical_45_38ka.primary.taxa_holm_lt_005_by_forward_change"
+   },
+   {
+    "key": "rarefaction_size",
+    "equals": 272,
+    "source": "analyses/lake-selina/design-final.json: specs.rarefaction.sizes (minimum_total receipt)"
+   },
+   {
+    "key": "rarefied_min_max",
+    "value": [
+     14.782647790383981,
+     30.929447090181714
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/lake-selina/results-final.json: levels[].expected_richness_272, minimum and maximum"
+   },
+   {
+    "key": "coverage_min",
+    "value": 0.953402749924006,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/lake-selina/results-final.json: levels[].coverage_272, minimum"
+   }
+  ]
+ },
+ "tas_surface.py": {
+  "checks": [
+   {
+    "key": "n_samples",
+    "equals": 25,
+    "source": "analyses/tas-surface/results.json: n_selected"
+   },
+   {
+    "key": "n_taxa",
+    "equals": 89,
+    "source": "analyses/tas-surface/results.json: n_categories"
+   },
+   {
+    "key": "pseudo_f",
+    "value": 1.9756573768673862,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/tas-surface/results.json: association.association_braycurtis.pseudo_f"
+   },
+   {
+    "key": "r_squared",
+    "value": 0.07910331836539576,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/tas-surface/results.json: association.association_braycurtis.r_squared"
+   },
+   {
+    "key": "p_value",
+    "value": 0.0688,
+    "rtol": 1e-12,
+    "atol": 0.0,
+    "source": "analyses/tas-surface/results.json: association.association_braycurtis.p_value (9,999 permutations, seed 8112026)"
+   },
+   {
+    "key": "count_extreme",
+    "equals": 687,
+    "source": "analyses/tas-surface/results.json: association.association_braycurtis.permutation.count_extreme"
+   },
+   {
+    "key": "tail_interval",
+    "value": [
+     0.06382495537707157,
+     0.07384175661186007
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/tas-surface/results.json: association.association_braycurtis.permutation.tail_probability_interval"
+   },
+   {
+    "key": "centroid_distance_high_low",
+    "value": [
+     0.44216192796201276,
+     0.5078933853797941
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/tas-surface/results.json: association.association_braycurtis.mean_centroid_distance"
+   },
+   {
+    "key": "jaccard_pseudo_f",
+    "value": 1.3597399144253384,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/tas-surface/results.json: association.association_jaccard.pseudo_f"
+   },
+   {
+    "key": "jaccard_p_value",
+    "value": 0.1633,
+    "rtol": 1e-12,
+    "atol": 0.0,
+    "source": "analyses/tas-surface/results.json: association.association_jaccard.p_value"
+   },
+   {
+    "key": "pcoa_axis1",
+    "value": 0.3653124282395313,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/tas-surface/results.json: ordination.axis_positive_inertia[0]"
+   },
+   {
+    "key": "pcoa_negative",
+    "value": 0.03393499112131957,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/tas-surface/results.json: ordination.negative_to_positive_inertia"
+   }
+  ]
+ },
+ "pollen_media.py": {
+  "checks": [
+   {
+    "key": "trap_braycurtis",
+    "value": [
+     0.6341231345213101,
+     0.39566787512872237,
+     0.6836205949074617,
+     0.7698057071502129,
+     0.3098037289785879
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/pollen-media/tables/pairs.csv: trap_primary braycurtis (R vegan agreement in reference-check.json)"
+   },
+   {
+    "key": "surface_braycurtis",
+    "value": [
+     0.12766397225679424,
+     0.6203058923312895,
+     0.696073909351384
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/pollen-media/tables/pairs.csv: baseline_tyndall_surface braycurtis"
+   },
+   {
+    "key": "trap_p_holm",
+    "value": [
+     5e-05,
+     5e-05,
+     5e-05,
+     5e-05,
+     5e-05
+    ],
+    "rtol": 1e-12,
+    "atol": 0.0,
+    "source": "analyses/pollen-media/tables/pairs.csv: trap_primary p_value_holm (99,999 simulations, seed 20261108)"
+   },
+   {
+    "key": "surface_p_holm",
+    "value": [
+     3.0000000000000004e-05,
+     3.0000000000000004e-05,
+     3.0000000000000004e-05
+    ],
+    "rtol": 1e-12,
+    "atol": 0.0,
+    "source": "analyses/pollen-media/tables/pairs.csv: baseline_tyndall_surface p_value_holm"
+   },
+   {
+    "key": "trap_taxa_holm_lt_005",
+    "equals": [
+     9,
+     4,
+     9,
+     11,
+     6
+    ],
+    "source": "analyses/pollen-media/results.json: trap_primary.pairs[].taxon_tests with p_value_holm < 0.05"
+   },
+   {
+    "key": "surface_taxa_holm_lt_005",
+    "equals": [
+     1,
+     12,
+     13
+    ],
+    "source": "analyses/pollen-media/results.json: baseline_tyndall_surface.pairs[].taxon_tests with p_value_holm < 0.05"
+   },
+   {
+    "key": "trap_taxon_family",
+    "equals": 218,
+    "source": "analyses/pollen-media/reference-check.json: families.trap_primary.n_taxon_tests"
+   },
+   {
+    "key": "surface_taxon_family",
+    "equals": 185,
+    "source": "analyses/pollen-media/reference-check.json: families.baseline_tyndall_surface.n_taxon_tests"
+   },
+   {
+    "key": "rarefaction_size",
+    "equals": 532,
+    "source": "analyses/pollen-media/reference-check.json: common_rarefaction_size"
+   },
+   {
+    "key": "rarefied",
+    "value": [
+     18.236686248184125,
+     12.99812382739212,
+     13.0,
+     34.35445743750227,
+     36.7389875185785,
+     32.09658660635148,
+     46.01884987766432
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/pollen-media/tables/samples.csv: expected_richness, H1-H3 then T1-T4 (R vegan agreement in reference-check.json)"
+   },
+   {
+    "key": "rarefied_sd",
+    "value": [
+     0.7751463074892366,
+     0.04327415607756396,
+     0.0,
+     2.3365422525529955,
+     2.592575016461899,
+     2.7032172668060745,
+     1.706605882680034
+    ],
+    "rtol": 1e-09,
+    "atol": 1e-12,
+    "source": "analyses/pollen-media/tables/samples.csv: conditional_sd, H1-H3 then T1-T4"
+   }
+  ]
+ },
+ "fossil_limpets.py": {
+  "checks": [
+   {
+    "key": "n",
+    "equals": 136,
+    "source": "analyses/fossil-limpets/results-amended.json: paired_summary.n"
+   },
+   {
+    "key": "slopes",
+    "value": [
+     1.08073739946382,
+     0.93387828035639
+    ],
+    "rtol": 1e-12,
+    "atol": 0.0,
+    "source": "analyses/fossil-limpets/r-reference.csv: r_value of caliper_log/automorph_log slope (base R; 15 significant digits)"
+   },
+   {
+    "key": "correlations",
+    "value": [
+     0.864698278041291,
+     0.822180185717607
+    ],
+    "rtol": 1e-12,
+    "atol": 0.0,
+    "source": "analyses/fossil-limpets/r-reference.csv: r_value of caliper_log/automorph_log correlation"
+   },
+   {
+    "key": "intervals",
+    "value": [
+     [
+      0.9919604705220448,
+      1.177459547339753
+     ],
+     [
+      0.8474583332496274,
+      1.0291109406844599
+     ]
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/fossil-limpets/results-amended.json: fits.{caliper_log,automorph_log}.inference.magnitude_interval (base R agreement in r-check-amended.json)"
+   },
+   {
+    "key": "p_magnitude_1",
+    "value": [
+     0.07552228927887616,
+     0.16615054394454012
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/fossil-limpets/results-amended.json: fits.*.inference.magnitude_test.p_value"
+   },
+   {
+    "key": "difference",
+    "value": -0.14685911910742744,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/fossil-limpets/results-amended.json: paired_summary.difference"
+   },
+   {
+    "key": "interval",
+    "value": [
+     -0.2394778391726261,
+     -0.04911843138769725
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/fossil-limpets/results-amended.json: paired_summary.bootstrap.interval (9,999 resamples, seed 9112026; R agreement in r-check-amended.json)"
+   },
+   {
+    "key": "standard_error",
+    "value": 0.04798595685437463,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/fossil-limpets/results-amended.json: paired_summary.bootstrap.standard_error"
+   },
+   {
+    "key": "endpoint_bands",
+    "value": [
+     [
+      -0.24297617952829165,
+      -0.23674409942120234
+     ],
+     [
+      -0.051922245010691315,
+      -0.04537671132606258
+     ]
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/fossil-limpets/results-amended.json: paired_summary.bootstrap.endpoint_bands[].band"
+   },
+   {
+    "key": "resolution",
+    "equals": "zero_excluded",
+    "source": "analyses/fossil-limpets/results-amended.json: paired_summary.bootstrap.resolution"
+   },
+   {
+    "key": "sign_changes",
+    "equals": [
+     0,
+     0
+    ],
+    "source": "analyses/fossil-limpets/results-amended.json: paired_summary.bootstrap.sign_changes"
+   }
+  ]
+ },
+ "lake_selina_zonation.py": {
+  "checks": [
+   {
+    "key": "archive_hellinger_zones",
+    "equals": 4,
+    "source": "analyses/lake-selina-zonation/results.json: coniss.archive_hellinger.retention.selected_zones"
+   },
+   {
+    "key": "archive_hellinger_gaps",
+    "equals": [
+     "531309/531310",
+     "531346/531347",
+     "531367/531368"
+    ],
+    "source": "analyses/lake-selina-zonation/results.json: coniss.archive_hellinger.zones (last_id/first_id of adjacent zones)"
+   },
+   {
+    "key": "repaired_hellinger_zones",
+    "equals": 4,
+    "source": "analyses/lake-selina-zonation/results.json: coniss.repaired_hellinger.retention.selected_zones"
+   },
+   {
+    "key": "repaired_hellinger_gaps",
+    "equals": [
+     "531309/531310",
+     "531346/531347",
+     "531367/531368"
+    ],
+    "source": "analyses/lake-selina-zonation/results.json: coniss.repaired_hellinger.zones (last_id/first_id of adjacent zones)"
+   },
+   {
+    "key": "archive_relative_abundance_zones",
+    "equals": 6,
+    "source": "analyses/lake-selina-zonation/results.json: coniss.archive_relative.retention.selected_zones"
+   },
+   {
+    "key": "archive_relative_abundance_gaps",
+    "equals": [
+     "531332/531330",
+     "531312/531313",
+     "531319/531320",
+     "531346/531347",
+     "531365/531364"
+    ],
+    "source": "analyses/lake-selina-zonation/results.json: coniss.archive_relative.zones (last_id/first_id of adjacent zones)"
+   },
+   {
+    "key": "repaired_relative_abundance_zones",
+    "equals": 6,
+    "source": "analyses/lake-selina-zonation/results.json: coniss.repaired_relative.retention.selected_zones"
+   },
+   {
+    "key": "repaired_relative_abundance_gaps",
+    "equals": [
+     "531332/531330",
+     "531312/531313",
+     "531319/531320",
+     "531346/531347",
+     "531365/531364"
+    ],
+    "source": "analyses/lake-selina-zonation/results.json: coniss.repaired_relative.zones (last_id/first_id of adjacent zones)"
+   },
+   {
+    "key": "archive_hellinger_rank4",
+    "value": [
+     0.9811365612566149,
+     1.0033815571063662
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/lake-selina-zonation/tables/broken-stick.csv: archive_hellinger rank 4 gain, expected"
+   },
+   {
+    "key": "repaired_hellinger_rank4",
+    "value": [
+     0.9739561454061538,
+     1.005361235659455
+    ],
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/lake-selina-zonation/tables/broken-stick.csv: repaired_hellinger rank 4 gain, expected"
+   },
+   {
+    "key": "zone_sizes",
+    "equals": [
+     13,
+     30,
+     21,
+     8
+    ],
+    "source": "analyses/lake-selina-zonation/results.json: coniss.archive_hellinger.zones[].size"
+   },
+   {
+    "key": "total_dispersion",
+    "value": 23.639625648059194,
+    "rtol": 1e-09,
+    "atol": 0.0,
+    "source": "analyses/lake-selina-zonation/results.json: coniss.archive_hellinger.total_dispersion (rioja agreement in reference-check.json)"
+   }
+  ]
+ }
+}

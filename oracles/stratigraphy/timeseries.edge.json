@@ -1,0 +1,705 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce"
+ },
+ "cases": [
+  {
+   "id": "acf-uneven",
+   "operation": "acf",
+   "steps": [
+    {
+     "id": "r",
+     "op": "acf",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       6
+      ]
+     }
+    }
+   ],
+   "raises": "uneven_spacing"
+  },
+  {
+   "id": "ccf-uneven",
+   "operation": "ccf",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ccf",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "y": [
+       6.0,
+       4.0,
+       5.0,
+       2.0,
+       3.0,
+       1.0
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       6
+      ]
+     }
+    }
+   ],
+   "raises": "uneven_spacing"
+  },
+  {
+   "id": "acf-constant",
+   "operation": "acf",
+   "steps": [
+    {
+     "id": "r",
+     "op": "acf",
+     "args": {
+      "x": [
+       2.0,
+       2.0,
+       2.0,
+       2.0,
+       2.0,
+       2.0
+      ]
+     }
+    }
+   ],
+   "raises": "constant_series"
+  },
+  {
+   "id": "acf-nan",
+   "operation": "acf",
+   "steps": [
+    {
+     "id": "r",
+     "op": "acf",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        2,
+        "nan",
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "acf-lag-too-large",
+   "operation": "acf",
+   "steps": [
+    {
+     "id": "r",
+     "op": "acf",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "max_lag": 6
+     }
+    }
+   ],
+   "raises": "invalid_lag"
+  },
+  {
+   "id": "acf-counts",
+   "operation": "acf",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "acf",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "acf-missing",
+   "operation": "acf",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0
+       ],
+       [
+        null
+       ],
+       [
+        3.0
+       ],
+       [
+        2.0
+       ]
+      ],
+      "positions": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "acf",
+     "args": {
+      "x": "@m"
+     }
+    }
+   ],
+   "raises": "missing_values"
+  },
+  {
+   "id": "mann-kendall-all-tied",
+   "operation": "mann_kendall",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_kendall",
+     "args": {
+      "x": [
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0,
+       3.0
+      ]
+     }
+    }
+   ],
+   "raises": "constant_series"
+  },
+  {
+   "id": "mann-kendall-inf",
+   "operation": "mann_kendall",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_kendall",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        2,
+        "inf",
+        4
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "mann-kendall-two",
+   "operation": "mann_kendall",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_kendall",
+     "args": {
+      "x": [
+       1.0,
+       2.0
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "mann-kendall-duplicated-t",
+   "operation": "mann_kendall",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_kendall",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "t": [
+       0,
+       1,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "mann-kendall-unaligned-t",
+   "operation": "mann_kendall",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_kendall",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "t": [
+       0,
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "pair_alignment"
+  },
+  {
+   "id": "lomb-constant",
+   "operation": "lomb_scargle",
+   "steps": [
+    {
+     "id": "r",
+     "op": "lomb_scargle",
+     "args": {
+      "x": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       6,
+       7,
+       9
+      ],
+      "detrend": "mean",
+      "normalisation": "standard"
+     }
+    }
+   ],
+   "raises": "constant_series"
+  },
+  {
+   "id": "lomb-nonmonotonic-t",
+   "operation": "lomb_scargle",
+   "steps": [
+    {
+     "id": "r",
+     "op": "lomb_scargle",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "t": [
+       0,
+       2,
+       1,
+       3,
+       4,
+       5
+      ],
+      "detrend": "mean",
+      "normalisation": "press"
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "lomb-oversampling",
+   "operation": "lomb_scargle",
+   "steps": [
+    {
+     "id": "r",
+     "op": "lomb_scargle",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       6
+      ],
+      "detrend": "mean",
+      "normalisation": "press",
+      "oversampling": 0
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "lomb-detrend",
+   "operation": "lomb_scargle",
+   "steps": [
+    {
+     "id": "r",
+     "op": "lomb_scargle",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       6
+      ],
+      "detrend": "quadratic",
+      "normalisation": "press"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "lomb-empty-band",
+   "operation": "lomb_scargle",
+   "steps": [
+    {
+     "id": "r",
+     "op": "lomb_scargle",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       6
+      ],
+      "detrend": "mean",
+      "normalisation": "press",
+      "min_frequency": 10.0
+     }
+    }
+   ],
+   "raises": "empty_frequency_grid"
+  },
+  {
+   "id": "loess-span-zero",
+   "operation": "loess",
+   "steps": [
+    {
+     "id": "r",
+     "op": "loess",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "span": 0.0
+     }
+    }
+   ],
+   "raises": "invalid_span"
+  },
+  {
+   "id": "loess-span-above-one",
+   "operation": "loess",
+   "steps": [
+    {
+     "id": "r",
+     "op": "loess",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "span": 1.5
+     }
+    }
+   ],
+   "raises": "invalid_span"
+  },
+  {
+   "id": "loess-span-too-few",
+   "operation": "loess",
+   "steps": [
+    {
+     "id": "r",
+     "op": "loess",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "span": 0.3,
+      "degree": 2
+     }
+    }
+   ],
+   "raises": "invalid_span"
+  },
+  {
+   "id": "loess-span-degree-plus-one",
+   "operation": "loess",
+   "steps": [
+    {
+     "id": "r",
+     "op": "loess",
+     "args": {
+      "x": [
+       0.0,
+       1.0,
+       2.0,
+       3.0,
+       4.0,
+       5.0,
+       6.0,
+       7.0,
+       8.0,
+       9.0
+      ],
+      "span": 0.2,
+      "degree": 1
+     }
+    }
+   ],
+   "raises": "invalid_span"
+  },
+  {
+   "id": "lomb-exactly-linear",
+   "operation": "lomb_scargle",
+   "steps": [
+    {
+     "id": "r",
+     "op": "lomb_scargle",
+     "args": {
+      "x": [
+       0.5,
+       0.75,
+       1.0,
+       1.5,
+       1.75,
+       2.0
+      ],
+      "t": [
+       0,
+       1,
+       2,
+       4,
+       5,
+       6
+      ],
+      "detrend": "linear",
+      "normalisation": "standard"
+     }
+    }
+   ],
+   "raises": "constant_series"
+  },
+  {
+   "id": "loess-nan",
+   "operation": "loess",
+   "steps": [
+    {
+     "id": "r",
+     "op": "loess",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "nan",
+        2,
+        3
+       ]
+      },
+      "span": 0.9
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "running-even-window",
+   "operation": "running_smooth",
+   "steps": [
+    {
+     "id": "r",
+     "op": "running_smooth",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "statistic": "mean",
+      "window": 4,
+      "edges": "nan"
+     }
+    }
+   ],
+   "raises": "invalid_window"
+  },
+  {
+   "id": "running-window-too-long",
+   "operation": "running_smooth",
+   "steps": [
+    {
+     "id": "r",
+     "op": "running_smooth",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "statistic": "median",
+      "window": 7,
+      "edges": "keep"
+     }
+    }
+   ],
+   "raises": "invalid_window"
+  },
+  {
+   "id": "running-tukey-mean",
+   "operation": "running_smooth",
+   "steps": [
+    {
+     "id": "r",
+     "op": "running_smooth",
+     "args": {
+      "x": [
+       1.0,
+       3.0,
+       2.0,
+       5.0,
+       4.0,
+       6.0
+      ],
+      "statistic": "mean",
+      "window": 3,
+      "edges": "tukey"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}

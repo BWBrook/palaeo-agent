@@ -1,0 +1,20 @@
+{
+ "class": "exact",
+ "operation": "rarefy",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Enumeration of every subsample and exact Fraction moments up to 2^53 - 1 specimens"
+ },
+ "pytest": [
+  "tests/test_rarefaction.py::test_enumerated_conditional_moments_and_exact_rational_coverage",
+  "tests/test_rarefaction.py::test_near_limit_multi_taxon_moments_against_exact_fractions",
+  "tests/test_rarefaction.py::test_extreme_imbalance_retains_tiny_variance",
+  "tests/test_rarefaction.py::test_all_singleton_interpolated_coverage_is_exactly_zero",
+  "tests/test_rarefaction.py::test_curve_mode_grids_each_sample_to_its_own_total"
+ ],
+ "variants": {
+  "sizes": [
+   "curve"
+  ]
+ }
+}

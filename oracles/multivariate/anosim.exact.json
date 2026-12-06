@@ -1,0 +1,94 @@
+{
+ "class": "exact",
+ "operation": "anosim",
+ "source": {
+  "kind": "closed form and enumeration",
+  "note": "Two groups of three whose 6 within-group distances are all smaller than the 9 between-group ones: R = 1 exactly. Of the C(6,3) = 20 allocations only the observed one and its label swap give R = 1, so p = 2/20."
+ },
+ "cases": [
+  {
+   "id": "separated-groups",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        8,
+        1,
+        0
+       ],
+       [
+        7,
+        2,
+        1
+       ],
+       [
+        9,
+        1,
+        1
+       ],
+       [
+        1,
+        8,
+        2
+       ],
+       [
+        2,
+        7,
+        1
+       ],
+       [
+        1,
+        9,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "anosim",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 1,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "closed form"
+    },
+    {
+     "path": "r.p_value",
+     "value": 0.1,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "2 of 20 allocations"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "class": "edge",
+ "source": {
+  "note": "Refusals: one group, all groups single values, no within-group variation, NaN, missing labels, declared missing values; single-value groups and unequal variances are warned"
+ },
+ "operation": "anova",
+ "cases": [
+  {
+   "id": "one-group",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a"
+      ]
+     }
+    }
+   ],
+   "raises": "too_few_groups"
+  },
+  {
+   "id": "all-singletons",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "groups": [
+       "a",
+       "b",
+       "c"
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_observations"
+  },
+  {
+   "id": "no-within-variation",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": [
+       1,
+       1,
+       2,
+       2
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "zero_variance"
+  },
+  {
+   "id": "all-equal",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": [
+       3,
+       3,
+       3,
+       3
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "zero_variance"
+  },
+  {
+   "id": "nan",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        2,
+        "inf",
+        4
+       ]
+      },
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "missing-label",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "groups": [
+       "a",
+       "a",
+       "",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "missing_group_label"
+  },
+  {
+   "id": "singleton-group-warned",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "value": "singleton_group",
+     "compare": "contains_code"
+    }
+   ]
+  },
+  {
+   "id": "unequal-variances-warned",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": [
+       10.0,
+       10.1,
+       9.9,
+       10.05,
+       9.95,
+       10.02,
+       9.98,
+       10.01,
+       2,
+       18,
+       5,
+       15,
+       9,
+       25,
+       -3,
+       11
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "value": "unequal_variances",
+     "compare": "contains_code"
+    }
+   ]
+  }
+ ]
+}

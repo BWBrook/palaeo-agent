@@ -1,0 +1,1889 @@
+{
+ "class": "edge",
+ "source": {
+  "generator": "oracles/diversity/exact_generator.py",
+  "kind": "adversarial inputs with the refusal or caution each must produce",
+  "note": "Refusal codes and coded cautions are part of the public contract"
+ },
+ "cases": [
+  {
+   "id": "fisher_alpha-proportions",
+   "operation": "fisher_alpha",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "fisher_alpha",
+     "args": {
+      "x": "@a"
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "fisher_alpha-raw-floats",
+   "operation": "fisher_alpha",
+   "steps": [
+    {
+     "id": "r",
+     "op": "fisher_alpha",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "chao1-proportions",
+   "operation": "chao1",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "chao1",
+     "args": {
+      "x": "@a"
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "chao1-raw-floats",
+   "operation": "chao1",
+   "steps": [
+    {
+     "id": "r",
+     "op": "chao1",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "ace-proportions",
+   "operation": "ace",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "ace",
+     "args": {
+      "x": "@a"
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "ace-raw-floats",
+   "operation": "ace",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ace",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "rarefy-proportions",
+   "operation": "rarefy",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "rarefy",
+     "args": {
+      "x": "@a"
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "rarefy-raw-floats",
+   "operation": "rarefy",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rarefy",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "coverage-proportions",
+   "operation": "coverage",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "coverage",
+     "args": {
+      "x": "@a"
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "coverage-raw-floats",
+   "operation": "coverage",
+   "steps": [
+    {
+     "id": "r",
+     "op": "coverage",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "sqs-proportions",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@a",
+      "quorum": 0.5
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "sqs-raw-floats",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "quorum": 0.5
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "count_homogeneity-proportions",
+   "operation": "count_homogeneity",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "count_homogeneity",
+     "args": {
+      "x": "@a",
+      "pairs": "adjacent"
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "count_homogeneity-raw-floats",
+   "operation": "count_homogeneity",
+   "steps": [
+    {
+     "id": "r",
+     "op": "count_homogeneity",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "pairs": "adjacent"
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "diversity-bootstrap-proportions",
+   "operation": "diversity",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "diversity",
+     "args": {
+      "x": "@a",
+      "ci": 0.95
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "diversity-chao1-proportions",
+   "operation": "diversity",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.3,
+        0.2
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "diversity",
+     "args": {
+      "x": "@a",
+      "indices": [
+       "chao1"
+      ]
+     }
+    }
+   ],
+   "raises": "requires_counts"
+  },
+  {
+   "id": "richness-empty-sample",
+   "operation": "richness",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "richness",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "shannon-empty-sample",
+   "operation": "shannon",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "shannon",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "simpson-empty-sample",
+   "operation": "simpson",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "simpson",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "fisher_alpha-empty-sample",
+   "operation": "fisher_alpha",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "fisher_alpha",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "berger_parker-empty-sample",
+   "operation": "berger_parker",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "berger_parker",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "chao1-empty-sample",
+   "operation": "chao1",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "chao1",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "ace-empty-sample",
+   "operation": "ace",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ace",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "hill-empty-sample",
+   "operation": "hill",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hill",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "diversity-empty-sample",
+   "operation": "diversity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "diversity",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "rarefy-empty-sample",
+   "operation": "rarefy",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "rarefy",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "coverage-empty-sample",
+   "operation": "coverage",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "coverage",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "sqs-empty-sample",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.5
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "beta_diversity-empty-sample",
+   "operation": "beta_diversity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "beta_diversity",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "shannon-undeclared-floats",
+   "operation": "shannon",
+   "steps": [
+    {
+     "id": "r",
+     "op": "shannon",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "undeclared_kind"
+  },
+  {
+   "id": "simpson-unknown-form",
+   "operation": "simpson",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "simpson",
+     "args": {
+      "x": "@c",
+      "form": "simpsons"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "chao1-unknown-form",
+   "operation": "chao1",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "chao1",
+     "args": {
+      "x": "@c",
+      "form": "improved"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "hill-negative-q",
+   "operation": "hill",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "hill",
+     "args": {
+      "x": "@c",
+      "q": -1
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "diversity-unknown-index",
+   "operation": "diversity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "diversity",
+     "args": {
+      "x": "@c",
+      "indices": [
+       "margalef"
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "rarefy-size-above-total",
+   "operation": "rarefy",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "rarefy",
+     "args": {
+      "x": "@c",
+      "sizes": [
+       6
+      ]
+     }
+    }
+   ],
+   "raises": "size_exceeds_total"
+  },
+  {
+   "id": "rarefy-size-zero",
+   "operation": "rarefy",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "rarefy",
+     "args": {
+      "x": "@c",
+      "sizes": [
+       0
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_sizes"
+  },
+  {
+   "id": "rarefy-duplicate-sizes",
+   "operation": "rarefy",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "rarefy",
+     "args": {
+      "x": "@c",
+      "sizes": [
+       2,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_sizes"
+  },
+  {
+   "id": "rarefy-unbounded-products",
+   "operation": "rarefy",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1000000000,
+        1000000000
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "rarefy",
+     "args": {
+      "x": "@c",
+      "sizes": [
+       1000000000
+      ]
+     }
+    }
+   ],
+   "raises": "resource_limit"
+  },
+  {
+   "id": "rarefy-single-specimen",
+   "operation": "rarefy",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "rarefy",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "coverage_unavailable_single_specimen"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "one specimen, one taxon"
+    }
+   ]
+  },
+  {
+   "id": "coverage-boundary",
+   "operation": "coverage",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        5,
+        3,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "coverage",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "coverage_boundary"
+    }
+   ]
+  },
+  {
+   "id": "fisher_alpha-all-singletons",
+   "operation": "fisher_alpha",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "fisher_alpha",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "fisher_alpha_unbounded"
+    }
+   ]
+  },
+  {
+   "id": "ace-all-singletons",
+   "operation": "ace",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ace",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "ace_undefined"
+    }
+   ]
+  },
+  {
+   "id": "ace-no-rare-taxa",
+   "operation": "ace",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        20,
+        30,
+        15
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ace",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "no_rare_taxa"
+    },
+    {
+     "path": "r.values",
+     "value": [
+      3.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "no rare part: ACE = S_abund"
+    }
+   ]
+  },
+  {
+   "id": "chao1-all-singletons-finite",
+   "operation": "chao1",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "chao1",
+     "args": {
+      "x": "@c",
+      "form": "classic"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      13.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "f2 = 0 fallback: S + (n-1)/n f1 (f1-1)/2"
+    }
+   ]
+  },
+  {
+   "id": "one-taxon-sample",
+   "operation": "diversity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        9,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "diversity",
+     "args": {
+      "x": "@c",
+      "indices": [
+       "richness",
+       "shannon",
+       "gini_simpson",
+       "chao1",
+       "ace"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.table.richness",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact rational value rounded once to double"
+    },
+    {
+     "path": "r.table.shannon",
+     "value": [
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "exact rational value rounded once to double"
+    },
+    {
+     "path": "r.table.gini_simpson",
+     "value": [
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "exact rational value rounded once to double"
+    },
+    {
+     "path": "r.table.chao1",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact rational value rounded once to double"
+    },
+    {
+     "path": "r.table.ace",
+     "value": [
+      1.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact rational value rounded once to double"
+    }
+   ]
+  },
+  {
+   "id": "sqs-quorum-not-reached",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.6,
+      "trials": 50,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "quorum_not_reached"
+    }
+   ]
+  },
+  {
+   "id": "sqs-quorum-out-of-range",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 1.2
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "beta-single-sample",
+   "operation": "beta_diversity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "beta_diversity",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "accumulation-distance",
+   "operation": "accumulation",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "accumulation",
+     "args": {
+      "x": "@d"
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "accumulation-single-sample",
+   "operation": "accumulation",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "accumulation",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.richness",
+     "value": [
+      2.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact rational value rounded once to double"
+    },
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "single_sample"
+    }
+   ]
+  },
+  {
+   "id": "homogeneity-empty-sample",
+   "operation": "count_homogeneity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        30,
+        5,
+        2,
+        0
+       ],
+       [
+        28,
+        9,
+        1,
+        3
+       ],
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        12,
+        18,
+        6,
+        2
+       ]
+      ],
+      "samples": [
+       "S1",
+       "S2",
+       "S3",
+       "S4"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "count_homogeneity",
+     "args": {
+      "x": "@c",
+      "pairs": [
+       [
+        "S1",
+        "S2"
+       ]
+      ],
+      "simulations": 999
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "homogeneity-unknown-sample",
+   "operation": "count_homogeneity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        30,
+        5,
+        2,
+        0
+       ],
+       [
+        28,
+        9,
+        1,
+        3
+       ],
+       [
+        10,
+        20,
+        5,
+        1
+       ],
+       [
+        12,
+        18,
+        6,
+        2
+       ]
+      ],
+      "samples": [
+       "S1",
+       "S2",
+       "S3",
+       "S4"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "count_homogeneity",
+     "args": {
+      "x": "@c",
+      "pairs": [
+       [
+        "S1",
+        "Z"
+       ]
+      ],
+      "simulations": 999
+     }
+    }
+   ],
+   "raises": "unknown_pair_sample"
+  },
+  {
+   "id": "homogeneity-reversed-duplicate",
+   "operation": "count_homogeneity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        30,
+        5,
+        2,
+        0
+       ],
+       [
+        28,
+        9,
+        1,
+        3
+       ],
+       [
+        10,
+        20,
+        5,
+        1
+       ],
+       [
+        12,
+        18,
+        6,
+        2
+       ]
+      ],
+      "samples": [
+       "S1",
+       "S2",
+       "S3",
+       "S4"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "count_homogeneity",
+     "args": {
+      "x": "@c",
+      "pairs": [
+       [
+        "S1",
+        "S2"
+       ],
+       [
+        "S2",
+        "S1"
+       ]
+      ],
+      "simulations": 999
+     }
+    }
+   ],
+   "raises": "invalid_pairs"
+  },
+  {
+   "id": "homogeneity-extra-repeats-adjacent",
+   "operation": "count_homogeneity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        30,
+        5,
+        2,
+        0
+       ],
+       [
+        28,
+        9,
+        1,
+        3
+       ],
+       [
+        10,
+        20,
+        5,
+        1
+       ],
+       [
+        12,
+        18,
+        6,
+        2
+       ]
+      ],
+      "samples": [
+       "S1",
+       "S2",
+       "S3",
+       "S4"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "count_homogeneity",
+     "args": {
+      "x": "@c",
+      "pairs": "adjacent",
+      "extra_pairs": [
+       [
+        "S2",
+        "S1"
+       ]
+      ],
+      "simulations": 999
+     }
+    }
+   ],
+   "raises": "duplicate_pair"
+  },
+  {
+   "id": "homogeneity-one-shared-taxon",
+   "operation": "count_homogeneity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "samples": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "count_homogeneity",
+     "args": {
+      "x": "@c",
+      "pairs": [
+       [
+        "a",
+        "b"
+       ]
+      ],
+      "simulations": 999
+     }
+    }
+   ],
+   "raises": "insufficient_pair_taxa"
+  },
+  {
+   "id": "homogeneity-too-few-simulations",
+   "operation": "count_homogeneity",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        30,
+        5,
+        2,
+        0
+       ],
+       [
+        28,
+        9,
+        1,
+        3
+       ],
+       [
+        10,
+        20,
+        5,
+        1
+       ],
+       [
+        12,
+        18,
+        6,
+        2
+       ]
+      ],
+      "samples": [
+       "S1",
+       "S2",
+       "S3",
+       "S4"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "count_homogeneity",
+     "args": {
+      "x": "@c",
+      "pairs": [
+       [
+        "S1",
+        "S2"
+       ]
+      ],
+      "simulations": 99
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}
