@@ -1,6 +1,8 @@
 # palaeokit
 
-> **Status:** Cycle 1 (`v1.0.0`, Track B rebase from `palaeo-agent 0.2`) — developed in the open as a working scientific record. Code is MIT; text, figures and data are CC BY-SA 4.0. Nothing here is peer-reviewed.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24880732.svg)](https://doi.org/10.5281/zenodo.24880732)
+
+> **Status:** Cycle 1 (`v1.0.0`, Track B rebase from `palaeo-agent 0.2`) — archived on Zenodo ([`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732)) and developed in the open as a working scientific record. Code is MIT; text, figures and data are CC BY-SA 4.0. Nothing here is peer-reviewed.
 
 Ecology and palaeontology statistics for Python, on data that knows what it is. **`palaeokit`** delivers broad, hardened PAST-class quantitative coverage (**90 operations across 8 domains** plus optional plotting and a root-confined MCP server) as plain Python functions over `numpy` and `scipy`, with **no R and no GUI**. It is designed for working scientists and for AI agents who would otherwise write fragile one-off scripts.
 
@@ -16,10 +18,12 @@ r.summary(); r.warnings; r.record; r.plot()
 
 ## Install
 
+PyPI publication is held until Cycle 2+ cycles are complete; install directly from the GitHub release or repository (`requires-python >= 3.11`):
+
 ```sh
-pip install palaeokit            # core: numpy + scipy only
-pip install "palaeokit[plot]"    # adds matplotlib for .plot()
-pip install "palaeokit[mcp]"     # adds the optional MCP stdio server
+pip install "git+https://github.com/BWBrook/palaeokit.git@v1.0.0"           # core: numpy + scipy only
+pip install "palaeokit[plot] @ git+https://github.com/BWBrook/palaeokit.git@v1.0.0"  # adds matplotlib
+pip install "palaeokit[mcp] @ git+https://github.com/BWBrook/palaeokit.git@v1.0.0"   # adds MCP server
 ```
 
 From a checkout (`requires-python >= 3.11`):
@@ -112,3 +116,7 @@ This repository began as `BWBrook/palaeo-agent` (Sprints 1–15, preserved at ta
 ## Licence & third-party material
 
 Code is MIT ([`LICENSE`](LICENSE)); text, figures and data are CC BY-SA 4.0 ([`LICENSE-CONTENT`](LICENSE-CONTENT)). PAST, its manual, the 2001 case-study pages and the example datasets retain their own terms and are not redistributed here apart from two small attributed datasets (`dielasma.dat`, `llanvirn.dat`): see [`THIRD_PARTY.md`](THIRD_PARTY.md).
+
+## Citation
+
+Cite `palaeokit 1.0.0` via [`CITATION.cff`](CITATION.cff) or Zenodo DOI [`10.5281/zenodo.24880732`](https://doi.org/10.5281/zenodo.24880732) (concept DOI for all versions: [`10.5281/zenodo.24880731`](https://doi.org/10.5281/zenodo.24880731)).

@@ -9,6 +9,14 @@ authors:
     affiliation: "University of Tasmania"
 version: "1.0.0"
 date-released: "2026-12-06"
+doi: "10.5281/zenodo.24880732"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24880732"
+    description: "Version 1.0.0 Zenodo archive"
+  - type: doi
+    value: "10.5281/zenodo.24880731"
+    description: "Concept DOI (all versions)"
 license: MIT
 repository-code: "https://github.com/BWBrook/palaeokit"
 url: "https://github.com/BWBrook/palaeokit"
