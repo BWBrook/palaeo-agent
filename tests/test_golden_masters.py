@@ -11,6 +11,7 @@ import math
 import warnings
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 import palaeokit as pk
@@ -32,6 +33,12 @@ def _differences(old, new, path, out):
                 continue
             else:
                 out.append(f"{path}.{key}: missing")
+    elif path == ".coordinates" and isinstance(old, list) and isinstance(new, (list, tuple)):
+        a, b = np.asarray(old, dtype=float), np.asarray(new, dtype=float)
+        if a.shape != b.shape:
+            out.append(f"{path}: shape {b.shape} != {a.shape}")
+        elif not np.allclose(b @ b.T, a @ a.T, rtol=1e-10, atol=1e-12):
+            out.append(f"{path}: Gram matrix differs (max_abs={float(np.max(np.abs(b @ b.T - a @ a.T))):.3e})")
     elif isinstance(old, list) and isinstance(new, (list, tuple)):
         if len(old) != len(new):
             out.append(f"{path}: length {len(new)} != {len(old)}")
