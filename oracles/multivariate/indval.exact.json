@@ -1,0 +1,100 @@
+{
+ "class": "exact",
+ "operation": "indval",
+ "source": {
+  "kind": "closed form and enumeration",
+  "note": "Taxon 1 occurs in exactly the two X samples: A = B = IndVal = 1 for X. Among the C(5,2) = 10 allocations only the observed one gives a group whose sample set is {1, 2}, so p = 1/10. Taxon 3 occurs everywhere: B = 1 in both groups, A_X = 1.5/(1.5 + 4/3) = 9/17."
+ },
+ "cases": [
+  {
+   "id": "perfect-indicator",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        5,
+        0,
+        2
+       ],
+       [
+        0,
+        4,
+        1
+       ],
+       [
+        0,
+        0,
+        2
+       ],
+       [
+        0,
+        6,
+        1
+       ]
+      ],
+      "taxa": [
+       "t1",
+       "t2",
+       "t3"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "indval",
+     "args": {
+      "x": "@c",
+      "groups": [
+       "X",
+       "X",
+       "Y",
+       "Y",
+       "Y"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.indval_matrix.X",
+     "value": [
+      1,
+      0,
+      0.5294117647058824
+     ],
+     "rtol": 1e-14,
+     "atol": 1e-15,
+     "reason": "closed form"
+    },
+    {
+     "path": "r.fidelity_matrix.Y",
+     "value": [
+      0,
+      0.6666666666666666,
+      1
+     ],
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "closed form"
+    },
+    {
+     "path": "r.table.p_value.0",
+     "value": 0.1,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "1 of 10 allocations"
+    }
+   ]
+  }
+ ]
+}

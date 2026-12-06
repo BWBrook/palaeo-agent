@@ -1,0 +1,112 @@
+{
+ "class": "exact",
+ "source": {
+  "derivation": "A 2 x 2 table has one CA axis whose eigenvalue equals the total inertia, phi^2 = (ad - bc)^2 / ((a+b)(c+d)(a+c)(b+d)) = 4900/23400 for (10, 5; 2, 8). A 3 x 3 diagonal table has total inertia 2 split into two tied eigenvalues of 1; with scaling='sites' each sample's scores then lie at its own taxon's scores"
+ },
+ "operation": "ca",
+ "cases": [
+  {
+   "id": "two-by-two-phi-squared",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        10,
+        5
+       ],
+       [
+        2,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ca",
+     "args": {
+      "x": "@c",
+      "dimensions": 1,
+      "scaling": "species"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      0.2094017094017094
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.total_inertia",
+     "value": 0.2094017094017094,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    }
+   ]
+  },
+  {
+   "id": "diagonal-table",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        0,
+        0
+       ],
+       [
+        0,
+        4,
+        0
+       ],
+       [
+        0,
+        0,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ca",
+     "args": {
+      "x": "@c",
+      "scaling": "sites"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.eigenvalues",
+     "value": [
+      1.0,
+      1.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    },
+    {
+     "path": "r.total_inertia",
+     "value": 2.0,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "closed form evaluated in double precision"
+    }
+   ]
+  }
+ ]
+}

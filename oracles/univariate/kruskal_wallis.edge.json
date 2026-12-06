@@ -1,0 +1,197 @@
+{
+ "class": "edge",
+ "source": {
+  "note": "Refusals: one group, all values tied, NaN, missing or misaligned labels, declared missing values with data=; a single-value group is warned"
+ },
+ "operation": "kruskal_wallis",
+ "cases": [
+  {
+   "id": "one-group",
+   "steps": [
+    {
+     "id": "r",
+     "op": "kruskal_wallis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a"
+      ]
+     }
+    }
+   ],
+   "raises": "too_few_groups"
+  },
+  {
+   "id": "all-tied",
+   "steps": [
+    {
+     "id": "r",
+     "op": "kruskal_wallis",
+     "args": {
+      "x": [
+       4,
+       4,
+       4,
+       4
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "all_tied"
+  },
+  {
+   "id": "nan",
+   "steps": [
+    {
+     "id": "r",
+     "op": "kruskal_wallis",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "nan",
+        3,
+        4
+       ]
+      },
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "missing-label",
+   "steps": [
+    {
+     "id": "r",
+     "op": "kruskal_wallis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "groups": [
+       "a",
+       null,
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "missing_group_label"
+  },
+  {
+   "id": "misaligned",
+   "steps": [
+    {
+     "id": "r",
+     "op": "kruskal_wallis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "groups": [
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "declared-missing-with-data",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "len": [
+        1.0,
+        null,
+        3.0,
+        4.0
+       ]
+      },
+      "metadata": {
+       "site": [
+        "a",
+        "a",
+        "b",
+        "b"
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "kruskal_wallis",
+     "args": {
+      "x": "len",
+      "groups": "site",
+      "data": "@m"
+     }
+    }
+   ],
+   "raises": "missing_values"
+  },
+  {
+   "id": "singleton-group-warned",
+   "steps": [
+    {
+     "id": "r",
+     "op": "kruskal_wallis",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b",
+       "c"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "value": "singleton_group",
+     "compare": "contains_code"
+    }
+   ]
+  }
+ ]
+}

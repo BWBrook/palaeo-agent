@@ -1,0 +1,12 @@
+{
+  "class": "exact",
+  "operation": "turnover",
+  "source": {
+    "kind": "hand-counted taxon truth table",
+    "note": "Seven taxa in five bins have interior sampling probabilities 1/3, 2/3, 1/2. Exact two-timer ratios are multiplied by the adjacent or focal sampling probability before duration scaling.",
+    "adjacent": "https://divdyn.github.io/reference/divDyn.html",
+    "focal": "PAST 5.4 manual, pp. 293-294"
+  },
+  "variants": {"method": ["three_timer"], "older": ["smaller", "larger"], "correction": ["adjacent", "focal"]},
+  "pytest": ["tests/test_ranges.py::test_three_timer_hand_counted_opportunities"]
+}

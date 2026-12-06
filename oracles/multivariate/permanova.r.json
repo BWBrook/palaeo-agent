@@ -1,0 +1,158 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/multivariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "vegan": "2.7.6",
+      "permute": "0.9.10"
+    },
+    "note": "adonis2 with every permutation of 9 samples (free, 362879 rows) and every within-block permutation (blocks of 4 and 5, 2879 rows); same pseudo-F, different exact p. The committed vegan reference (references/r/permanova-reference.json) is checked by the listed tests."
+  },
+  "cases": [
+    {
+      "id": "adonis2-free-complete",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [9, 2, 1, 4],
+              [8, 1, 3, 2],
+              [2, 9, 1, 3],
+              [3, 7, 2, 1],
+              [6, 3, 5, 2],
+              [7, 1, 6, 4],
+              [1, 6, 7, 2],
+              [2, 5, 9, 3],
+              [3, 4, 8, 2]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"],
+            "taxa": ["t1", "t2", "t3", "t4"]
+          }
+        },
+        {
+          "id": "d",
+          "op": "distance",
+          "args": {
+            "x": "@c",
+            "method": "bray_curtis"
+          }
+        },
+        {
+          "id": "r",
+          "op": "permanova",
+          "args": {
+            "x": "@d",
+            "groups": ["A", "A", "B", "B", "A", "A", "B", "B", "B"],
+            "permutations": 9999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.pseudo_f",
+          "value": 10.168582395334534,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "vegan adonis2 QR fit vs exactly rounded sums"
+        },
+        {
+          "path": "r.r_squared",
+          "value": 0.59227850973285912,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "vegan adonis2 QR fit vs exactly rounded sums"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0079365079365079361,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1.0000000000000001e-15,
+          "reason": "exact rational b/M; vegan and palaeokit count the same allocations"
+        },
+        {
+          "path": "r.exact",
+          "compare": "exact",
+          "value": true
+        }
+      ],
+      "operation": "permanova"
+    },
+    {
+      "id": "adonis2-strata-complete",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [9, 2, 1, 4],
+              [8, 1, 3, 2],
+              [2, 9, 1, 3],
+              [3, 7, 2, 1],
+              [6, 3, 5, 2],
+              [7, 1, 6, 4],
+              [1, 6, 7, 2],
+              [2, 5, 9, 3],
+              [3, 4, 8, 2]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"],
+            "taxa": ["t1", "t2", "t3", "t4"]
+          }
+        },
+        {
+          "id": "d",
+          "op": "distance",
+          "args": {
+            "x": "@c",
+            "method": "bray_curtis"
+          }
+        },
+        {
+          "id": "r",
+          "op": "permanova",
+          "args": {
+            "x": "@d",
+            "groups": ["A", "A", "B", "B", "A", "A", "B", "B", "B"],
+            "permutations": 9999,
+            "seed": 1,
+            "strata": ["k1", "k1", "k1", "k1", "k2", "k2", "k2", "k2", "k2"]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.pseudo_f",
+          "value": 10.168582395334534,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "vegan adonis2 QR fit vs exactly rounded sums"
+        },
+        {
+          "path": "r.r_squared",
+          "value": 0.59227850973285912,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "vegan adonis2 QR fit vs exactly rounded sums"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.016666666666666666,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 1.0000000000000001e-15,
+          "reason": "exact rational b/M; vegan and palaeokit count the same allocations"
+        },
+        {
+          "path": "r.exact",
+          "compare": "exact",
+          "value": true
+        }
+      ],
+      "operation": "permanova"
+    }
+  ],
+  "operation": "permanova"
+}

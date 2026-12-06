@@ -1,0 +1,128 @@
+{
+ "class": "edge",
+ "source": {
+  "note": "Refusals: all values tied, exact requested with ties, NaN, empty sample"
+ },
+ "operation": "mann_whitney",
+ "cases": [
+  {
+   "id": "all-tied",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       2,
+       2,
+       2
+      ],
+      "y": [
+       2,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "all_tied"
+  },
+  {
+   "id": "exact-with-ties",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       1,
+       2,
+       2
+      ],
+      "y": [
+       2,
+       3,
+       4
+      ],
+      "method": "exact"
+     }
+    }
+   ],
+   "raises": "ties_present"
+  },
+  {
+   "id": "nan",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": {
+       "$array": [
+        1,
+        "nan"
+       ]
+      },
+      "y": [
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "empty",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [],
+      "y": [
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_observations"
+  },
+  {
+   "id": "auto-with-ties-is-normal",
+   "steps": [
+    {
+     "id": "r",
+     "op": "mann_whitney",
+     "args": {
+      "x": [
+       1,
+       2,
+       2,
+       3
+      ],
+      "y": [
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.method",
+     "value": "normal",
+     "compare": "exact",
+     "reason": "ties force the normal approximation"
+    },
+    {
+     "path": "r.diagnostics",
+     "value": "ties",
+     "compare": "contains_code"
+    }
+   ]
+  }
+ ]
+}

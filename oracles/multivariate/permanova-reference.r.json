@@ -1,0 +1,16 @@
+{
+ "class": "r",
+ "operation": "permanova",
+ "source": {
+  "generator": "references/r/permanova_reference.R",
+  "packages": {
+   "vegan": "2.7.6"
+  },
+  "note": "Frozen vegan adonis2/betadisper reference over explicit index schedules (10 cases), read by the listed tests."
+ },
+ "pytest": [
+  "tests/test_permanova_reference.py::test_observed_statistics_and_permutation_distribution_match_vegan",
+  "tests/test_permanova_reference.py::test_centroid_dispersion_matches_declared_vegan_convention",
+  "tests/test_permanova.py::test_truncated_centroid_distances_match_vegan_betadisper"
+ ]
+}

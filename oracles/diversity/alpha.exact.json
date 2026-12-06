@@ -1,0 +1,757 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "oracles/diversity/exact_generator.py",
+  "kind": "closed forms and exact enumeration",
+  "note": "Hand truth tables and rational closed forms for richness, Shannon, every Simpson form, Berger-Parker, both Chao1 forms and ACE; Fisher's alpha by high-precision bisection"
+ },
+ "cases": [
+  {
+   "id": "hand-richness",
+   "operation": "richness",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        2,
+        2,
+        4
+       ],
+       [
+        0,
+        0,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "richness",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      2,
+      3,
+      1
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "count of positive cells"
+    }
+   ]
+  },
+  {
+   "id": "hand-shannon",
+   "operation": "shannon",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        1,
+        1,
+        0
+       ],
+       [
+        5,
+        5,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        1,
+        1
+       ],
+       [
+        7,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "shannon",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      1.0397207708399179,
+      0.6931471805599453,
+      1.3862943611198906,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-16,
+     "reason": "1.5 ln 2, ln 2, ln 4, 0 from the definition"
+    }
+   ]
+  },
+  {
+   "id": "hand-shannon-abundance",
+   "operation": "shannon",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.25,
+        0.25
+       ]
+      ],
+      "basis": "proportion"
+     }
+    },
+    {
+     "id": "r",
+     "op": "shannon",
+     "args": {
+      "x": "@a"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      1.0397207708399179
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "1.5 ln 2"
+    }
+   ]
+  },
+  {
+   "id": "hand-simpson-gini_simpson",
+   "operation": "simpson",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "simpson",
+     "args": {
+      "x": "@c",
+      "form": "gini_simpson"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 0.625,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "D = 1/4 + 1/16 + 1/16 = 3/8"
+    }
+   ]
+  },
+  {
+   "id": "hand-simpson-dominance",
+   "operation": "simpson",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "simpson",
+     "args": {
+      "x": "@c",
+      "form": "dominance"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 0.375,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "D = 1/4 + 1/16 + 1/16 = 3/8"
+    }
+   ]
+  },
+  {
+   "id": "hand-simpson-inverse",
+   "operation": "simpson",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "simpson",
+     "args": {
+      "x": "@c",
+      "form": "inverse"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 2.6666666666666665,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "D = 1/4 + 1/16 + 1/16 = 3/8"
+    }
+   ]
+  },
+  {
+   "id": "hand-berger_parker",
+   "operation": "berger_parker",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        6,
+        3,
+        1
+       ],
+       [
+        1,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "berger_parker",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      0.6,
+      0.5
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact rational value rounded once to double"
+    }
+   ]
+  },
+  {
+   "id": "hand-berger_parker-abundance",
+   "operation": "berger_parker",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        20,
+        50,
+        30
+       ]
+      ],
+      "basis": "percent"
+     }
+    },
+    {
+     "id": "r",
+     "op": "berger_parker",
+     "args": {
+      "x": "@a"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 0.5,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact rational value rounded once to double"
+    }
+   ]
+  },
+  {
+   "id": "rational-chao1-bias_corrected",
+   "operation": "chao1",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        2,
+        5,
+        9
+       ],
+       [
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        2,
+        2,
+        1,
+        0
+       ],
+       [
+        4,
+        4,
+        3,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "chao1",
+     "args": {
+      "x": "@c",
+      "form": "bias_corrected",
+      "small_sample": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      5.472222222222222,
+      8.5,
+      1.0,
+      4.0,
+      3.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "rational closed form rounded once; all-singleton, one-taxon and f1 = 0 rows included"
+    }
+   ]
+  },
+  {
+   "id": "rational-chao1-bias_corrected-uncorrected",
+   "operation": "chao1",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        2,
+        5,
+        9
+       ],
+       [
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        2,
+        2,
+        1,
+        0
+       ],
+       [
+        4,
+        4,
+        3,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "chao1",
+     "args": {
+      "x": "@c",
+      "form": "bias_corrected",
+      "small_sample": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      5.5,
+      10.0,
+      1.0,
+      4.0,
+      3.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "rational closed form rounded once; all-singleton, one-taxon and f1 = 0 rows included"
+    }
+   ]
+  },
+  {
+   "id": "rational-chao1-classic",
+   "operation": "chao1",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        2,
+        5,
+        9
+       ],
+       [
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        2,
+        2,
+        1,
+        0
+       ],
+       [
+        4,
+        4,
+        3,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "chao1",
+     "args": {
+      "x": "@c",
+      "form": "classic",
+      "small_sample": true
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      6.888888888888889,
+      8.5,
+      1.0,
+      4.21875,
+      3.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "rational closed form rounded once; all-singleton, one-taxon and f1 = 0 rows included"
+    }
+   ]
+  },
+  {
+   "id": "rational-chao1-classic-uncorrected",
+   "operation": "chao1",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        2,
+        5,
+        9
+       ],
+       [
+        1,
+        1,
+        1,
+        1,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        2,
+        2,
+        1,
+        0
+       ],
+       [
+        4,
+        4,
+        3,
+        0,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "chao1",
+     "args": {
+      "x": "@c",
+      "form": "classic",
+      "small_sample": false
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      7.0,
+      10.0,
+      1.0,
+      4.25,
+      3.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "rational closed form rounded once; all-singleton, one-taxon and f1 = 0 rows included"
+    }
+   ]
+  },
+  {
+   "id": "rational-ace",
+   "operation": "ace",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        2,
+        3,
+        15
+       ],
+       [
+        2,
+        2,
+        3,
+        1,
+        12
+       ],
+       [
+        1,
+        4,
+        6,
+        11,
+        30
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "ace",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      3.0,
+      6.786666666666667,
+      5.571428571428571,
+      5.586
+     ],
+     "rtol": 1e-14,
+     "atol": 0.0,
+     "reason": "rational closed form; a few float operations in the implementation"
+    }
+   ]
+  },
+  {
+   "id": "decimal-bisection-fisher_alpha",
+   "operation": "fisher_alpha",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        20,
+        30,
+        15,
+        12
+       ],
+       [
+        1,
+        2,
+        0,
+        0
+       ],
+       [
+        5,
+        0,
+        0,
+        0
+       ],
+       [
+        3,
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "fisher_alpha",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.values",
+     "value": [
+      0.89576709606161,
+      2.622302342872632,
+      0.37588345884375535,
+      5.244604685745264
+     ],
+     "rtol": 1e-13,
+     "atol": 0.0,
+     "reason": "root of S = a ln(1 + N/a) by 60-digit bisection; Brent's method stops near 4 ulp"
+    }
+   ]
+  }
+ ]
+}

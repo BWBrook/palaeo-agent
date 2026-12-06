@@ -1,0 +1,15 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs and the refusal each must produce",
+  "note": "Blank labels, blank records, malformed quotes, NA and empty count cells, wrong delimiter, unknown or repeated projected columns, undeclared kind; missing-value tokens never rename labels"
+ },
+ "operation": "read_table",
+ "pytest": [
+  "tests/test_readers.py::test_delimited_rejects_missing_labels_records_and_malformed_quotes",
+  "tests/test_readers.py::test_delimiter_is_declared_and_missing_is_refused",
+  "tests/test_readers.py::test_readers_require_a_declared_kind",
+  "tests/test_readers.py::test_read_table_projects_declared_columns_only",
+  "tests/test_readers.py::test_delimited_missing_tokens_do_not_rename_labels"
+ ]
+}

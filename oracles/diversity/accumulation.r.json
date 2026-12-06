@@ -1,0 +1,106 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/diversity_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "vegan": "2.7.6"
+    },
+    "note": "specaccum(method = 'exact', conditioned = TRUE); y has a ubiquitous taxon (undefined correlation) and an absent one"
+  },
+  "cases": [
+    {
+      "id": "vegan-specaccum-exact",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [1, 1, 0, 0, 0, 2, 0],
+              [1, 0, 1, 0, 0, 0, 0],
+              [3, 0, 1, 1, 0, 1, 0],
+              [1, 0, 0, 0, 0, 0, 0],
+              [2, 1, 1, 0, 4, 0, 0],
+              [1, 0, 0, 0, 1, 0, 0]
+            ],
+            "samples": ["site1", "site2", "site3", "site4", "site5", "site6"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "accumulation",
+          "args": {
+            "x": "@c",
+            "method": "exact"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.richness",
+          "value": [2.666666666666667, 3.9333333333333318, 4.8499999999999996, 5.4666666666666668, 5.833333333333333, 6],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "vegan uses exp(lchoose) differences"
+        },
+        {
+          "path": "r.sd",
+          "value": [1.1055415967851334, 1.1273318192814996, 0.93539721158879341, 0.6394442031083627, 0.37267799624996495, 0],
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "vegan uses exp(lchoose) and cor(); sqrt of a sum near zero at k = N"
+        }
+      ],
+      "operation": "accumulation"
+    },
+    {
+      "id": "vegan-specaccum-exact-x",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 0, 3, 7, 0, 1, 2, 1],
+              [4, 9, 0, 0, 2, 5, 1, 1],
+              [0, 1, 15, 2, 6, 0, 0, 3],
+              [8, 8, 8, 0, 0, 3, 0, 0],
+              [1, 0, 0, 20, 4, 2, 1, 1],
+              [5, 2, 1, 1, 1, 9, 0, 2],
+              [0, 13, 4, 6, 0, 0, 0, 0]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "accumulation",
+          "args": {
+            "x": "@c",
+            "method": "exact"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.richness",
+          "value": [5.2857142857142865, 7.2857142857142856, 7.8571428571428577, 7.9714285714285715, 8, 8, 8],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.sd",
+          "value": [1.2777531299998799, 0.80669515153178928, 0.38294623424076313, 0.16659862556700861, 0, 0, 0],
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "vegan uses exp(lchoose) and cor(); sqrt of a sum near zero at k = N"
+        }
+      ],
+      "operation": "accumulation"
+    }
+  ]
+}

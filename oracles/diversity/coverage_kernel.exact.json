@@ -1,0 +1,12 @@
+{
+ "class": "exact",
+ "operation": "coverage",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Rational values 2/11, 11/14, 37/49 and the f1 = 0 boundary"
+ },
+ "pytest": [
+  "tests/test_rarefaction.py::test_all_singletons_and_f2_zero_boundaries",
+  "tests/test_rarefaction.py::test_coverage_operation_equals_the_kernel_full_coverage"
+ ]
+}

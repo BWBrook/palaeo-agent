@@ -1,0 +1,15 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs and the refusal or diagnostic each must produce",
+  "note": "Blind RMA refusals (non-positive log10, zero variance, zero covariance, undeclared missing, duplicate IDs, NA and overflowing tokens, same or unknown column, ragged rows, Latin-1, bad header, empty file), direct refusals, padded-label ambiguity, and the dielasma L2 duplicated block (rows 57-63 repeated as 64-70) reported on the used pairs"
+ },
+ "operation": "rma",
+ "pytest": [
+  "tests/test_blind_archive.py::test_blind_rma_refusal",
+  "tests/test_readers.py::test_rma_refusals",
+  "tests/test_readers.py::test_past_padding_never_chooses_ambiguous_or_duplicate_columns",
+  "tests/test_readers.py::test_dielasma_l2_duplicated_block_is_reported_by_rma_without_changing_the_fit",
+  "tests/test_readers.py::test_block_warning_identifies_consecutive_retained_records_after_dropping_missing"
+ ]
+}

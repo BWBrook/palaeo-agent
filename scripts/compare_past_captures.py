@@ -1,22 +1,29 @@
-"""Compare declared native PAST captures with frozen Python workflows."""
+"""Compare declared native PAST 5.4 captures with palaeokit.
+
+    uv run python scripts/compare_past_captures.py [--output path]
+
+The rounding policy, structural checks and manifest verification are those used for the recorded
+comparison in references/past/comparison.json; only the producers of the Python values changed, from
+the retired palaeo_agent workflows to the palaeokit operations (read_past, relative, distance, pcoa,
+richness, shannon, simpson, rma). The captures and comparison.json are frozen; never write --output
+over them.
+"""
 
 import argparse
 import csv
 from decimal import Decimal, InvalidOperation
 import hashlib
-import importlib.metadata
 import io
 import json
 from pathlib import Path, PurePosixPath
 import platform
 import re
 import sys
+import warnings
 
 import numpy as np
-import palaeo_agent
 
-from palaeo_agent.community import CommunitySpec, calculate_community
-from palaeo_agent.core import RmaSpec, calculate, load_past
+import palaeokit as pk
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -206,11 +213,11 @@ def artifact_record(path, raw, comparison):
 
 
 def execution_provenance():
-    source = Path(palaeo_agent.__file__).resolve().parent
+    source = Path(pk.__file__).resolve().parent
     hashes = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(source.glob("*.py"))}
     lock = ROOT / "uv.lock"
     return {"runtime": {"python": sys.version, "numpy": np.__version__, "platform": platform.platform()},
-            "code_provenance": {"palaeo_agent_version": importlib.metadata.version("palaeo-agent"),
+            "code_provenance": {"palaeokit_version": pk.__version__,
                 "source_files_sha256": hashes,
                 "implementation_sha256": hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest(),
                 "comparison_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -443,6 +450,36 @@ def compare_pcoa(eigen_data, score_data, result, *, unscaled_data=None, signific
     return summary
 
 
+METHODS = {"braycurtis": "bray_curtis", "jaccard": "jaccard"}
+
+
+def community_result(data, *, transform, distance, dimensions):
+    """The Python side of C1, C2 and C4: each field from its own palaeokit operation."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", pk.PalaeoWarning)
+        table = pk.read_past(data, kind="counts", orientation="taxa_by_samples")
+        transformed = pk.relative(table) if transform == "relative_abundance" else table
+        distances = pk.distance(transformed, METHODS[distance])
+        ordination = pk.pcoa(distances, dimensions=dimensions)
+        richness, shannon, simpson = pk.richness(table), pk.shannon(table), pk.simpson(table, form="gini_simpson")
+    totals = table.values.sum(axis=1)
+    return {"sample_ids": list(table.samples), "n": len(table.samples), "distances": distances.values.tolist(),
+            "diversity": [{"sample_id": name, "total": int(totals[i]), "richness": int(richness.values[i]),
+                           "shannon": float(shannon.values[i]), "simpson": float(simpson.values[i])}
+                          for i, name in enumerate(table.samples)],
+            "eigenvalues": ordination.eigenvalues.tolist(), "coordinates": ordination.scores.values.tolist(),
+            "eigenvalue_tolerance": ordination.eigenvalue_tolerance}
+
+
+def rma_result(table, *, x, y, transform):
+    """The Python side of C3: descriptive RMA on each locality's complete pairs."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", pk.PalaeoWarning)
+        result = pk.rma(x, y, data=table, transform=transform, missing="drop_pairs")
+    return {"slope": result.slope, "intercept": result.intercept, "correlation": result.correlation, "n": result.n,
+            "pairs": result.pairs.rows()}
+
+
 def compare_captures(input_path, capture_root):
     data = Path(input_path).read_bytes()
     digest = hashlib.sha256(data).hexdigest()
@@ -451,10 +488,7 @@ def compare_captures(input_path, capture_root):
     manifests = verified_capture_manifests(capture_root)
     results = {}
     for distance in ("braycurtis", "jaccard"):
-        spec = CommunitySpec(method="community", input=Path(input_path), format="past", orientation="taxa_by_samples",
-                             value_type="count", transform="none", distance=distance, dimensions=2,
-                             missing="error", empty_samples="error")
-        results[distance] = calculate_community(spec, data)
+        results[distance] = community_result(data, transform="none", distance=distance, dimensions=2)
     cases = []
     for name, filename, kind, distance, digits in (
         ("c1-bray-raw", "matrix.tsv", "similarity", "braycurtis", 8),
@@ -471,14 +505,13 @@ def compare_captures(input_path, capture_root):
     dielasma_hash = hashlib.sha256(dielasma).hexdigest()
     if dielasma_hash != DIELASMA_SHA256:
         raise CaptureError("Frozen Dielasma input fingerprint differs from the declared reference")
+    table = pk.read_past(dielasma, kind="measurements")
     raw_results = {}
     for locality in (1, 2, 3):
         for suffix, transform in (("raw", "none"), ("log10", "log10")):
             name = f"c3-l{locality}-{suffix}"
             x, y = f"L{locality}/X1", f"L{locality}/X2"
-            spec = RmaSpec(method="rma", input=dielasma_path, format="past", x=x, y=y,
-                           transform=transform, missing="drop_pairs")
-            result = calculate(spec, dielasma)
+            result = rma_result(table, x=x, y=y, transform=transform)
             if transform == "none":
                 raw_results[locality] = result
             artifact = Path(capture_root) / name / "raw/statistics.txt"
@@ -489,8 +522,7 @@ def compare_captures(input_path, capture_root):
     statistics_path, pairs_path = folder / "statistics.txt", folder / "residuals.tsv"
     statistics_raw, pairs_raw = statistics_path.read_bytes(), pairs_path.read_bytes()
     statistics = compare_rma_statistics(statistics_raw, raw_results[1], x="L1/X1", y="L1/X2", transform="none")
-    _, _, source_ids, _ = load_past(dielasma, spec)
-    pairs = compare_all_pairs(pairs_raw, raw_results, source_ids)
+    pairs = compare_all_pairs(pairs_raw, raw_results, list(table.samples))
     cases.append({"case_id": "c3-all6-l1-raw", "input_id": "dielasma",
                   **combine_summaries([statistics, pairs]),
                   "artifacts": [artifact_record(statistics_path, statistics_raw, statistics),
@@ -499,10 +531,7 @@ def compare_captures(input_path, capture_root):
                                        ("c4-jaccard", "none", "jaccard"),
                                        ("c4-bray-relative", "relative_abundance", "braycurtis")):
         folder = Path(capture_root) / name / "raw"
-        spec = CommunitySpec(method="community", input=Path(input_path), format="past", orientation="taxa_by_samples",
-                             value_type="count", transform=transform, distance=distance, dimensions=4,
-                             missing="error", empty_samples="error")
-        result = calculate_community(spec, data)
+        result = community_result(data, transform=transform, distance=distance, dimensions=4)
         eigen_path, scores_path = folder / "eigenvalues.tsv", folder / "scores.tsv"
         eigen_raw, scores_raw = eigen_path.read_bytes(), scores_path.read_bytes()
         unscaled_path = folder / "scores-unscaled.tsv"
@@ -543,6 +572,8 @@ def main(argv=None):
         result = compare_captures(ROOT / "benchmarks/past/legacy-data/llanvirn.dat", arguments.captures)
         text = json.dumps(result, indent=2, allow_nan=False) + "\n"
         if arguments.output:
+            if arguments.output.resolve().is_relative_to((ROOT / "references/past").resolve()):
+                raise CaptureError("references/past/ is frozen evidence; write the comparison elsewhere")
             arguments.output.write_text(text, encoding="utf-8")
         print(text, end="")
         return 0 if result["status"] == "matched" else 1

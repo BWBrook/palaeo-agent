@@ -1,0 +1,84 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/ordination_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "derivation": "Two-taxon table: CA is one-dimensional with total inertia sum r_i (f_i - fbar)^2 / (fbar(1 - fbar)); CCA's constrained inertia replaces f_i by its r_i-weighted least-squares fit on the explanatory variables (base R lm with weights)"
+  },
+  "cases": [
+    {
+      "id": "two-taxa-weighted-regression",
+      "steps": [
+        {
+          "id": "y",
+          "op": "counts",
+          "args": {
+            "x": [
+              [13, 1],
+              [5, 10],
+              [1, 2],
+              [9, 9],
+              [2, 1],
+              [6, 3],
+              [1, 14],
+              [4, 4]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
+            "taxa": ["t1", "t2"]
+          }
+        },
+        {
+          "id": "e",
+          "op": "measurements",
+          "args": {
+            "x": [
+              [12.5, 3.1000000000000001],
+              [9.0999999999999996, 7.4000000000000004],
+              [15.199999999999999, 1.2],
+              [11, 4.4000000000000004],
+              [7.4000000000000004, 9.8000000000000007],
+              [10.300000000000001, 6],
+              [14.1, 2.5],
+              [8.1999999999999993, 8.9000000000000004]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"],
+            "variables": ["temp", "depth"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "cca",
+          "args": {
+            "x": "@y",
+            "env": "@e",
+            "scaling": "species"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.inertia.total",
+          "value": 0.29189103579347486,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.inertia.constrained",
+          "value": 0.10710273713184348,
+          "rtol": 1e-10,
+          "atol": 1.0000000000000001e-15,
+          "reason": "QR least squares in R and NumPy"
+        },
+        {
+          "path": "r.inertia.unconstrained",
+          "value": 0.18478829866163138,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 1.0000000000000001e-15,
+          "reason": "difference of the two closed forms"
+        }
+      ]
+    }
+  ],
+  "operation": "cca"
+}

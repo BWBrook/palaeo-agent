@@ -1,0 +1,274 @@
+{
+ "class": "exact",
+ "source": {
+  "note": "Hand-computed: x = (1,2,3), y = (1,3,2): Sxx = 2, Sxy = 1, slope 1/2, intercept 1, residuals (-1/2, 1, -1/2), RSS = 3/2, sigma^2 = 3/2, SE(slope) = sqrt(3/4), MSS = 1/2, r^2 = 1/4. Exact line y = 1 + 2x on integers: zero residuals, r^2 = 1, standard errors 0 and a perfect_fit warning. log10 of y = 10 x^3 at powers of ten: slope 3"
+ },
+ "operation": "ols",
+ "cases": [
+  {
+   "id": "hand-three-points",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       1,
+       3,
+       2
+      ],
+      "transform": "none",
+      "missing": "error",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 0.5,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.intercept",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.slope_se",
+     "value": 0.8660254037844386,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.r_squared",
+     "value": 0.25,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.residual_se",
+     "value": 1.224744871391589,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.pairs.residual",
+     "value": [
+      -0.5,
+      1,
+      -0.5
+     ],
+     "rtol": 1e-12,
+     "atol": 1e-15,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.df",
+     "value": 1,
+     "compare": "exact",
+     "reason": "n - 2"
+    }
+   ]
+  },
+  {
+   "id": "exact-line",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "y": [
+       3,
+       5,
+       7,
+       9
+      ],
+      "transform": "none",
+      "missing": "error",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 2,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.intercept",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.r_squared",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.slope_se",
+     "value": 0.0,
+     "compare": "exact",
+     "reason": "zero residuals"
+    },
+    {
+     "path": "r.warnings",
+     "value": "perfect_fit",
+     "compare": "contains_code"
+    }
+   ]
+  },
+  {
+   "id": "power-law-log10-drop",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [
+       1,
+       10,
+       null,
+       100,
+       1000
+      ],
+      "y": [
+       10,
+       10000,
+       5,
+       10000000.0,
+       10000000000.0
+      ],
+      "transform": "log10",
+      "missing": "drop_pairs",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 3,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "log10 of exact powers of ten"
+    },
+    {
+     "path": "r.intercept",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "log10 of exact powers of ten"
+    },
+    {
+     "path": "r.n",
+     "value": 4,
+     "compare": "exact",
+     "reason": "count"
+    }
+   ]
+  },
+  {
+   "id": "power-law-log10-error",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [1, 10, 100, 1000],
+      "y": [10, 10000, 10000000.0, 10000000000.0],
+      "transform": "log10",
+      "missing": "error",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 3,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "log10 of exact powers of ten"
+    },
+    {
+     "path": "r.intercept",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 1e-12,
+     "reason": "log10 of exact powers of ten"
+    },
+    {
+     "path": "r.r_squared",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact power law"
+    }
+   ]
+  },
+  {
+   "id": "hand-three-points-drop-pairs",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ols",
+     "args": {
+      "x": [1, 2, null, 3],
+      "y": [1, 3, 9, 2],
+      "transform": "none",
+      "missing": "drop_pairs",
+      "confidence": 0.95
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.slope",
+     "value": 0.5,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic after dropping incomplete pair"
+    },
+    {
+     "path": "r.intercept",
+     "value": 1,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic after dropping incomplete pair"
+    },
+    {
+     "path": "r.n",
+     "value": 3,
+     "compare": "exact",
+     "reason": "count"
+    }
+   ]
+  }
+ ]
+}

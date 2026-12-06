@@ -1,0 +1,85 @@
+{
+ "class": "exact",
+ "source": {
+  "note": "Hand-computed: groups (1,2,3), (4,5,6), (7,8,9): means 2, 5, 8, grand mean 5, SS_between = 3 (9 + 0 + 9) = 54, SS_within = 3 * 2 = 6, F = (54/2)/(6/6) = 27, eta^2 = 54/60 = 0.9; Tukey differences 3, 6, 3"
+ },
+ "operation": "anova",
+ "cases": [
+  {
+   "id": "hand-three-groups",
+   "steps": [
+    {
+     "id": "r",
+     "op": "anova",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "c",
+       "c",
+       "c"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.statistic",
+     "value": 27,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.eta_squared",
+     "value": 0.9,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.sums_of_squares.within",
+     "value": 6,
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.tukey.diff",
+     "value": [
+      3,
+      6,
+      3
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "double-precision arithmetic on exactly representable inputs"
+    },
+    {
+     "path": "r.df",
+     "value": [
+      2,
+      6
+     ],
+     "compare": "exact",
+     "reason": "k - 1, N - k"
+    }
+   ]
+  }
+ ]
+}

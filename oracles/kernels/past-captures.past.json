@@ -1,0 +1,38 @@
+{
+ "class": "past",
+ "source": {
+  "comparator": "PAST 5.4 (macOS App Store build 1.0.12)",
+  "captures": "references/past/captures/ (13 cases, 31 October 2026)",
+  "protocol": "references/past/protocol.md",
+  "recorded_comparison": "references/past/comparison.json",
+  "script": "scripts/compare_past_captures.py",
+  "note": "C1 Bray-Curtis and Jaccard similarity matrices (compared as 1 - d), C2 diversity (S, n, Simpson 1-D, Shannon H), C3 Dielasma RMA slope/intercept/r at L1-L3 raw and log10 plus the six-column pair export (complete pairs per locality), C4 PCoA spectra and four scaled axes for raw and relative Bray-Curtis and Jaccard. 1,059 values within half a last exported unit plus 8 ulp"
+ },
+ "operation": [
+  "richness",
+  "shannon",
+  "simpson",
+  "distance",
+  "pcoa",
+  "rma"
+ ],
+ "variants": {
+  "method": [
+   "bray_curtis",
+   "jaccard"
+  ],
+  "form": [
+   "gini_simpson"
+  ],
+  "transform": [
+   "none",
+   "log10"
+  ],
+  "missing": [
+   "drop_pairs"
+  ]
+ },
+ "pytest": [
+  "tests/test_past_captures.py::test_native_captures_match_recorded_comparison"
+ ]
+}

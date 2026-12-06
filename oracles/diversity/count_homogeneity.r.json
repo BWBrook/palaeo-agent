@@ -1,0 +1,79 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/diversity_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "stats": "4.6.2"
+    },
+    "note": "chisq.test(correct = FALSE) statistic and expected cells, fisher.test per taxon, p.adjust(holm); Monte Carlo p-values are checked by exact enumeration instead"
+  },
+  "cases": [
+    {
+      "id": "stats-chisq-fisher-holm",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 0, 3, 7, 1],
+              [4, 9, 1, 2, 5]
+            ],
+            "samples": ["a", "b"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "count_homogeneity",
+          "args": {
+            "x": "@c",
+            "pairs": [
+              ["a", "b"]
+            ],
+            "simulations": 999,
+            "seed": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.omnibus.statistic",
+          "value": [19.393604784909133],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.pairs.0.expected_counts",
+          "value": [
+            [8.3636363636363633, 7.6363636363636367],
+            [4.7045454545454541, 4.2954545454545459],
+            [2.0909090909090908, 1.9090909090909092],
+            [4.7045454545454541, 4.2954545454545459],
+            [3.1363636363636362, 2.8636363636363638]
+          ],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "double-precision arithmetic"
+        },
+        {
+          "path": "r.taxon_tests.p_value",
+          "value": [0.03069188874618364, 0.00041461045431550198, 0.60862166761202496, 0.13681142637467084, 0.088289192373140202],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "R's Fisher tie tolerance 1e-7 versus SciPy's 1e-14; no near-ties in this table"
+        },
+        {
+          "path": "r.taxon_tests.p_value_holm",
+          "value": [0.12276755498473456, 0.0020730522715775098, 0.60862166761202496, 0.27362285274934167, 0.26486757711942061],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "Holm of the Fisher p-values above"
+        }
+      ],
+      "operation": "count_homogeneity"
+    }
+  ]
+}

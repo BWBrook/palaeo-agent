@@ -1,0 +1,1472 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal or caution each must produce",
+  "note": "Refusal and warning codes are part of the public contract."
+ },
+ "cases": [
+  {
+   "id": "summary-one-angle",
+   "operation": "circular_summary",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_summary",
+     "args": {
+      "angles": [
+       10
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_angles"
+  },
+  {
+   "id": "summary-nan",
+   "operation": "circular_summary",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_summary",
+     "args": {
+      "angles": {
+       "$array": [
+        10,
+        20,
+        "nan",
+        40
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "summary-bad-unit",
+   "operation": "circular_summary",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_summary",
+     "args": {
+      "angles": [
+       1,
+       2,
+       3
+      ],
+      "unit": "grads"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "summary-uniform",
+   "operation": "circular_summary",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_summary",
+     "args": {
+      "angles": [
+       0,
+       90,
+       180,
+       270
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "undefined_mean_direction"
+    },
+    {
+     "path": "r.kappa",
+     "value": 0,
+     "rtol": 0,
+     "atol": 0,
+     "reason": "zero resultant gives kappa = 0"
+    }
+   ]
+  },
+  {
+   "id": "summary-identical",
+   "operation": "circular_summary",
+   "steps": [
+    {
+     "id": "r",
+     "op": "circular_summary",
+     "args": {
+      "angles": [
+       33,
+       33,
+       33
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "zero_dispersion"
+    },
+    {
+     "path": "r.circular_sd",
+     "value": 0,
+     "rtol": 0,
+     "atol": 1e-06,
+     "reason": "Rbar rounds to 1"
+    }
+   ]
+  },
+  {
+   "id": "rayleigh-inf",
+   "operation": "rayleigh",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rayleigh",
+     "args": {
+      "angles": {
+       "$array": [
+        10,
+        20,
+        "inf",
+        40
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "rayleigh-one",
+   "operation": "rayleigh",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rayleigh",
+     "args": {
+      "angles": [
+       5
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_angles"
+  },
+  {
+   "id": "rao-three",
+   "operation": "rao_spacing",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rao_spacing",
+     "args": {
+      "angles": [
+       1,
+       100,
+       200
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "insufficient_angles"
+  },
+  {
+   "id": "rao-zero-simulations",
+   "operation": "rao_spacing",
+   "steps": [
+    {
+     "id": "r",
+     "op": "rao_spacing",
+     "args": {
+      "angles": [
+       1,
+       100,
+       200,
+       300
+      ],
+      "simulations": 0,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "watson1-identical",
+   "operation": "watson_u2",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       40,
+       40,
+       40,
+       40,
+       40
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "zero_dispersion"
+  },
+  {
+   "id": "watson1-four",
+   "operation": "watson_u2",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "insufficient_angles"
+  },
+  {
+   "id": "watson2-one-in-y",
+   "operation": "watson_u2",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": [
+       100
+      ],
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "insufficient_angles"
+  },
+  {
+   "id": "watson2-nan",
+   "operation": "watson_u2",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       1,
+       2,
+       3
+      ],
+      "y": {
+       "$array": [
+        10,
+        20,
+        "nan",
+        40
+       ]
+      },
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "watson2-ties",
+   "operation": "watson_u2",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       10,
+       20,
+       20,
+       30
+      ],
+      "y": [
+       20,
+       40,
+       50,
+       60
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "tied_angles"
+    }
+   ]
+  },
+  {
+   "id": "watson1-uniform",
+   "operation": "watson_u2",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_u2",
+     "args": {
+      "x": [
+       0,
+       72,
+       144,
+       216,
+       288
+      ],
+      "simulations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.kappa",
+     "value": 0,
+     "rtol": 0,
+     "atol": 0,
+     "reason": "zero resultant gives kappa = 0 (the uniform distribution)"
+    },
+    {
+     "path": "r.statistic",
+     "value": 0.016666666666666666,
+     "rtol": 1e-10,
+     "atol": 1e-15,
+     "reason": "at kappa = 0, z_i = (i - 1)/n for equally spaced angles, so U^2 = 1/(12n) = 1/60"
+    }
+   ]
+  },
+  {
+   "id": "ww-zero-resultant",
+   "operation": "watson_williams",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_williams",
+     "args": {
+      "angles": [
+       0,
+       180,
+       90,
+       270
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "undefined_concentration"
+  },
+  {
+   "id": "ww-one-group",
+   "operation": "watson_williams",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_williams",
+     "args": {
+      "angles": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a"
+      ]
+     }
+    }
+   ],
+   "raises": "too_few_groups"
+  },
+  {
+   "id": "ww-singleton-group",
+   "operation": "watson_williams",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_williams",
+     "args": {
+      "angles": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_angles"
+  },
+  {
+   "id": "ww-no-dispersion",
+   "operation": "watson_williams",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_williams",
+     "args": {
+      "angles": [
+       10,
+       10,
+       50,
+       50
+      ],
+      "groups": [
+       "a",
+       "a",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "zero_dispersion"
+  },
+  {
+   "id": "ww-misaligned-groups",
+   "operation": "watson_williams",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_williams",
+     "args": {
+      "angles": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "groups": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "ww-low-kappa",
+   "operation": "watson_williams",
+   "steps": [
+    {
+     "id": "r",
+     "op": "watson_williams",
+     "args": {
+      "angles": [
+       0,
+       100,
+       200,
+       300,
+       50,
+       160,
+       250,
+       340
+      ],
+      "groups": [
+       "a",
+       "a",
+       "a",
+       "a",
+       "b",
+       "b",
+       "b",
+       "b"
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "low_concentration"
+    },
+    {
+     "path": "r.diagnostics",
+     "compare": "contains_code",
+     "value": "concentration_test_skipped"
+    }
+   ]
+  },
+  {
+   "id": "landmarks-nan",
+   "operation": "landmarks",
+   "steps": [
+    {
+     "id": "lm",
+     "op": "landmarks",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         0,
+         0,
+         1,
+         0,
+         "nan",
+         1
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "landmarks-two",
+   "operation": "landmarks",
+   "steps": [
+    {
+     "id": "lm",
+     "op": "landmarks",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       [
+        0,
+        0,
+        2,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "too_few_landmarks"
+  },
+  {
+   "id": "landmarks-odd-columns",
+   "operation": "landmarks",
+   "steps": [
+    {
+     "id": "lm",
+     "op": "landmarks",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        1,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_landmarks"
+  },
+  {
+   "id": "landmarks-coincident",
+   "operation": "landmarks",
+   "steps": [
+    {
+     "id": "lm",
+     "op": "landmarks",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+       ],
+       [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "degenerate_configuration"
+  },
+  {
+   "id": "landmarks-collinear",
+   "operation": "landmarks",
+   "steps": [
+    {
+     "id": "lm",
+     "op": "landmarks",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "lm.warnings",
+     "compare": "contains_code",
+     "value": "collinear_configuration"
+    }
+   ]
+  },
+  {
+   "id": "procrustes-single",
+   "operation": "procrustes",
+   "steps": [
+    {
+     "id": "lm",
+     "op": "landmarks",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "procrustes",
+     "args": {
+      "x": "@lm"
+     }
+    }
+   ],
+   "raises": "insufficient_specimens"
+  },
+  {
+   "id": "procrustes-counts",
+   "operation": "procrustes",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "procrustes",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "procrustes-collinear",
+   "operation": "procrustes",
+   "steps": [
+    {
+     "id": "r",
+     "op": "procrustes",
+     "args": {
+      "x": [
+       [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        1.1,
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "collinear_configuration"
+    },
+    {
+     "path": "r.converged",
+     "compare": "exact",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "outlines-two-points",
+   "operation": "outlines",
+   "steps": [
+    {
+     "id": "o",
+     "op": "outlines",
+     "args": {
+      "x": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "too_few_points"
+  },
+  {
+   "id": "outlines-collinear",
+   "operation": "outlines",
+   "steps": [
+    {
+     "id": "o",
+     "op": "outlines",
+     "args": {
+      "x": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         3,
+         3
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "degenerate_outline"
+  },
+  {
+   "id": "outlines-nan",
+   "operation": "outlines",
+   "steps": [
+    {
+     "id": "o",
+     "op": "outlines",
+     "args": {
+      "x": [
+       {
+        "$array": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          "nan"
+         ],
+         [
+          0,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "outlines-closing-point",
+   "operation": "outlines",
+   "steps": [
+    {
+     "id": "o",
+     "op": "outlines",
+     "args": {
+      "x": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "o.lengths",
+     "compare": "exact",
+     "value": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outlines-repeated-points",
+   "operation": "outlines",
+   "steps": [
+    {
+     "id": "o",
+     "op": "outlines",
+     "args": {
+      "x": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "o.lengths",
+     "compare": "exact",
+     "value": [
+      4
+     ]
+    },
+    {
+     "path": "o.warnings",
+     "compare": "contains_code",
+     "value": "repeated_points_removed"
+    }
+   ]
+  },
+  {
+   "id": "efa-too-many-harmonics",
+   "operation": "efa",
+   "steps": [
+    {
+     "id": "o",
+     "op": "outlines",
+     "args": {
+      "x": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0.5,
+         1.2
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "efa",
+     "args": {
+      "x": "@o",
+      "harmonics": 3,
+      "normalise": "kuhl_giardina"
+     }
+    }
+   ],
+   "raises": "too_many_harmonics"
+  },
+  {
+   "id": "efa-zero-harmonics",
+   "operation": "efa",
+   "steps": [
+    {
+     "id": "o",
+     "op": "outlines",
+     "args": {
+      "x": [
+       [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         0,
+         1
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "efa",
+     "args": {
+      "x": "@o",
+      "harmonics": 0,
+      "normalise": "kuhl_giardina"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "ce-two-points",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "insufficient_points"
+  },
+  {
+   "id": "ce-nan",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": {
+       "$array": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         "nan"
+        ],
+        [
+         2,
+         1
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "ce-collinear-hull",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        3,
+        3
+       ]
+      ],
+      "window": "convex_hull"
+     }
+    }
+   ],
+   "raises": "degenerate_window"
+  },
+  {
+   "id": "ce-collinear-bbox",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "degenerate_window"
+  },
+  {
+   "id": "ce-donnelly-hull",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "window": "convex_hull",
+      "correction": "donnelly"
+     }
+    }
+   ],
+   "raises": "donnelly_needs_rectangle"
+  },
+  {
+   "id": "ce-outside-window",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "window": [
+       0,
+       3,
+       0,
+       5
+      ]
+     }
+    }
+   ],
+   "raises": "points_outside_window"
+  },
+  {
+   "id": "ce-coincident",
+   "operation": "clark_evans",
+   "steps": [
+    {
+     "id": "r",
+     "op": "clark_evans",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "coincident_points"
+    }
+   ]
+  },
+  {
+   "id": "k-two-points",
+   "operation": "ripley_k",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ripley_k",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "simulations": 0
+     }
+    }
+   ],
+   "raises": "insufficient_points"
+  },
+  {
+   "id": "k-hull-window",
+   "operation": "ripley_k",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ripley_k",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "window": "convex_hull",
+      "simulations": 0
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "k-decreasing-radii",
+   "operation": "ripley_k",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ripley_k",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "radii": [
+       0,
+       2,
+       1
+      ],
+      "simulations": 0
+     }
+    }
+   ],
+   "raises": "invalid_radii"
+  },
+  {
+   "id": "k-inf",
+   "operation": "ripley_k",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ripley_k",
+     "args": {
+      "points": {
+       "$array": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         "inf"
+        ],
+        [
+         2,
+         1
+        ]
+       ]
+      },
+      "simulations": 0
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "k-border-undefined",
+   "operation": "ripley_k",
+   "steps": [
+    {
+     "id": "r",
+     "op": "ripley_k",
+     "args": {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        4,
+        3
+       ]
+      ],
+      "radii": [
+       0,
+       1,
+       3
+      ],
+      "correction": "border",
+      "simulations": 0
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.warnings",
+     "compare": "contains_code",
+     "value": "border_undefined"
+    }
+   ]
+  }
+ ]
+}

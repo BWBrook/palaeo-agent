@@ -1,0 +1,22 @@
+{
+ "class": "exact",
+ "source": {
+  "archive": "references/blind/2026-10-31/ (MANIFEST.sha256 1e249c53...1807)",
+  "authoring": "references/blind/2026-10-31/author.py",
+  "note": "Analytic RMA keys from closed forms: exact line y = 2x + 1, negative slope -sqrt(Syy/Sxx), log10 of the power law y = 3x^0.75, declared-missing pairs dropped by ID, two pairs; within 1e-12 relative"
+ },
+ "operation": "rma",
+ "variants": {
+  "transform": [
+   "none",
+   "log10"
+  ],
+  "missing": [
+   "error",
+   "drop_pairs"
+  ]
+ },
+ "pytest": [
+  "tests/test_blind_archive.py::test_blind_rma_analytic"
+ ]
+}

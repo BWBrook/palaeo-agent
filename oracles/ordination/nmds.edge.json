@@ -1,0 +1,246 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "nmds",
+ "cases": [
+  {
+   "id": "nmds-all-equal",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        1
+       ],
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "nmds",
+     "args": {
+      "x": "@d",
+      "dimensions": 1
+     }
+    }
+   ],
+   "raises": "degenerate_dissimilarities"
+  },
+  {
+   "id": "nmds-too-few-samples",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        2
+       ],
+       [
+        1,
+        0,
+        3
+       ],
+       [
+        2,
+        3,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "nmds",
+     "args": {
+      "x": "@d",
+      "dimensions": 2
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "nmds-bad-init-shape",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+       ],
+       [
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0
+       ],
+       [
+        2.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+       ],
+       [
+        3.0,
+        2.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0
+       ],
+       [
+        4.0,
+        3.0,
+        2.0,
+        1.0,
+        0.0,
+        1.0
+       ],
+       [
+        5.0,
+        4.0,
+        3.0,
+        2.0,
+        1.0,
+        0.0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "nmds",
+     "args": {
+      "x": "@d",
+      "dimensions": 2,
+      "init": [
+       [
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_init"
+  },
+  {
+   "id": "nmds-nan",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         0,
+         "nan",
+         1
+        ],
+        [
+         "nan",
+         0,
+         1
+        ],
+        [
+         1,
+         1,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "id": "r",
+     "op": "nmds",
+     "args": {
+      "x": "@d",
+      "dimensions": 1
+     }
+    }
+   ],
+   "raises": "invalid_distance"
+  },
+  {
+   "id": "nmds-zero-starts",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        1,
+        1.4142135623730951
+       ],
+       [
+        1,
+        0,
+        1.4142135623730951,
+        1
+       ],
+       [
+        1,
+        1.4142135623730951,
+        0,
+        1
+       ],
+       [
+        1.4142135623730951,
+        1,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "nmds",
+     "args": {
+      "x": "@d",
+      "dimensions": 1,
+      "starts": 0
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}

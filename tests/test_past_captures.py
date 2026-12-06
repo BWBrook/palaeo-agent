@@ -1,16 +1,59 @@
+"""PAST 5.4 captures recomputed through palaeokit (ported from the 0.2 suite's test_past_captures.py).
+
+The 13 frozen capture cases under references/past/captures/ hold numbers copied from PAST 5.4. The
+comparison recorded in references/past/comparison.json (1,059 values matched) must be reproduced
+case by case under the same rounding policy. comparison.json also records hashes of the retired
+palaeo_agent sources; those are historical provenance and are not asserted.
+"""
+
 import importlib.util
 import json
 import shutil
+from decimal import Decimal
 from pathlib import Path
 
-from decimal import Decimal
 import pytest
-
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("compare_past_captures", ROOT / "scripts/compare_past_captures.py")
 capture = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(capture)
+
+LLANVIRN = ROOT / "benchmarks/past/legacy-data/llanvirn.dat"
+RECORDED = json.loads((ROOT / "references/past/comparison.json").read_text())
+
+
+@pytest.fixture(scope="module")
+def comparison():
+    return capture.compare_captures(LLANVIRN, ROOT / "references/past/captures")
+
+
+def test_native_captures_match_recorded_comparison(comparison):
+    result = comparison
+    assert result["status"] == "matched"
+    assert result["case_count"] == 13
+    assert result["compared_values"] == result["matched_values"] == 1059
+    assert result["rounding_policy"] == RECORDED["rounding_policy"]
+    assert result["float_allowance"] == RECORDED["float_allowance"]
+    assert result["verified_capture_manifests"] == RECORDED["verified_capture_manifests"] == 13
+    assert result["verified_capture_output_artifacts"] == RECORDED["verified_capture_output_artifacts"] == 63
+    assert [case["case_id"] for case in result["cases"]] == [case["case_id"] for case in RECORDED["cases"]]
+    for ours, recorded in zip(result["cases"], RECORDED["cases"], strict=True):
+        assert ours["status"] == recorded["status"] == "matched", ours["case_id"]
+        assert ours["compared_values"] == recorded["compared_values"], ours["case_id"]
+        assert ours["matched_values"] == recorded["matched_values"], ours["case_id"]
+        assert ours["max_ratio_to_rounding_bound"] <= 1
+        assert ours["max_ratio_to_rounding_bound"] == pytest.approx(recorded["max_ratio_to_rounding_bound"], abs=1e-6)
+        assert ours["capture_manifest"]["sha256"] == recorded["capture_manifest"]["sha256"]
+    assert result["cases"][2]["uncompared_rows"]
+    assert result["cases"][2]["significant_digits"] == 4
+    assert result["cases"][3]["expected_pairs_from_source"] == 103
+    assert result["cases"][3]["past_exported_pair_count"] is None
+    paired = result["cases"][9]["artifacts"][1]
+    assert paired["native_row_count"] == 103
+    assert [group["past_observed_pair_count"] for group in paired["groups"]] == [103, 79, 35]
+    assert all(case["percent_convention"] == "absolute" for case in result["cases"][10:])
+    assert all(case["percent_definition_status"] == "explained_difference" for case in result["cases"][10:])
 
 
 @pytest.mark.parametrize("token,digits,bound", [
@@ -55,25 +98,6 @@ def test_counts_are_exact_even_when_float_conversion_would_hide_a_fraction():
     assert result["failed_values"] == 1
 
 
-def test_native_c1_c2_and_c3_captures_match_declared_outputs():
-    result = capture.compare_captures(ROOT / "benchmarks/past/legacy-data/llanvirn.dat",
-                                     ROOT / "references/past/captures")
-    assert result["status"] == "matched"
-    assert result["case_count"] == 13
-    assert result["compared_values"] == result["matched_values"] == 1059
-    assert result["cases"][2]["uncompared_rows"]
-    assert result["cases"][2]["significant_digits"] == 4
-    assert result["cases"][3]["expected_pairs_from_source"] == 103
-    assert result["cases"][3]["past_exported_pair_count"] is None
-    paired = result["cases"][9]["artifacts"][1]
-    assert paired["native_row_count"] == 103
-    assert [group["past_observed_pair_count"] for group in paired["groups"]] == [103, 79, 35]
-    assert all(case["percent_convention"] == "absolute" for case in result["cases"][10:])
-    assert all(case["percent_definition_status"] == "explained_difference" for case in result["cases"][10:])
-    assert result["verified_capture_manifests"] == 13
-    assert result["verified_capture_output_artifacts"] == 63
-
-
 @pytest.mark.parametrize("change,match", [
     ("missing_manifest", "unavailable"),
     ("wrong_hash", "fingerprint"),
@@ -102,7 +126,7 @@ def test_comparison_rejects_manifest_faults_even_when_export_numbers_match(tmp_p
             record["outputs"][0]["path"] = "references/past/captures/c1-bray-raw/../../../outside"
         manifest.write_text(json.dumps(record))
     with pytest.raises(capture.CaptureError, match=match):
-        capture.compare_captures(ROOT / "benchmarks/past/legacy-data/llanvirn.dat", tmp_path)
+        capture.compare_captures(LLANVIRN, tmp_path)
 
 
 def test_stale_diversity_capture_is_not_accepted_for_current_settings():
@@ -170,11 +194,7 @@ def test_all_six_export_rejects_partially_missing_locality_pair():
 
 @pytest.fixture(scope="module")
 def pcoa_case():
-    path = ROOT / "benchmarks/past/legacy-data/llanvirn.dat"
-    spec = capture.CommunitySpec(method="community", input=path, format="past", orientation="taxa_by_samples",
-                                 value_type="count", transform="none", distance="braycurtis", dimensions=4,
-                                 missing="error", empty_samples="error")
-    result = capture.calculate_community(spec, path.read_bytes())
+    result = capture.community_result(LLANVIRN.read_bytes(), transform="none", distance="braycurtis", dimensions=4)
     folder = ROOT / "references/past/captures/c4-bray-raw/raw"
     return (folder / "eigenvalues.tsv").read_bytes(), (folder / "scores.tsv").read_bytes(), result
 
@@ -196,3 +216,10 @@ def test_pcoa_axis_sign_is_allowed_but_rescaling_is_not(pcoa_case, factor, expec
     altered = ("\n".join("\t".join(row) for row in rows) + "\n").encode()
     comparison = capture.compare_pcoa(eigen, altered, result)
     assert comparison["status"] == expected_status
+
+
+def test_comparison_refuses_to_write_into_frozen_evidence():
+    target = ROOT / "references/past/not-written-by-tests.json"
+    assert not target.exists()
+    assert capture.main(["--output", str(target)]) == 2
+    assert not target.exists()

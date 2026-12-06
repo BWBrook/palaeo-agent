@@ -1,0 +1,11 @@
+{
+ "class": "past",
+ "operation": "permanova",
+ "source": {
+  "kind": "PAST 5.4 native capture references/past/captures/sprint2-permanova",
+  "note": "Total and within-group sums of squares and F compared at export precision (4 significant digits)."
+ },
+ "pytest": [
+  "tests/test_permanova.py::test_past_capture_sums_of_squares_and_pseudo_f"
+ ]
+}

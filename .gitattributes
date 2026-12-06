@@ -6,3 +6,4 @@ benchmarks/past/dielasma-l2-run/diagnostics.png binary linguist-generated
 benchmarks/past/community-comparison/**/input.dat -text -diff
 benchmarks/past/community-comparison/**/diagnostics.svg -text -diff linguist-generated
 benchmarks/past/community-comparison/**/diagnostics.png binary linguist-generated
+references/blind/2026-10-31/fixtures/data/r16.dat -text -diff

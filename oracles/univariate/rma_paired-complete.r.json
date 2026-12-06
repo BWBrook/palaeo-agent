@@ -1,0 +1,8 @@
+{
+ "class": "r",
+ "source": {"generator": "references/r/univariate_oracles.R", "reference": "oracles/univariate/rma_paired.r.json",
+            "note": "Apply both missing-data policies to the identical complete subset. Compare every paired bootstrap slope, difference, interval and resolution against the stored smatr and base R refits."},
+ "operation": "rma_paired",
+ "variants": {"transform": ["none", "log10"], "missing": ["error", "drop_pairs"]},
+ "pytest": ["tests/test_rma_paired.py::test_complete_case_fits_match_independent_r_replicates_under_both_policies"]
+}

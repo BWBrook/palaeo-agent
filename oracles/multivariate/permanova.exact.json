@@ -1,0 +1,203 @@
+{
+ "class": "exact",
+ "operation": "permanova",
+ "source": {
+  "kind": "closed forms, exact rational arithmetic and enumeration",
+  "note": "Equidistant samples (every Bray-Curtis distance 1): SS_t = (n-1)/2, SS_w = (n-G)/2, so F = 1, R^2 = (G-1)/(n-1), and every allocation ties, p = 1. Bespoke tests enumerate allocations with Fraction arithmetic and run the frozen blind archive, whose keys are exact rationals."
+ },
+ "cases": [
+  {
+   "id": "equidistant-2x2",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.pseudo_f",
+     "value": 1,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "closed form"
+    },
+    {
+     "path": "r.r_squared",
+     "value": 0.3333333333333333,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "closed form"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "rtol": 0,
+     "atol": 0,
+     "reason": "every allocation ties"
+    },
+    {
+     "path": "r.permutations",
+     "compare": "exact",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "equidistant-2x3",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "r",
+     "op": "permanova",
+     "args": {
+      "x": "@d",
+      "groups": [
+       "A",
+       "A",
+       "B",
+       "B",
+       "B"
+      ],
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.pseudo_f",
+     "value": 1,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "closed form"
+    },
+    {
+     "path": "r.r_squared",
+     "value": 0.25,
+     "rtol": 1e-14,
+     "atol": 0,
+     "reason": "closed form"
+    },
+    {
+     "path": "r.p_value",
+     "value": 1,
+     "rtol": 0,
+     "atol": 0,
+     "reason": "every allocation ties"
+    }
+   ]
+  }
+ ],
+ "pytest": [
+  "tests/test_permanova.py::test_monte_carlo_indices_mean_reordered_distance_fixed_groups",
+  "tests/test_permanova.py::test_exact_allocations_unique_and_observed_once_for_interleaved_groups",
+  "tests/test_permanova.py::test_high_f_exact_ties_are_invariant_to_group_block_and_sample_order",
+  "tests/test_permanova.py::test_analytical_equidistant_balanced_and_unequal_groups",
+  "tests/test_permanova.py::test_strata_leave_the_statistic_unchanged_and_enumerate_within_blocks",
+  "tests/test_permanova.py::test_interval_meets_the_clopper_pearson_defining_tails",
+  "tests/test_permanova_reference.py::test_tiny_exact_rational_control_remains_distinct_from_vegan_zapping",
+  "tests/test_blind_permanova.py::test_all_objective_blind_permanova_fixtures"
+ ]
+}

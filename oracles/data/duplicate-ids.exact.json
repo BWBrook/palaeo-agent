@@ -1,0 +1,8 @@
+{
+  "class": "exact",
+  "source": {"kind": "hand-labelled parsing truth table",
+             "note": "Input IDs a,a,a__2 become a,a__3,a__2. The same rule applies to columns. Data values and input positions are checked directly."},
+  "operation": ["read_past", "read_table"],
+  "variants": {"kind": ["counts", "abundance", "occurrences", "measurements"], "delimiter": ["tab", "comma"], "duplicate_ids": ["disambiguate", "error"]},
+  "pytest": ["tests/test_readers.py::test_duplicate_ids_preserve_originals_and_reserve_suffix_collisions"]
+}

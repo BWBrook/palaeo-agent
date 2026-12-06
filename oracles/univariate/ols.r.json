@@ -1,0 +1,232 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/univariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {},
+    "note": "stats::lm with summary.lm and confint"
+  },
+  "cases": [
+    {
+      "id": "lm-none-error",
+      "steps": [
+        {
+          "id": "r",
+          "op": "ols",
+          "args": {
+            "x": [8.7300000000000004, 1.26, 17.420000000000002, 4.8300000000000001, 6.5999999999999996, 12.039999999999999, 17.359999999999999, 8.1699999999999999, 4.0599999999999996, 16.739999999999998, 4.29, 8.9199999999999999, 14.02, 16.690000000000001],
+            "y": [13.99, 3.9399999999999999, 18.059999999999999, 8.1199999999999992, 7.4500000000000002, 11.43, 18.23, 11.609999999999999, 8.4800000000000004, 12.289999999999999, 6.3099999999999996, 10.949999999999999, 12.75, 16.059999999999999],
+            "transform": "none",
+            "missing": "error",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.slope",
+          "value": 0.68853539579619916,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.intercept",
+          "value": 4.4640713993773122,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.slope_se",
+          "value": 0.095995467683230626,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.intercept_se",
+          "value": 1.0978265793706046,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.slope_interval",
+          "value": [0.47937923921807046, 0.89769155237432785],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.intercept_interval",
+          "value": [2.072112763494951, 6.856030035259673],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.slope_test.t",
+          "value": 7.1725823355353979,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 1.1285183448663843e-05,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999936e-301,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.intercept_test.t",
+          "value": 4.0662810349669352,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.r_squared",
+          "value": 0.81086259421302254,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.adj_r_squared",
+          "value": 0.79510114373077445,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.residual_se",
+          "value": 1.939804272525439,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.pairs.residual",
+          "value": [3.5150145953218628, -1.3916259980805143, 1.6016420058528906, 0.33030263892704442, -1.5584050116322279, -1.3240375647635532, 1.8129541296006662, 1.5205944169677386, 1.2204748936901197, -3.7001539250056905, -1.1078882473430078, 0.34419287012058875, -1.3673376484400277, 0.10427284478411628],
+          "rtol": 1e-08,
+          "atol": 1e-10,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        }
+      ],
+      "operation": "ols"
+    },
+    {
+      "id": "lm-log10-drop",
+      "steps": [
+        {
+          "id": "r",
+          "op": "ols",
+          "args": {
+            "x": [8.7300000000000004, 1.26, null, 4.8300000000000001, 6.5999999999999996, 12.039999999999999, 17.359999999999999, 8.1699999999999999, null, 16.739999999999998, 4.29, 8.9199999999999999, 14.02, 16.690000000000001],
+            "y": [13.99, 3.9399999999999999, 18.059999999999999, 8.1199999999999992, 7.4500000000000002, 11.43, 18.23, 11.609999999999999, 8.4800000000000004, 12.289999999999999, 6.3099999999999996, 10.949999999999999, 12.75, 16.059999999999999],
+            "transform": "log10",
+            "missing": "drop_pairs",
+            "confidence": 0.94999999999999996
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.slope",
+          "value": 0.53546235144347365,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.intercept",
+          "value": 0.52349944045110142,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.slope_se",
+          "value": 0.062797436928810457,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.intercept_se",
+          "value": 0.060618253656643258,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.slope_interval",
+          "value": [0.39554094241723348, 0.67538376046971382],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.intercept_interval",
+          "value": [0.38843355433917559, 0.65856532656302724],
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.slope_test.t",
+          "value": 8.5268185714409643,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.slope_test.p_value",
+          "value": 6.7068386464013679e-06,
+          "rtol": 1e-08,
+          "atol": 9.9999999999999936e-301,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.intercept_test.t",
+          "value": 8.6360033302234562,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.r_squared",
+          "value": 0.8790907161679018,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.adj_r_squared",
+          "value": 0.866999787784692,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.residual_se",
+          "value": 0.068335459251373215,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        },
+        {
+          "path": "r.pairs.residual",
+          "value": [0.11844057436434043, 0.018252133270159322, 0.019828649894852293, -0.090178090539296096, -0.044088009775069756, 0.073555019951533782, 0.052872211858023842, -0.089222530371728531, -0.062127150067771586, 0.0070300790715623748, -0.032029643572922373, 0.027666755916316503],
+          "rtol": 1e-08,
+          "atol": 1e-10,
+          "reason": "QR (lm) against centred sums of squares; double precision"
+        }
+      ],
+      "operation": "ols"
+    }
+  ],
+  "operation": "ols"
+}

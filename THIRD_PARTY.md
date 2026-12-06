@@ -1,6 +1,6 @@
 # Third-party material
 
-The MIT and CC BY-SA licences in this repository cover Palaeo-Agent's own code,
+The MIT and CC BY-SA licences in this repository cover palaeokit's own code,
 text, figures and generated results. They do not cover PAST, its manual, the
 2001 case-study pages, or the example datasets, which keep their original
 authorship and terms. No open redistribution licence is asserted for them.

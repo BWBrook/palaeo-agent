@@ -1,0 +1,490 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal or warning each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "partial_mantel",
+ "cases": [
+  {
+   "id": "partial-mantel-collinear-controls",
+   "operation": "partial_mantel",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        9,
+        1,
+        0
+       ],
+       [
+        6,
+        3,
+        1
+       ],
+       [
+        4,
+        4,
+        2
+       ],
+       [
+        2,
+        5,
+        4
+       ],
+       [
+        1,
+        3,
+        7
+       ],
+       [
+        0,
+        2,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "e",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8
+       ],
+       [
+        1,
+        0,
+        2,
+        3,
+        6,
+        7
+       ],
+       [
+        3,
+        2,
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        4,
+        3,
+        1,
+        0,
+        3,
+        4
+       ],
+       [
+        7,
+        6,
+        4,
+        3,
+        0,
+        1
+       ],
+       [
+        8,
+        7,
+        5,
+        4,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "partial_mantel",
+     "args": {
+      "x": "@d",
+      "y": "@e",
+      "z": "@e",
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "collinear_controls"
+  },
+  {
+   "id": "partial-mantel-misaligned",
+   "operation": "partial_mantel",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        9,
+        1,
+        0
+       ],
+       [
+        6,
+        3,
+        1
+       ],
+       [
+        4,
+        4,
+        2
+       ],
+       [
+        2,
+        5,
+        4
+       ],
+       [
+        1,
+        3,
+        7
+       ],
+       [
+        0,
+        2,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "e",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8
+       ],
+       [
+        1,
+        0,
+        2,
+        3,
+        6,
+        7
+       ],
+       [
+        3,
+        2,
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        4,
+        3,
+        1,
+        0,
+        3,
+        4
+       ],
+       [
+        7,
+        6,
+        4,
+        3,
+        0,
+        1
+       ],
+       [
+        8,
+        7,
+        5,
+        4,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        2,
+        1,
+        1.5,
+        2,
+        6
+       ],
+       [
+        2,
+        0,
+        3,
+        0.5,
+        4,
+        8
+       ],
+       [
+        1,
+        3,
+        0,
+        2.5,
+        1,
+        5
+       ],
+       [
+        1.5,
+        0.5,
+        2.5,
+        0.0,
+        3.5,
+        7.5
+       ],
+       [
+        2,
+        4,
+        1,
+        3.5,
+        0,
+        4
+       ],
+       [
+        6,
+        8,
+        5,
+        7.5,
+        4,
+        0
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "e",
+       "f"
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "partial_mantel",
+     "args": {
+      "x": "@d",
+      "y": "@e",
+      "z": "@g",
+      "permutations": 99,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "partial-mantel-permutation-budget",
+   "operation": "partial_mantel",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        9,
+        1,
+        0
+       ],
+       [
+        6,
+        3,
+        1
+       ],
+       [
+        4,
+        4,
+        2
+       ],
+       [
+        2,
+        5,
+        4
+       ],
+       [
+        1,
+        3,
+        7
+       ],
+       [
+        0,
+        2,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    },
+    {
+     "id": "e",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8
+       ],
+       [
+        1,
+        0,
+        2,
+        3,
+        6,
+        7
+       ],
+       [
+        3,
+        2,
+        0,
+        1,
+        4,
+        5
+       ],
+       [
+        4,
+        3,
+        1,
+        0,
+        3,
+        4
+       ],
+       [
+        7,
+        6,
+        4,
+        3,
+        0,
+        1
+       ],
+       [
+        8,
+        7,
+        5,
+        4,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "g",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        2,
+        1,
+        1.5,
+        2,
+        6
+       ],
+       [
+        2,
+        0,
+        3,
+        0.5,
+        4,
+        8
+       ],
+       [
+        1,
+        3,
+        0,
+        2.5,
+        1,
+        5
+       ],
+       [
+        1.5,
+        0.5,
+        2.5,
+        0.0,
+        3.5,
+        7.5
+       ],
+       [
+        2,
+        4,
+        1,
+        3.5,
+        0,
+        4
+       ],
+       [
+        6,
+        8,
+        5,
+        7.5,
+        4,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "partial_mantel",
+     "args": {
+      "x": "@d",
+      "y": "@e",
+      "z": "@g",
+      "permutations": 10000001,
+      "seed": 1
+     }
+    }
+   ],
+   "raises": "resource_limit"
+  }
+ ]
+}

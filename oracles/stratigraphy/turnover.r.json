@@ -1,0 +1,466 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/stratigraphy_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "divDyn": "0.8.3"
+    },
+    "note": "divDyn::divDyn columns oriPC/extPC, ori3t/ext3t, oriGF/extGF; the generator asserts that every non-NA divDyn rate is finite, so null marks only divDyn's NA, which palaeokit reports as NaN"
+  },
+  "cases": [
+    {
+      "id": "divDyn-foote-forward-bins",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [1, 1, 0, 0, 1, 0, 0, 0, 1, 0],
+              [1, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              [1, 0, 1, 1, 1, 0, 0, 1, 0, 0],
+              [1, 1, 0, 1, 0, 1, 0, 0, 1, 1],
+              [0, 1, 1, 1, 1, 0, 1, 0, 0, 1],
+              [1, 1, 1, 0, 1, 0, 0, 0, 1, 1],
+              [1, 0, 1, 1, 0, 0, 1, 0, 0, 1],
+              [0, 1, 1, 1, 1, 0, 1, 0, 1, 0]
+            ],
+            "samples": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+            "taxa": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+            "positions": [1, 2, 3, 4, 5, 6, 7, 8]
+          }
+        },
+        {
+          "id": "r",
+          "op": "turnover",
+          "args": {
+            "x": "@o",
+            "method": "foote",
+            "older": "smaller"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.origination",
+          "value": [null, 0.22314355131420971, 0.18232155679395459, 0.15415067982725836, 0.13353139262452263, -0, -0, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        },
+        {
+          "path": "r.table.extinction",
+          "value": [null, -0, -0, -0, -0, -0, 0.2876820724517809, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        }
+      ],
+      "operation": "turnover"
+    },
+    {
+      "id": "divDyn-three_timer-forward-bins",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [1, 1, 0, 0, 1, 0, 0, 0, 1, 0],
+              [1, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              [1, 0, 1, 1, 1, 0, 0, 1, 0, 0],
+              [1, 1, 0, 1, 0, 1, 0, 0, 1, 1],
+              [0, 1, 1, 1, 1, 0, 1, 0, 0, 1],
+              [1, 1, 1, 0, 1, 0, 0, 0, 1, 1],
+              [1, 0, 1, 1, 0, 0, 1, 0, 0, 1],
+              [0, 1, 1, 1, 1, 0, 1, 0, 1, 0]
+            ],
+            "samples": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+            "taxa": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+            "positions": [1, 2, 3, 4, 5, 6, 7, 8]
+          }
+        },
+        {
+          "id": "r",
+          "op": "turnover",
+          "args": {
+            "x": "@o",
+            "method": "three_timer",
+            "older": "smaller",
+            "correction": "none"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.origination",
+          "value": [null, 0.69314718055994529, 0.69314718055994529, 1.0986122886681098, 0.69314718055994529, 0.40546510810816438, 1.0986122886681098, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        },
+        {
+          "path": "r.table.extinction",
+          "value": [null, 1.0986122886681098, 0.69314718055994529, 0.69314718055994529, 0.40546510810816438, 0.69314718055994529, 1.0986122886681098, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        }
+      ],
+      "operation": "turnover"
+    },
+    {
+      "id": "divDyn-gap_filler-forward-bins",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [1, 1, 0, 0, 1, 0, 0, 0, 1, 0],
+              [1, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              [1, 0, 1, 1, 1, 0, 0, 1, 0, 0],
+              [1, 1, 0, 1, 0, 1, 0, 0, 1, 1],
+              [0, 1, 1, 1, 1, 0, 1, 0, 0, 1],
+              [1, 1, 1, 0, 1, 0, 0, 0, 1, 1],
+              [1, 0, 1, 1, 0, 0, 1, 0, 0, 1],
+              [0, 1, 1, 1, 1, 0, 1, 0, 1, 0]
+            ],
+            "samples": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+            "taxa": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+            "positions": [1, 2, 3, 4, 5, 6, 7, 8]
+          }
+        },
+        {
+          "id": "r",
+          "op": "turnover",
+          "args": {
+            "x": "@o",
+            "method": "gap_filler",
+            "older": "smaller"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.origination",
+          "value": [null, null, 0.28768207245178085, 0.22314355131420976, 0, 0, 0, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        },
+        {
+          "path": "r.table.extinction",
+          "value": [null, 0, 0, 0, 0, 0, null, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        }
+      ],
+      "operation": "turnover"
+    },
+    {
+      "id": "divDyn-foote-ages-youngest-first",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [0, 1, 1, 1, 1, 0, 1, 0, 1, 0],
+              [1, 0, 1, 1, 0, 0, 1, 0, 0, 1],
+              [1, 1, 1, 0, 1, 0, 0, 0, 1, 1],
+              [0, 1, 1, 1, 1, 0, 1, 0, 0, 1],
+              [1, 1, 0, 1, 0, 1, 0, 0, 1, 1],
+              [1, 0, 1, 1, 1, 0, 0, 1, 0, 0],
+              [1, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              [1, 1, 0, 0, 1, 0, 0, 0, 1, 0]
+            ],
+            "samples": ["b8", "b7", "b6", "b5", "b4", "b3", "b2", "b1"],
+            "taxa": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+            "positions": [10, 20, 30, 40, 50, 60, 70, 80]
+          }
+        },
+        {
+          "id": "r",
+          "op": "turnover",
+          "args": {
+            "x": "@o",
+            "method": "foote",
+            "older": "larger"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.origination",
+          "value": [null, -0, -0, 0.13353139262452263, 0.15415067982725836, 0.18232155679395459, 0.22314355131420971, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        },
+        {
+          "path": "r.table.extinction",
+          "value": [null, 0.2876820724517809, -0, -0, -0, -0, -0, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        }
+      ],
+      "operation": "turnover"
+    },
+    {
+      "id": "divDyn-three_timer-ages-youngest-first",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [0, 1, 1, 1, 1, 0, 1, 0, 1, 0],
+              [1, 0, 1, 1, 0, 0, 1, 0, 0, 1],
+              [1, 1, 1, 0, 1, 0, 0, 0, 1, 1],
+              [0, 1, 1, 1, 1, 0, 1, 0, 0, 1],
+              [1, 1, 0, 1, 0, 1, 0, 0, 1, 1],
+              [1, 0, 1, 1, 1, 0, 0, 1, 0, 0],
+              [1, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              [1, 1, 0, 0, 1, 0, 0, 0, 1, 0]
+            ],
+            "samples": ["b8", "b7", "b6", "b5", "b4", "b3", "b2", "b1"],
+            "taxa": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+            "positions": [10, 20, 30, 40, 50, 60, 70, 80]
+          }
+        },
+        {
+          "id": "r",
+          "op": "turnover",
+          "args": {
+            "x": "@o",
+            "method": "three_timer",
+            "older": "larger",
+            "correction": "none"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.origination",
+          "value": [null, 1.0986122886681098, 0.40546510810816438, 0.69314718055994529, 1.0986122886681098, 0.69314718055994529, 0.69314718055994529, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        },
+        {
+          "path": "r.table.extinction",
+          "value": [null, 1.0986122886681098, 0.69314718055994529, 0.40546510810816438, 0.69314718055994529, 0.69314718055994529, 1.0986122886681098, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        }
+      ],
+      "operation": "turnover"
+    },
+    {
+      "id": "divDyn-gap_filler-ages-youngest-first",
+      "steps": [
+        {
+          "id": "o",
+          "op": "occurrences",
+          "args": {
+            "x": [
+              [0, 1, 1, 1, 1, 0, 1, 0, 1, 0],
+              [1, 0, 1, 1, 0, 0, 1, 0, 0, 1],
+              [1, 1, 1, 0, 1, 0, 0, 0, 1, 1],
+              [0, 1, 1, 1, 1, 0, 1, 0, 0, 1],
+              [1, 1, 0, 1, 0, 1, 0, 0, 1, 1],
+              [1, 0, 1, 1, 1, 0, 0, 1, 0, 0],
+              [1, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              [1, 1, 0, 0, 1, 0, 0, 0, 1, 0]
+            ],
+            "samples": ["b8", "b7", "b6", "b5", "b4", "b3", "b2", "b1"],
+            "taxa": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+            "positions": [10, 20, 30, 40, 50, 60, 70, 80]
+          }
+        },
+        {
+          "id": "r",
+          "op": "turnover",
+          "args": {
+            "x": "@o",
+            "method": "gap_filler",
+            "older": "larger"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.origination",
+          "value": [null, 0, 0, 0, 0.22314355131420976, 0.28768207245178085, null, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        },
+        {
+          "path": "r.table.extinction",
+          "value": [null, null, 0, 0, 0, 0, 0, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        }
+      ],
+      "operation": "turnover"
+    },
+    {
+      "id": "divDyn-foote-counts-forward-bins",
+      "steps": [
+        {
+          "id": "o",
+          "op": "counts",
+          "args": {
+            "x": [
+              [3, 1, 0, 0, 5, 0, 0, 0, 2, 0],
+              [3, 1, 7, 0, 0, 0, 0, 0, 2, 0],
+              [3, 0, 7, 2, 5, 0, 0, 9, 0, 0],
+              [3, 1, 0, 2, 0, 1, 0, 0, 2, 6],
+              [0, 1, 7, 2, 5, 0, 4, 0, 0, 6],
+              [3, 1, 7, 0, 5, 0, 0, 0, 2, 6],
+              [3, 0, 7, 2, 0, 0, 4, 0, 0, 6],
+              [0, 1, 7, 2, 5, 0, 4, 0, 2, 0]
+            ],
+            "samples": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+            "taxa": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+            "positions": [1, 2, 3, 4, 5, 6, 7, 8]
+          }
+        },
+        {
+          "id": "r",
+          "op": "turnover",
+          "args": {
+            "x": "@o",
+            "method": "foote",
+            "older": "smaller"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.origination",
+          "value": [null, 0.22314355131420971, 0.18232155679395459, 0.15415067982725836, 0.13353139262452263, -0, -0, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        },
+        {
+          "path": "r.table.extinction",
+          "value": [null, -0, -0, -0, -0, -0, 0.2876820724517809, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        }
+      ],
+      "operation": "turnover"
+    },
+    {
+      "id": "divDyn-three_timer-counts-forward-bins",
+      "steps": [
+        {
+          "id": "o",
+          "op": "counts",
+          "args": {
+            "x": [
+              [3, 1, 0, 0, 5, 0, 0, 0, 2, 0],
+              [3, 1, 7, 0, 0, 0, 0, 0, 2, 0],
+              [3, 0, 7, 2, 5, 0, 0, 9, 0, 0],
+              [3, 1, 0, 2, 0, 1, 0, 0, 2, 6],
+              [0, 1, 7, 2, 5, 0, 4, 0, 0, 6],
+              [3, 1, 7, 0, 5, 0, 0, 0, 2, 6],
+              [3, 0, 7, 2, 0, 0, 4, 0, 0, 6],
+              [0, 1, 7, 2, 5, 0, 4, 0, 2, 0]
+            ],
+            "samples": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+            "taxa": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+            "positions": [1, 2, 3, 4, 5, 6, 7, 8]
+          }
+        },
+        {
+          "id": "r",
+          "op": "turnover",
+          "args": {
+            "x": "@o",
+            "method": "three_timer",
+            "older": "smaller",
+            "correction": "none"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.origination",
+          "value": [null, 0.69314718055994529, 0.69314718055994529, 1.0986122886681098, 0.69314718055994529, 0.40546510810816438, 1.0986122886681098, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        },
+        {
+          "path": "r.table.extinction",
+          "value": [null, 1.0986122886681098, 0.69314718055994529, 0.69314718055994529, 0.40546510810816438, 0.69314718055994529, 1.0986122886681098, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        }
+      ],
+      "operation": "turnover"
+    },
+    {
+      "id": "divDyn-gap_filler-counts-forward-bins",
+      "steps": [
+        {
+          "id": "o",
+          "op": "counts",
+          "args": {
+            "x": [
+              [3, 1, 0, 0, 5, 0, 0, 0, 2, 0],
+              [3, 1, 7, 0, 0, 0, 0, 0, 2, 0],
+              [3, 0, 7, 2, 5, 0, 0, 9, 0, 0],
+              [3, 1, 0, 2, 0, 1, 0, 0, 2, 6],
+              [0, 1, 7, 2, 5, 0, 4, 0, 0, 6],
+              [3, 1, 7, 0, 5, 0, 0, 0, 2, 6],
+              [3, 0, 7, 2, 0, 0, 4, 0, 0, 6],
+              [0, 1, 7, 2, 5, 0, 4, 0, 2, 0]
+            ],
+            "samples": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+            "taxa": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+            "positions": [1, 2, 3, 4, 5, 6, 7, 8]
+          }
+        },
+        {
+          "id": "r",
+          "op": "turnover",
+          "args": {
+            "x": "@o",
+            "method": "gap_filler",
+            "older": "smaller"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.table.origination",
+          "value": [null, null, 0.28768207245178085, 0.22314355131420976, 0, 0, 0, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        },
+        {
+          "path": "r.table.extinction",
+          "value": [null, 0, 0, 0, 0, 0, null, null],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "logarithms of small-integer ratios"
+        }
+      ],
+      "operation": "turnover"
+    }
+  ]
+}

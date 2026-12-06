@@ -1,0 +1,27 @@
+{
+ "class": "exact",
+ "source": {
+  "archive": "references/blind/2026-10-31/ (MANIFEST.sha256 1e249c53...1807)",
+  "authoring": "references/blind/2026-10-31/author.py",
+  "note": "Blind fixtures written from the definitions without running the implementation (blind to the implementer, not to the code). Only class 'analytic' fixtures are filed here: Bray-Curtis and binary Jaccard distances and Simpson in exact rational arithmetic, Shannon in closed form, and the trace, sum of squares and eigenvalues of exactly computed double-centred matrices; checked within 1e-12 relative as keyed"
+ },
+ "operation": [
+  "richness",
+  "shannon",
+  "simpson",
+  "distance",
+  "pcoa"
+ ],
+ "variants": {
+  "method": [
+   "bray_curtis",
+   "jaccard"
+  ],
+  "form": [
+   "gini_simpson"
+  ]
+ },
+ "pytest": [
+  "tests/test_blind_archive.py::test_blind_community_analytic"
+ ]
+}

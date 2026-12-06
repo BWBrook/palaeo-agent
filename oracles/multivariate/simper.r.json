@@ -1,0 +1,214 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/multivariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "vegan": "2.7.6"
+    },
+    "note": "simper(permutations = 0), taxa in decreasing order of average contribution"
+  },
+  "cases": [
+    {
+      "id": "vegan-simper-three-groups",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 3, 0, 5, 1, 0],
+              [9, 5, 1, 4, 0, 2],
+              [14, 2, 0, 7, 2, 1],
+              [3, 11, 4, 0, 6, 1],
+              [2, 9, 6, 1, 5, 0],
+              [4, 13, 3, 2, 8, 2],
+              [1, 8, 5, 0, 4, 3],
+              [0, 2, 10, 3, 1, 9],
+              [1, 1, 12, 5, 0, 7],
+              [2, 0, 9, 2, 2, 11],
+              [0, 3, 14, 4, 1, 8],
+              [1, 1, 8, 6, 0, 12]
+            ],
+            "samples": ["a01", "a02", "a03", "a04", "a05", "a06", "a07", "a08", "a09", "a10", "a11", "a12"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "simper",
+          "args": {
+            "x": "@c",
+            "groups": ["north", "north", "north", "mid", "mid", "mid", "mid", "south", "south", "south", "south", "south"]
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.contributions.north|mid.index",
+          "compare": "exact",
+          "value": ["t1", "t2", "t5", "t4", "t3", "t6"]
+        },
+        {
+          "path": "r.contributions.north|mid.average",
+          "value": [0.19330902796766911, 0.14153015527663529, 0.098251562801302247, 0.096517947354023928, 0.089148893230499737, 0.025175790390318527],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|mid.sd",
+          "value": [0.05487316799684596, 0.037201284365659552, 0.031590621560453454, 0.032777097155566835, 0.031567066522197637, 0.021368862572307318],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "standard deviation in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|mid.ratio",
+          "value": [3.5228333814949462, 3.8044427145445967, 3.1101497200136743, 2.9446764884617429, 2.8241107917902712, 1.1781530395045332],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "standard deviation in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|mid.mean_a",
+          "value": [11.666666666666666, 3.3333333333333335, 1, 5.333333333333333, 0.33333333333333337, 1],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|mid.mean_b",
+          "value": [2.5, 10.25, 5.75, 0.75, 4.5, 1.5],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|mid.cumulative",
+          "value": [0.30020035436294895, 0.51999041390530565, 0.6725707371305486, 0.82245883238758155, 0.96090311313445242, 1],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "running sums in a different order"
+        },
+        {
+          "path": "r.overall.north|mid",
+          "value": 0.64393337702044873,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|south.index",
+          "compare": "exact",
+          "value": ["t1", "t3", "t6", "t2", "t4", "t5"]
+        },
+        {
+          "path": "r.contributions.north|south.average",
+          "value": [0.21786791795291033, 0.20651428367336191, 0.16969502020257757, 0.042704099806598526, 0.037256400197330501, 0.017321672087269351],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|south.sd",
+          "value": [0.038413622489922035, 0.042189967946122571, 0.043529251406715583, 0.031842698600991322, 0.027302756148352088, 0.014744209152986295],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "standard deviation in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|south.ratio",
+          "value": [5.6716316720733335, 4.8948670436793114, 3.8984134741264458, 1.3410955001555387, 1.3645655403760102, 1.1748118808909473],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "standard deviation in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|south.mean_a",
+          "value": [11.666666666666666, 0.33333333333333337, 1, 3.3333333333333335, 5.333333333333333, 1],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|south.mean_b",
+          "value": [0.80000000000000004, 10.6, 9.4000000000000004, 1.3999999999999999, 4, 0.80000000000000004],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.north|south.cumulative",
+          "value": [0.31512975721294034, 0.61383732593839568, 0.85928856547445942, 0.92105687322025243, 0.97494548820830451, 1],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "running sums in a different order"
+        },
+        {
+          "path": "r.overall.north|south",
+          "value": 0.69135939392004808,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.mid|south.index",
+          "compare": "exact",
+          "value": ["t2", "t6", "t3", "t5", "t4", "t1"]
+        },
+        {
+          "path": "r.contributions.mid|south.average",
+          "value": [0.16822641182666237, 0.15223618223258734, 0.11559857023527031, 0.093203032899030494, 0.063238341827158442, 0.033202269431842318],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.mid|south.sd",
+          "value": [0.033787780402016188, 0.044758418190350424, 0.042632488422329085, 0.025663575751464242, 0.033638972044164897, 0.02127008231298877],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "standard deviation in a different summation order"
+        },
+        {
+          "path": "r.contributions.mid|south.ratio",
+          "value": [4.9789127851862069, 3.401286023673828, 2.7115135548767242, 3.6317243474426113, 1.87991302897521, 1.5609845295035389],
+          "rtol": 9.9999999999999994e-12,
+          "atol": 0,
+          "reason": "standard deviation in a different summation order"
+        },
+        {
+          "path": "r.contributions.mid|south.mean_a",
+          "value": [10.25, 1.5, 4.5, 5.75, 0.75, 2.5],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.mid|south.mean_b",
+          "value": [1.3999999999999999, 9.4000000000000004, 10.6, 0.80000000000000004, 4, 0.80000000000000004],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        },
+        {
+          "path": "r.contributions.mid|south.cumulative",
+          "value": [0.26885906829245571, 0.51216258806096615, 0.69691195976734721, 0.84586883470256413, 0.94693620860297423, 1.0000000000000004],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "running sums in a different order"
+        },
+        {
+          "path": "r.overall.mid|south",
+          "value": 0.62570480845255116,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "means in a different summation order"
+        }
+      ],
+      "operation": "simper"
+    }
+  ],
+  "operation": "simper"
+}

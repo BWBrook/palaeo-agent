@@ -1,0 +1,52 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/diversity_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "stats": "4.6.2"
+    },
+    "note": "Chao & Jost (2012) coverage as coded in iNEXT 3.0.2 Chat.Ind (see benchmarks/past/references/assemblages-r.json for the executed upstream function)"
+  },
+  "cases": [
+    {
+      "id": "base-chao-jost-coverage",
+      "steps": [
+        {
+          "id": "c",
+          "op": "counts",
+          "args": {
+            "x": [
+              [12, 0, 3, 7, 0, 1, 2, 1],
+              [4, 9, 0, 0, 2, 5, 1, 1],
+              [0, 1, 15, 2, 6, 0, 0, 3],
+              [8, 8, 8, 0, 0, 3, 0, 0],
+              [1, 0, 0, 20, 4, 2, 1, 1],
+              [5, 2, 1, 1, 1, 9, 0, 2],
+              [0, 13, 4, 6, 0, 0, 0, 0]
+            ],
+            "samples": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+            "taxa": ["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8"]
+          }
+        },
+        {
+          "id": "r",
+          "op": "coverage",
+          "args": {
+            "x": "@c"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.values",
+          "value": [0.92603550295857984, 0.91322314049586772, 0.96560846560846558, 1, 0.89895749799518843, 0.8660714285714286, 1],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "closed form of iNEXT Chat.Ind in base R"
+        }
+      ],
+      "operation": "coverage"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "class": "exact",
+ "source": {
+  "kind": "exact enumeration",
+  "note": "All 27 bootstrap resamples of a three-sample training set are fed through each method in turn; the out-of-bag counts, mean out-of-bag predictions, bootstrap RMSEP and fossil SEP are checked against an independent hand implementation of weighted averaging (inverse deshrinking) and one-nearest-analogue MAT written in the test. One-component WA-PLS is checked against the same weighted-averaging values (ter Braak & Juggins 1993). The documented draw scheme (numpy.random.default_rng(seed).integers(0, n, n) per replicate) is regenerated independently to check determinism and the out-of-bag counts. R's random stream cannot be matched; bootstrap RMSEP is also compared with rioja in distribution in the r files."
+ },
+ "operation": ["mat", "wa", "wapls"],
+ "pytest": [
+  "tests/test_calibration.py::test_bootstrap_enumerates_all_resamples_mat",
+  "tests/test_calibration.py::test_bootstrap_enumerates_all_resamples_mat_inverse_distance",
+  "tests/test_calibration.py::test_bootstrap_enumerates_all_resamples_wa",
+  "tests/test_calibration.py::test_bootstrap_enumerates_all_resamples_wapls",
+  "tests/test_calibration.py::test_bootstrap_draw_scheme_is_documented_and_deterministic"
+ ],
+ "variants": {"validation": ["bootstrap"], "weighting": ["mean", "inverse_distance"], "components": ["one"]}
+}

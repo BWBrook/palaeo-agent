@@ -1,0 +1,121 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "operation": "seriate",
+ "cases": [
+  {
+   "id": "seriate-counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "seriate",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "wrong_kind"
+  },
+  {
+   "id": "seriate-raw-array",
+   "steps": [
+    {
+     "id": "r",
+     "op": "seriate",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        1
+       ],
+       [
+        0,
+        1,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "undeclared_kind"
+  },
+  {
+   "id": "seriate-one-sample",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "seriate",
+     "args": {
+      "x": "@o"
+     }
+    }
+   ],
+   "raises": "insufficient_data"
+  },
+  {
+   "id": "seriate-bad-mode",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "seriate",
+     "args": {
+      "x": "@o",
+      "mode": "rows"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  }
+ ]
+}

@@ -1,0 +1,1306 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce",
+  "note": "Refusal codes are part of the public contract."
+ },
+ "cases": [
+  {
+   "id": "counts-negative",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        -2
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "counts-fractional",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2.5
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "counts-proportions",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0.2,
+        0.8
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "counts-nan",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         1,
+         "nan"
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "counts-inf",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         1,
+         "inf"
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "counts-boolean",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        true,
+        2
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "counts-text-cell",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        "many"
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "counts-beyond-exact-range",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        9007199254740992.0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "counts-duplicate-samples",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "a"
+      ]
+     }
+    }
+   ],
+   "raises": "duplicate_id"
+  },
+  {
+   "id": "counts-blank-taxon",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ],
+      "taxa": [
+       "x",
+       " "
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_id"
+  },
+  {
+   "id": "counts-ragged",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        3
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "counts-label-count-mismatch",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ],
+      "taxa": [
+       "x"
+      ]
+     }
+    }
+   ],
+   "raises": "matrix_alignment"
+  },
+  {
+   "id": "counts-from-abundance",
+   "operation": "counts",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        50,
+        50
+       ]
+      ],
+      "basis": "percent"
+     }
+    },
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": "@a"
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "abundance-negative",
+   "operation": "abundance",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        -0.5
+       ]
+      ],
+      "basis": "quantity"
+     }
+    }
+   ],
+   "raises": "invalid_abundance"
+  },
+  {
+   "id": "abundance-nan",
+   "operation": "abundance",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         0.5,
+         "nan"
+        ]
+       ]
+      },
+      "basis": "quantity"
+     }
+    }
+   ],
+   "raises": "invalid_abundance"
+  },
+  {
+   "id": "abundance-percent-not-closed",
+   "operation": "abundance",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        50,
+        30
+       ]
+      ],
+      "basis": "percent"
+     }
+    }
+   ],
+   "raises": "closure_mismatch"
+  },
+  {
+   "id": "abundance-proportion-given-percent",
+   "operation": "abundance",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        50,
+        50
+       ]
+      ],
+      "basis": "proportion"
+     }
+    }
+   ],
+   "raises": "closure_mismatch"
+  },
+  {
+   "id": "abundance-unknown-basis",
+   "operation": "abundance",
+   "steps": [
+    {
+     "id": "a",
+     "op": "abundance",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ],
+      "basis": "ratio"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "occurrences-counts-not-declared",
+   "operation": "occurrences",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_occurrence"
+  },
+  {
+   "id": "measurements-nan-undeclared",
+   "operation": "measurements",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         1.0,
+         "nan"
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "measurements-inf",
+   "operation": "measurements",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": {
+       "$array": [
+        [
+         1.0,
+         "inf"
+        ]
+       ]
+      },
+      "missing": "nan"
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "measurements-text",
+   "operation": "measurements",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1.0,
+        "x"
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_numeric"
+  },
+  {
+   "id": "as-distance-asymmetric",
+   "operation": "as_distance",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        1
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_distance"
+  },
+  {
+   "id": "as-distance-negative",
+   "operation": "as_distance",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        0,
+        -1
+       ],
+       [
+        -1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_distance"
+  },
+  {
+   "id": "as-distance-nonzero-diagonal",
+   "operation": "as_distance",
+   "steps": [
+    {
+     "id": "d",
+     "op": "as_distance",
+     "args": {
+      "x": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "invalid_distance"
+  },
+  {
+   "id": "positions-not-monotonic",
+   "operation": "set_positions",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        2
+       ],
+       [
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "set_positions",
+     "args": {
+      "x": "@c",
+      "positions": [
+       1.0,
+       3.0,
+       2.0
+      ]
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "positions-tied",
+   "operation": "set_positions",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "set_positions",
+     "args": {
+      "x": "@c",
+      "positions": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "positions-nan",
+   "operation": "set_positions",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "set_positions",
+     "args": {
+      "x": "@c",
+      "positions": {
+       "$array": [
+        1.0,
+        "nan"
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "exclude-needs-reason",
+   "operation": "exclude",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "exclude",
+     "args": {
+      "x": "@c",
+      "samples": [
+       "1"
+      ],
+      "reason": " "
+     }
+    }
+   ],
+   "raises": "missing_reason"
+  },
+  {
+   "id": "exclude-unknown-sample",
+   "operation": "exclude",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "exclude",
+     "args": {
+      "x": "@c",
+      "samples": [
+       "zz"
+      ],
+      "reason": "r"
+     }
+    }
+   ],
+   "raises": "unknown_id"
+  },
+  {
+   "id": "exclude-everything",
+   "operation": "exclude",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        0
+       ],
+       [
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "exclude",
+     "args": {
+      "x": "@c",
+      "empty": true,
+      "reason": "r"
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "select-raw-array",
+   "operation": "select",
+   "steps": [
+    {
+     "id": "s",
+     "op": "select",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ],
+      "samples": [
+       "1"
+      ],
+      "reason": "r"
+     }
+    }
+   ],
+   "raises": "undeclared_kind"
+  },
+  {
+   "id": "exclude-taxa-all",
+   "operation": "exclude_taxa",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ],
+      "taxa": [
+       "x",
+       "y"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "exclude_taxa",
+     "args": {
+      "x": "@c",
+      "taxa": [
+       "x",
+       "y"
+      ],
+      "reason": "r"
+     }
+    }
+   ],
+   "raises": "empty_taxa"
+  },
+  {
+   "id": "map-taxa-unknown",
+   "operation": "map_taxa",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ],
+      "taxa": [
+       "x",
+       "y"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "map_taxa",
+     "args": {
+      "x": "@c",
+      "mapping": {
+       "q": "g"
+      },
+      "reason": "r"
+     }
+    }
+   ],
+   "raises": "unknown_id"
+  },
+  {
+   "id": "join-metadata-missing-sample",
+   "operation": "join_metadata",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1
+       ],
+       [
+        2
+       ]
+      ],
+      "samples": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    {
+     "id": "s",
+     "op": "join_metadata",
+     "args": {
+      "x": "@c",
+      "metadata": {
+       "sample_id": [
+        "a",
+        "c"
+       ],
+       "g": [
+        "1",
+        "2"
+       ]
+      }
+     }
+    }
+   ],
+   "raises": "metadata_alignment"
+  },
+  {
+   "id": "read-past-missing-count",
+   "operation": "read_past",
+   "steps": [
+    {
+     "id": "c",
+     "op": "read_past",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/missing.dat"
+      },
+      "kind": "counts"
+     }
+    }
+   ],
+   "raises": "missing_counts"
+  },
+  {
+   "id": "read-past-fractional-count",
+   "operation": "read_past",
+   "steps": [
+    {
+     "id": "c",
+     "op": "read_past",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/fraction.dat"
+      },
+      "kind": "counts"
+     }
+    }
+   ],
+   "raises": "invalid_count"
+  },
+  {
+   "id": "read-past-not-past",
+   "operation": "read_past",
+   "steps": [
+    {
+     "id": "c",
+     "op": "read_past",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/tiny.csv"
+      },
+      "kind": "counts"
+     }
+    }
+   ],
+   "raises": "invalid_past_header"
+  },
+  {
+   "id": "read-table-ragged",
+   "operation": "read_table",
+   "steps": [
+    {
+     "id": "c",
+     "op": "read_table",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/ragged.csv"
+      },
+      "kind": "counts"
+     }
+    }
+   ],
+   "raises": "row_width"
+  },
+  {
+   "id": "read-table-abundance-needs-basis",
+   "operation": "read_table",
+   "steps": [
+    {
+     "id": "c",
+     "op": "read_table",
+     "args": {
+      "source": {
+       "$file": "oracles/data/files/tiny.csv"
+      },
+      "kind": "abundance"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "relative-empty-sample",
+   "operation": "relative",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "relative",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "hellinger-on-undeclared-floats",
+   "operation": "hellinger",
+   "steps": [
+    {
+     "id": "t",
+     "op": "hellinger",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.5
+       ]
+      ]
+     }
+    }
+   ],
+   "raises": "undeclared_kind"
+  },
+  {
+   "id": "clr-zero-default",
+   "operation": "clr",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "clr",
+     "args": {
+      "x": "@c"
+     }
+    }
+   ],
+   "raises": "zeros_in_clr"
+  },
+  {
+   "id": "clr-pseudocount-missing",
+   "operation": "clr",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        0,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "t",
+     "op": "clr",
+     "args": {
+      "x": "@c",
+      "zeros": "pseudocount"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "distance-empty-sample-bray",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        0,
+        1
+       ],
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        2,
+        2,
+        4
+       ]
+      ],
+      "samples": [
+       "a",
+       "b",
+       "c"
+      ],
+      "taxa": [
+       "x",
+       "y",
+       "z"
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "bray_curtis"
+     }
+    }
+   ],
+   "raises": "empty_samples"
+  },
+  {
+   "id": "distance-unknown-method",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "braycurtis"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "distance-negative-values-bray",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1,
+        -2
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@m",
+      "method": "bray_curtis"
+     }
+    }
+   ],
+   "raises": "negative_values"
+  },
+  {
+   "id": "distance-missing-cells-euclidean",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "m",
+     "op": "measurements",
+     "args": {
+      "x": [
+       [
+        1,
+        null
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@m",
+      "method": "euclidean"
+     }
+    }
+   ],
+   "raises": "missing_values"
+  },
+  {
+   "id": "distance-one-sample",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@c",
+      "method": "jaccard"
+     }
+    }
+   ],
+   "raises": "insufficient_samples"
+  },
+  {
+   "id": "distance-undeclared-floats",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": [
+       [
+        0.5,
+        0.5
+       ],
+       [
+        0.1,
+        0.9
+       ]
+      ],
+      "method": "bray_curtis"
+     }
+    }
+   ],
+   "raises": "undeclared_kind"
+  },
+  {
+   "id": "distance-transform-before-binary-index",
+   "operation": "distance",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        4,
+        1,
+        0
+       ],
+       [
+        0,
+        2,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "id": "p",
+     "op": "relative",
+     "args": {
+      "x": "@c"
+     }
+    },
+    {
+     "id": "d",
+     "op": "distance",
+     "args": {
+      "x": "@p",
+      "method": "jaccard"
+     }
+    }
+   ],
+   "raises": "unsupported_combination"
+  }
+ ]
+}

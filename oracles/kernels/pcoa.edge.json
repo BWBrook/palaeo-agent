@@ -1,0 +1,20 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs and the refusal or diagnostic each must produce",
+  "note": "Tied and near-tied eigenvalue cutoffs (C04 equilateral, forced spectra at and inside the 1e-8 relative eigengap), insufficient positive axes and samples, invalid dimensions, non-distance input, material negative eigenvalues, the matrix memory guard; blind refusals C04 and C31"
+ },
+ "operation": "pcoa",
+ "pytest": [
+  "tests/test_kernel_community.py::test_equilateral_c04_cutoff_refuses_one_axis_and_allows_two",
+  "tests/test_kernel_community.py::test_pcoa_rejects_near_tie_before_returning_coordinates",
+  "tests/test_kernel_community.py::test_pcoa_cutoff_threshold_is_strict_at_equality",
+  "tests/test_kernel_community.py::test_positive_rank_and_sample_count_requirements",
+  "tests/test_kernel_community.py::test_pcoa_refuses_invalid_dimensions",
+  "tests/test_kernel_community.py::test_pcoa_refuses_tables_that_are_not_distances",
+  "tests/test_kernel_community.py::test_ordination_records_material_negative_eigenvalues",
+  "tests/test_kernel_community.py::test_pairwise_memory_guard_precedes_allocation",
+  "tests/test_blind_archive.py::test_blind_c04_equilateral_cutoff_is_refused",
+  "tests/test_blind_archive.py::test_blind_community_refusal"
+ ]
+}

@@ -1,0 +1,297 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/univariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {},
+    "note": "stats::wilcox.test(exact = , correct = ) set explicitly"
+  },
+  "cases": [
+    {
+      "id": "wilcox-exact-two_sided",
+      "steps": [
+        {
+          "id": "r",
+          "op": "mann_whitney",
+          "args": {
+            "x": [1.8300000000000001, 0.5, 1.6200000000000001, 2.48, 1.6799999999999999, 1.8799999999999999, 1.55, 3.0600000000000001],
+            "y": [2.9399999999999999, 2.3799999999999999, 3.9500000000000002, 1.9299999999999999, 2.6400000000000001, 3.21, 2.0899999999999999, 4.1200000000000001, 2.71, 3.3300000000000001],
+            "alternative": "two_sided",
+            "method": "exact",
+            "correct": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 9,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "rank sums of mid-ranks",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0043877690936514465,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R cwilcox (Loeffler 1983 formula) normalised in floating point against palaeokit exact integer counts"
+        },
+        {
+          "path": "r.method",
+          "value": "exact",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "label",
+          "compare": "exact"
+        }
+      ],
+      "operation": "mann_whitney"
+    },
+    {
+      "id": "wilcox-exact-less",
+      "steps": [
+        {
+          "id": "r",
+          "op": "mann_whitney",
+          "args": {
+            "x": [1.8300000000000001, 0.5, 1.6200000000000001, 2.48, 1.6799999999999999, 1.8799999999999999, 1.55, 3.0600000000000001],
+            "y": [2.9399999999999999, 2.3799999999999999, 3.9500000000000002, 1.9299999999999999, 2.6400000000000001, 3.21, 2.0899999999999999, 4.1200000000000001, 2.71, 3.3300000000000001],
+            "alternative": "less",
+            "method": "exact",
+            "correct": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 9,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "rank sums of mid-ranks",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0021938845468257233,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R cwilcox (Loeffler 1983 formula) normalised in floating point against palaeokit exact integer counts"
+        },
+        {
+          "path": "r.method",
+          "value": "exact",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "label",
+          "compare": "exact"
+        }
+      ],
+      "operation": "mann_whitney"
+    },
+    {
+      "id": "wilcox-exact-greater",
+      "steps": [
+        {
+          "id": "r",
+          "op": "mann_whitney",
+          "args": {
+            "x": [2.9399999999999999, 2.3799999999999999, 3.9500000000000002, 1.9299999999999999, 2.6400000000000001, 3.21, 2.0899999999999999, 4.1200000000000001, 2.71, 3.3300000000000001],
+            "y": [1.8300000000000001, 0.5, 1.6200000000000001, 2.48, 1.6799999999999999, 1.8799999999999999, 1.55, 3.0600000000000001],
+            "alternative": "greater",
+            "method": "exact",
+            "correct": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 71,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "rank sums of mid-ranks",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0021938845468257233,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R cwilcox (Loeffler 1983 formula) normalised in floating point against palaeokit exact integer counts"
+        },
+        {
+          "path": "r.method",
+          "value": "exact",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "label",
+          "compare": "exact"
+        }
+      ],
+      "operation": "mann_whitney"
+    },
+    {
+      "id": "wilcox-normal-ties-corrected",
+      "steps": [
+        {
+          "id": "r",
+          "op": "mann_whitney",
+          "args": {
+            "x": [3, 5, 5, 6, 7, 7, 8, 9, 4, 6, 6],
+            "y": [6, 7, 8, 8, 9, 10, 10, 11, 7, 12, 9, 8, 13],
+            "alternative": "two_sided",
+            "method": "normal",
+            "correct": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 17,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "rank sums of mid-ranks",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0016140860015870801,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R cwilcox (Loeffler 1983 formula) normalised in floating point against palaeokit exact integer counts"
+        },
+        {
+          "path": "r.method",
+          "value": "normal",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "label",
+          "compare": "exact"
+        }
+      ],
+      "operation": "mann_whitney"
+    },
+    {
+      "id": "wilcox-normal-ties-uncorrected-less",
+      "steps": [
+        {
+          "id": "r",
+          "op": "mann_whitney",
+          "args": {
+            "x": [3, 5, 5, 6, 7, 7, 8, 9, 4, 6, 6],
+            "y": [6, 7, 8, 8, 9, 10, 10, 11, 7, 12, 9, 8, 13],
+            "alternative": "less",
+            "method": "normal",
+            "correct": false
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 17,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "rank sums of mid-ranks",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.00072992941520058326,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R cwilcox (Loeffler 1983 formula) normalised in floating point against palaeokit exact integer counts"
+        },
+        {
+          "path": "r.method",
+          "value": "normal",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "label",
+          "compare": "exact"
+        }
+      ],
+      "operation": "mann_whitney"
+    },
+    {
+      "id": "wilcox-normal-no-ties-greater",
+      "steps": [
+        {
+          "id": "r",
+          "op": "mann_whitney",
+          "args": {
+            "x": [2.9399999999999999, 2.3799999999999999, 3.9500000000000002, 1.9299999999999999, 2.6400000000000001, 3.21, 2.0899999999999999, 4.1200000000000001, 2.71, 3.3300000000000001],
+            "y": [1.8300000000000001, 0.5, 1.6200000000000001, 2.48, 1.6799999999999999, 1.8799999999999999, 1.55, 3.0600000000000001],
+            "alternative": "greater",
+            "method": "normal",
+            "correct": true
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 71,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "rank sums of mid-ranks",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.0033641998041737463,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R cwilcox (Loeffler 1983 formula) normalised in floating point against palaeokit exact integer counts"
+        },
+        {
+          "path": "r.method",
+          "value": "normal",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "label",
+          "compare": "exact"
+        }
+      ],
+      "operation": "mann_whitney"
+    },
+    {
+      "id": "wilcox-auto-is-exact",
+      "steps": [
+        {
+          "id": "r",
+          "op": "mann_whitney",
+          "args": {
+            "x": [1.8300000000000001, 0.5, 1.6200000000000001, 2.48, 1.6799999999999999, 1.8799999999999999, 1.55, 3.0600000000000001],
+            "y": [2.9399999999999999, 2.3799999999999999, 3.9500000000000002, 1.9299999999999999, 2.6400000000000001, 3.21, 2.0899999999999999, 4.1200000000000001, 2.71, 3.3300000000000001],
+            "alternative": "two_sided",
+            "method": "auto"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.p_value",
+          "value": 0.0043877690936514465,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R cwilcox (Loeffler 1983 formula) normalised in floating point"
+        },
+        {
+          "path": "r.method",
+          "value": "exact",
+          "rtol": 0,
+          "atol": 0,
+          "reason": "R uses exact when n < 50 without ties",
+          "compare": "exact"
+        }
+      ],
+      "operation": "mann_whitney"
+    }
+  ],
+  "operation": "mann_whitney"
+}

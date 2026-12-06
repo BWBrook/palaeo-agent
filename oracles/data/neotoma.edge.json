@@ -1,0 +1,465 @@
+{
+ "class": "edge",
+ "source": {
+  "kind": "adversarial inputs with the refusal each must produce",
+  "note": "Selections on tests/fixtures/neotoma/synthetic-download.json; source mutations (types, values, duplicates) are in tests/test_neotoma.py."
+ },
+ "operation": "neotoma_extract",
+ "cases": [
+  {
+   "id": "all-datasets-with-percent-and-nisp",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": "all",
+      "row_order": "source"
+     }
+    }
+   ],
+   "raises": "mixed_units"
+  },
+  {
+   "id": "unknown-dataset",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       9
+      ],
+      "row_order": "source"
+     }
+    }
+   ],
+   "raises": "unknown_dataset"
+  },
+  {
+   "id": "wrong-source-hash",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       2
+      ],
+      "row_order": "source",
+      "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    }
+   ],
+   "raises": "source_hash"
+  },
+  {
+   "id": "malformed-source-hash",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       2
+      ],
+      "row_order": "source",
+      "source_sha256": "abc"
+     }
+    }
+   ],
+   "raises": "invalid_specification"
+  },
+  {
+   "id": "no-kept-datum",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "AQVP"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       2
+      ],
+      "row_order": "source"
+     }
+    }
+   ],
+   "raises": "empty_selection"
+  },
+  {
+   "id": "empty-elements",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       2
+      ],
+      "row_order": "source"
+     }
+    }
+   ],
+   "raises": "invalid_specification"
+  },
+  {
+   "id": "repeated-dataset-id",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       1
+      ],
+      "row_order": "source"
+     }
+    }
+   ],
+   "raises": "invalid_specification"
+  },
+  {
+   "id": "absent-taxa-must-be-zero",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "missing",
+      "datasets": [
+       1,
+       2
+      ],
+      "row_order": "source"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "unknown-units",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "counts",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       2
+      ],
+      "row_order": "source"
+     }
+    }
+   ],
+   "raises": "invalid_option"
+  },
+  {
+   "id": "depth-positions-across-sites",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       2
+      ],
+      "row_order": "depth",
+      "positions": "depth"
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "depth-positions-in-source-order",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1
+      ],
+      "row_order": "source",
+      "positions": "depth"
+     }
+    }
+   ],
+   "raises": "order_mismatch"
+  },
+  {
+   "id": "age-positions-need-a-chronology",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1
+      ],
+      "row_order": "source",
+      "positions": "age"
+     }
+    }
+   ],
+   "raises": "invalid_specification"
+  },
+  {
+   "id": "chronology-without-age-positions",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1
+      ],
+      "row_order": "source",
+      "chronology": 10
+     }
+    }
+   ],
+   "raises": "invalid_specification"
+  },
+  {
+   "id": "chronology-missing-for-some-samples",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1
+      ],
+      "row_order": "depth",
+      "positions": "age",
+      "chronology": 11
+     }
+    }
+   ],
+   "raises": "missing_position"
+  },
+  {
+   "id": "all-zero-kept-sample-warns",
+   "steps": [
+    {
+     "id": "c",
+     "op": "neotoma_extract",
+     "args": {
+      "source": {
+       "$file": "tests/fixtures/neotoma/synthetic-download.json",
+       "sha256": "01c62bd8d96a02321c56cfcfb5343efd86b53b84dca9931054b87a95beb6c5d1"
+      },
+      "units": "NISP",
+      "elements": [
+       "pollen"
+      ],
+      "ecological_groups": [
+       "TRSH",
+       "UPHE"
+      ],
+      "absent_taxa": "zero",
+      "datasets": [
+       1,
+       2
+      ],
+      "row_order": "source",
+      "positions": "none"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "c.warnings",
+     "value": "all_zero_samples",
+     "compare": "contains_code"
+    }
+   ]
+  }
+ ]
+}

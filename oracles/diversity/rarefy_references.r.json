@@ -1,0 +1,18 @@
+{
+ "class": "r",
+ "operation": "rarefy",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Committed benchmarks/past/references/assemblages-r.json: vegan 2.7.6 rarefy(se = TRUE) for llanvirn (m = 13) and seven boundary fixtures, coverage from pinned iNEXT 3.0.2 Chat.Ind; generator scripts/reference_assemblages.R (hash-checked)"
+ },
+ "pytest": [
+  "tests/test_rarefaction.py::test_reference_provenance",
+  "tests/test_rarefaction.py::test_llanvirn_minimum_total_matches_vegan_and_inext",
+  "tests/test_rarefaction.py::test_rarefaction_boundaries_and_curves_match_r"
+ ],
+ "variants": {
+  "sizes": [
+   "minimum_total"
+  ]
+ }
+}

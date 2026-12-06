@@ -1,0 +1,24 @@
+{
+ "class": "r",
+ "operation": "coniss",
+ "source": {
+  "generator": "references/r/coniss_reference.R",
+  "reference": "references/r/coniss-reference.json",
+  "R": "R version 4.6.1 (2026-06-24)",
+  "packages": {
+   "rioja": "1.0.7",
+   "vegan": "2.7.6"
+  },
+  "note": "rioja::chclust(dist(X)^2, 'coniss'), its per-boundary C dispersion and bstick() on four public tables (two-block 30x8 under both transforms, Dirichlet 40x12, an exact tie); frozen evidence from the 0.2 suite"
+ },
+ "pytest": [
+  "tests/test_coniss.py::test_matches_rioja",
+  "tests/test_coniss.py::test_reference_provenance_is_current"
+ ],
+ "variants": {
+  "transform": [
+   "relative_abundance",
+   "hellinger"
+  ]
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "oracles/diversity/exact_generator.py",
+  "kind": "closed forms and exact enumeration",
+  "note": "Exact SQS richness distribution by enumerating every ordering of the labelled specimens (7! and 5!) under the divDyn rule with Good's u; quorums avoid ties with partial share sums"
+ },
+ "cases": [
+  {
+   "id": "enumerated-sqs-under",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        2,
+        1,
+        1
+       ],
+       [
+        2,
+        2,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": [
+       0.25,
+       0.45
+      ],
+      "approximation": "under",
+      "trials": 40000,
+      "seed": 99
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.curve.richness.0",
+     "value": 1.0476190476190477,
+     "rtol": 0,
+     "atol": 0.0063887656509994,
+     "reason": "exact mean over all orderings of the specimens; 6 Monte Carlo standard errors at 40000 trials (exact variance 0.0453515)"
+    },
+    {
+     "path": "r.curve.richness.1",
+     "value": 1.6857142857142857,
+     "rtol": 0,
+     "atol": 0.01795913729222025,
+     "reason": "exact mean over all orderings of the specimens; 6 Monte Carlo standard errors at 40000 trials (exact variance 0.358367)"
+    },
+    {
+     "path": "r.curve.richness.2",
+     "value": 1.0,
+     "rtol": 0,
+     "atol": 1e-12,
+     "reason": "exact mean over all orderings of the specimens; 6 Monte Carlo standard errors at 40000 trials (exact variance 0)"
+    },
+    {
+     "path": "r.curve.richness.3",
+     "value": 1.0,
+     "rtol": 0,
+     "atol": 1e-12,
+     "reason": "exact mean over all orderings of the specimens; 6 Monte Carlo standard errors at 40000 trials (exact variance 0)"
+    }
+   ]
+  },
+  {
+   "id": "enumerated-sqs-over",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        3,
+        2,
+        1,
+        1
+       ],
+       [
+        2,
+        2,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": [
+       0.25,
+       0.45
+      ],
+      "approximation": "over",
+      "trials": 40000,
+      "seed": 99
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.curve.richness.0",
+     "value": 1.619047619047619,
+     "rtol": 0,
+     "atol": 0.017261494248992246,
+     "reason": "exact mean over all orderings of the specimens; 6 Monte Carlo standard errors at 40000 trials (exact variance 0.331066)"
+    },
+    {
+     "path": "r.curve.richness.1",
+     "value": 2.6857142857142855,
+     "rtol": 0,
+     "atol": 0.01795913729222025,
+     "reason": "exact mean over all orderings of the specimens; 6 Monte Carlo standard errors at 40000 trials (exact variance 0.358367)"
+    },
+    {
+     "path": "r.curve.richness.2",
+     "value": 1.2,
+     "rtol": 0,
+     "atol": 0.012000000001,
+     "reason": "exact mean over all orderings of the specimens; 6 Monte Carlo standard errors at 40000 trials (exact variance 0.16)"
+    },
+    {
+     "path": "r.curve.richness.3",
+     "value": 2.0,
+     "rtol": 0,
+     "atol": 1e-12,
+     "reason": "exact mean over all orderings of the specimens; 6 Monte Carlo standard errors at 40000 trials (exact variance 0)"
+    }
+   ]
+  },
+  {
+   "id": "tie-at-quorum-under",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.6,
+      "approximation": "under",
+      "trials": 50,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 3.0,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "five equal shares of 1/5 (u = 1): the third taxon brings the cumulative share exactly to 3/5, which is within the quorum, in every ordering"
+    }
+   ]
+  },
+  {
+   "id": "tie-at-quorum-over",
+   "operation": "sqs",
+   "steps": [
+    {
+     "id": "c",
+     "op": "counts",
+     "args": {
+      "x": [
+       [
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "sqs",
+     "args": {
+      "x": "@c",
+      "quorum": 0.6,
+      "approximation": "over",
+      "trials": 50,
+      "seed": 1
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.value",
+     "value": 4.0,
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "five equal shares of 1/5 (u = 1): the third taxon brings the cumulative share exactly to 3/5, which is within the quorum, in every ordering"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "class": "edge",
+ "operation": "count_homogeneity",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Refusals before sampling, invalid declarations, endpoint Monte Carlo intervals and the tiny-confidence zero limit"
+ },
+ "pytest": [
+  "tests/test_count_homogeneity.py::test_strict_invalid_settings",
+  "tests/test_count_homogeneity.py::test_pair_refusals_before_sampling",
+  "tests/test_count_homogeneity.py::test_proportions_and_count_range_are_refused_at_intake",
+  "tests/test_count_homogeneity.py::test_extra_pair_repeating_an_adjacent_pair_is_refused",
+  "tests/test_count_homogeneity.py::test_extra_pairs_require_adjacent_mode",
+  "tests/test_count_homogeneity.py::test_fisher_underflow_budget_is_checked_before_allocating_support",
+  "tests/test_count_homogeneity.py::test_mc_endpoint_intervals_and_never_zero_p_values",
+  "tests/test_count_homogeneity.py::test_tiny_confidence_has_a_conservative_representable_zero_limit"
+ ]
+}

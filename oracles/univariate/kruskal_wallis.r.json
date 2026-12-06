@@ -1,0 +1,194 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/univariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "dunn.test": "1.4.3"
+    },
+    "note": "stats::kruskal.test; dunn.test(altp = TRUE) Z and two-sided p; adjusted p from p.adjust because dunn.test's Holm column is not monotone (it omits the running maximum)"
+  },
+  "cases": [
+    {
+      "id": "kruskal-dunn-holm",
+      "steps": [
+        {
+          "id": "r",
+          "op": "kruskal_wallis",
+          "args": {
+            "x": [4.2000000000000002, 5.0999999999999996, 3.8999999999999999, 4.7999999999999998, 5.0999999999999996, 4.4000000000000004, 6, 5.7999999999999998, 6.2999999999999998, 5.0999999999999996, 7, 6.5999999999999996, 3.1000000000000001, 3.5, 4, 3.8999999999999999, 2.7999999999999998, 4.4000000000000004, 3.2999999999999998],
+            "groups": ["a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c", "c", "c"],
+            "adjust": "holm"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 14.188964474678761,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "same closed form with mid-ranks"
+        },
+        {
+          "path": "r.df",
+          "value": 2,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "integer",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.00082967023998681136,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pchisq() against scipy"
+        },
+        {
+          "path": "r.posthoc.z",
+          "value": [1.9545090995198304, -1.7385342413123746, -3.7668241895101446],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "dunn.test Z with pair 'b - a' = -Z('a - b')"
+        },
+        {
+          "path": "r.posthoc.p_value",
+          "value": [0.05064103979421726, 0.082116722059043648, 0.0001653373455673759],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "dunn.test altP (two-sided)"
+        },
+        {
+          "path": "r.posthoc.p_adjusted",
+          "value": [0.10128207958843452, 0.10128207958843452, 0.00049601203670212766],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R p.adjust on dunn.test altP"
+        }
+      ],
+      "operation": "kruskal_wallis"
+    },
+    {
+      "id": "kruskal-dunn-bonferroni",
+      "steps": [
+        {
+          "id": "r",
+          "op": "kruskal_wallis",
+          "args": {
+            "x": [4.2000000000000002, 5.0999999999999996, 3.8999999999999999, 4.7999999999999998, 5.0999999999999996, 4.4000000000000004, 6, 5.7999999999999998, 6.2999999999999998, 5.0999999999999996, 7, 6.5999999999999996, 3.1000000000000001, 3.5, 4, 3.8999999999999999, 2.7999999999999998, 4.4000000000000004, 3.2999999999999998],
+            "groups": ["a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c", "c", "c"],
+            "adjust": "bonferroni"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 14.188964474678761,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "same closed form with mid-ranks"
+        },
+        {
+          "path": "r.df",
+          "value": 2,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "integer",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.00082967023998681136,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pchisq() against scipy"
+        },
+        {
+          "path": "r.posthoc.z",
+          "value": [1.9545090995198304, -1.7385342413123746, -3.7668241895101446],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "dunn.test Z with pair 'b - a' = -Z('a - b')"
+        },
+        {
+          "path": "r.posthoc.p_value",
+          "value": [0.05064103979421726, 0.082116722059043648, 0.0001653373455673759],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "dunn.test altP (two-sided)"
+        },
+        {
+          "path": "r.posthoc.p_adjusted",
+          "value": [0.15192311938265179, 0.24635016617713096, 0.00049601203670212766],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R p.adjust on dunn.test altP"
+        }
+      ],
+      "operation": "kruskal_wallis"
+    },
+    {
+      "id": "kruskal-dunn-none",
+      "steps": [
+        {
+          "id": "r",
+          "op": "kruskal_wallis",
+          "args": {
+            "x": [4.2000000000000002, 5.0999999999999996, 3.8999999999999999, 4.7999999999999998, 5.0999999999999996, 4.4000000000000004, 6, 5.7999999999999998, 6.2999999999999998, 5.0999999999999996, 7, 6.5999999999999996, 3.1000000000000001, 3.5, 4, 3.8999999999999999, 2.7999999999999998, 4.4000000000000004, 3.2999999999999998],
+            "groups": ["a", "a", "a", "a", "a", "a", "b", "b", "b", "b", "b", "b", "c", "c", "c", "c", "c", "c", "c"],
+            "adjust": "none"
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.statistic",
+          "value": 14.188964474678761,
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "same closed form with mid-ranks"
+        },
+        {
+          "path": "r.df",
+          "value": 2,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "integer",
+          "compare": "exact"
+        },
+        {
+          "path": "r.p_value",
+          "value": 0.00082967023998681136,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "pchisq() against scipy"
+        },
+        {
+          "path": "r.posthoc.z",
+          "value": [1.9545090995198304, -1.7385342413123746, -3.7668241895101446],
+          "rtol": 9.9999999999999998e-13,
+          "atol": 0,
+          "reason": "dunn.test Z with pair 'b - a' = -Z('a - b')"
+        },
+        {
+          "path": "r.posthoc.p_value",
+          "value": [0.05064103979421726, 0.082116722059043648, 0.0001653373455673759],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "dunn.test altP (two-sided)"
+        },
+        {
+          "path": "r.posthoc.p_adjusted",
+          "value": [0.05064103979421726, 0.082116722059043648, 0.0001653373455673759],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "R p.adjust on dunn.test altP"
+        }
+      ],
+      "operation": "kruskal_wallis"
+    }
+  ],
+  "operation": "kruskal_wallis"
+}

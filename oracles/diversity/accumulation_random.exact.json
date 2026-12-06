@@ -1,0 +1,16 @@
+{
+ "class": "exact",
+ "operation": "accumulation",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Random-order means within 6 Monte Carlo standard errors of the expectation enumerated over all site subsets"
+ },
+ "pytest": [
+  "tests/test_diversity.py::test_accumulation_random_orders_converge_to_the_enumerated_mao_tau_mean"
+ ],
+ "variants": {
+  "method": [
+   "random"
+  ]
+ }
+}

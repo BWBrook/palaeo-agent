@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "palaeokit: Verified, composable ecology and palaeontology statistics in Python"
+message: "If you use palaeokit in your research, please cite this software."
+type: software
+authors:
+  - family-names: Brook
+    given-names: Barry W.
+    orcid: "https://orcid.org/0000-0002-2491-1517"
+    affiliation: "University of Tasmania"
+version: "1.0.0"
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/BWBrook/palaeokit"
+url: "https://github.com/BWBrook/palaeokit"
+keywords:
+  - palaeontology
+  - palaeoecology
+  - ecology
+  - statistics
+  - ordination
+  - stratigraphy
+  - morphometrics
+  - python
+abstract: >-
+  Native Python (NumPy/SciPy) toolkit for quantitative ecology and palaeontology
+  covering 90 operations across data intake, diversity, ordination, clustering,
+  multivariate tests, univariate/allometric regression, stratigraphy, time series,
+  geometric morphometrics, directional/spatial statistics, and transfer functions,
+  with semantic containers, oracle-derived maturity tiers, automatic provenance,
+  optional plotting, and a root-confined MCP server.

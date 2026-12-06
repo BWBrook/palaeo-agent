@@ -1,0 +1,978 @@
+{
+ "case01_dielasma_growth.py": {
+  "checks": [
+   {
+    "key": "slope",
+    "value": [
+     0.84,
+     0.82,
+     0.91
+    ],
+    "rtol": 0,
+    "atol": 0.005,
+    "source": "study1tips.html: 'L1, L2 and L3 have slopes of 0.84, 0.82 and 0.91'; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "slope_L1",
+    "value": 0.84276,
+    "rtol": 0,
+    "atol": 5e-06,
+    "source": "study1.html image dielaslinfit.GIF (L1, RMA, untransformed): a = 0,84276; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "intercept_L1",
+    "value": -0.054237,
+    "rtol": 0,
+    "atol": 5e-07,
+    "source": "study1.html image dielaslinfit.GIF: b = -0,054237; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "r_L1",
+    "value": 0.98329,
+    "rtol": 0,
+    "atol": 5e-06,
+    "source": "study1.html image dielaslinfit.GIF: r = 0,98329; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "n",
+    "equals": [
+     103,
+     79,
+     35
+    ],
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): complete X1/X2 pairs per site"
+   },
+   {
+    "key": "log10_slope",
+    "value": [
+     1.01836544356768,
+     0.981791105507679,
+     1.10711239004506
+    ],
+    "rtol": 1e-10,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): smatr::sma(log = 'xy')"
+   },
+   {
+    "key": "isometry_p",
+    "value": [
+     0.214586234947567,
+     0.186406622907646,
+     0.084572019123742
+    ],
+    "rtol": 1e-08,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): smatr::sma(slope.test = 1) Pitman-Morgan p"
+   },
+   {
+    "key": "mann_whitney_p",
+    "value": [
+     0.00464819233321934,
+     1.46916834697919e-07,
+     0.0111536450697851
+    ],
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): stats::wilcox.test (normal approximation, continuity correction) on X1 for L1-L2, L1-L3, L2-L3"
+   },
+   {
+    "key": "common_slope_p",
+    "value": 0.195025672809789,
+    "rtol": 1e-06,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): smatr::slope.com(method = 'SMA') p; smatr iterates the common slope only to 1e-6"
+   },
+   {
+    "key": "slope_L2_without_64_70",
+    "value": 0.815549042143201,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): sd(y)/sd(x) of L2 without rows 64-70"
+   },
+   {
+    "key": "check_table",
+    "equals": [
+     "repeated_pairs",
+     "repeated_block"
+    ],
+    "source": "benchmarks/past/legacy-cases.json known_data_issues: L2 rows 57-63 recur exactly as rows 64-70"
+   }
+  ]
+ },
+ "case02_paradoxides_tubercles.py": {
+  "checks": [
+   {
+    "key": "n",
+    "equals": 136,
+    "source": "study2.html image pointdistrib.gif: Number of points 136"
+   },
+   {
+    "key": "hull_area",
+    "value": 134740.0,
+    "rtol": 0,
+    "atol": 5.0,
+    "source": "study2.html image pointdistrib.gif: Area of convex hull 1,3474E5; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "mean_distance",
+    "value": 22.8,
+    "rtol": 0,
+    "atol": 0.05,
+    "source": "study2.html image pointdistrib.gif: Mean distance 22,8; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "R",
+    "value": 1.44872437033113,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): spatstat clarkevans.test(correction = 'none') in the convex hull; PAST 1.x printed R = 1,2839 with expected distance 17,759 = 1/sqrt(pi * density), not Clark & Evans's 1/(2 sqrt(density))"
+   },
+   {
+    "key": "expected_distance",
+    "value": 15.7381199359278,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): 0.5/sqrt(n/A) with spatstat area.owin of the convex hull"
+   }
+  ]
+ },
+ "case03_illaenid_morphometrics.py": {
+  "checks": [
+   {
+    "key": "pc1_explained",
+    "value": 0.988,
+    "rtol": 0,
+    "atol": 0.0005,
+    "source": "study3tips.html: '98.8 percent of the variation ... accounted for by the first component'; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "explained",
+    "value": [
+     0.98773064239528,
+     0.00727895054247839,
+     0.00454965336070867,
+     0.000440753701532547
+    ],
+    "rtol": 1e-10,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): stats::prcomp variance proportions"
+   },
+   {
+    "key": "pc1_loadings",
+    "value": [
+     0.592545539223331,
+     0.388303867025531,
+     0.35078037452239,
+     0.612423888862512
+    ],
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): stats::prcomp rotation, PC1 (all positive, as the page's loadings plot)"
+   },
+   {
+    "key": "lda_eigenvalue",
+    "value": 2.03795855649517,
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): MASS::lda svd^2 (g - 1)/(N - g)"
+   },
+   {
+    "key": "loo_accuracy",
+    "value": 0.916666666666667,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): MASS::lda(CV = TRUE) leave-one-out accuracy"
+   },
+   {
+    "key": "cluster_sizes_k2",
+    "equals": [
+     54,
+     6
+    ],
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): cutree(hclust(dist(x), 'average'), 2) sizes"
+   },
+   {
+    "key": "n",
+    "equals": 60,
+    "source": "study3.html: 43 S. glaber rows (glaber.dat) plus linnars1.dat (10) and linnars2.dat (7)"
+   }
+  ]
+ },
+ "case04_trilobite_outlines.py": {
+  "checks": [
+   {
+    "key": "n",
+    "equals": 51,
+    "source": "study4.html: 'Fourier coefficients for all 51 cephala'"
+   },
+   {
+    "key": "coefficients",
+    "equals": 40,
+    "source": "study4.html: 'we now have 40 Fourier coefficients'"
+   },
+   {
+    "key": "stage_sizes",
+    "equals": [
+     7,
+     16,
+     18,
+     9,
+     1
+    ],
+    "source": "study4.html: stage sizes printed as A 7, B 16, C 18, D 9, E 1"
+   },
+   {
+    "key": "explained",
+    "value": [
+     0.666447668985023,
+     0.280583306786665,
+     0.0234322447777087
+    ],
+    "rtol": 1e-08,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): Momocs 1.4.1 efourier (10 harmonics, start shifted to the first listed point) divided by efourier_norm size, then stats::prcomp"
+   }
+  ]
+ },
+ "case05_rhynchosaur_allometry.py": {
+  "checks": [
+   {
+    "key": "slope_FRONW",
+    "value": 1.1302,
+    "rtol": 0,
+    "atol": 5e-05,
+    "source": "study5.html image rhynchlinmod.GIF (SKULL vs FRONW, log-log RMA): a = 1,1302; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "intercept_FRONW",
+    "value": -0.88579,
+    "rtol": 0,
+    "atol": 5e-06,
+    "source": "study5.html image rhynchlinmod.GIF: b = -0,88579; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "r_FRONW",
+    "value": 0.8379,
+    "rtol": 0,
+    "atol": 5e-05,
+    "source": "study5.html image rhynchlinmod.GIF: r = 0,8379; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "slope",
+    "value": [
+     1.13021593497684,
+     0.908901609781902,
+     1.3648075439613
+    ],
+    "rtol": 1e-10,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): smatr::sma(log = 'xy') slopes for FRONW, PARW, UTWID on SKULL"
+   },
+   {
+    "key": "isometry_p",
+    "value": [
+     0.471508927208768,
+     0.59924773296748,
+     0.000306631474983998
+    ],
+    "rtol": 1e-08,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): smatr::sma(slope.test = 1) Pitman-Morgan p"
+   },
+   {
+    "key": "n",
+    "equals": 13,
+    "source": "study5.html: 'a small sample (N=13)'"
+   }
+  ]
+ },
+ "case07_hirnantian_biogeography.py": {
+  "checks": [
+   {
+    "key": "jaccard_similarity",
+    "value": [
+     0.142857,
+     0.461538,
+     0.619048,
+     0.36
+    ],
+    "rtol": 0,
+    "atol": 5e-07,
+    "source": "study7.html image hirnantdice.gif, upper triangle (Jaccard) for sites 1-2, 6-7, 7-8, 6-8; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "dice_similarity",
+    "value": [
+     0.25,
+     0.631579,
+     0.764706,
+     0.529412
+    ],
+    "rtol": 0,
+    "atol": 5e-07,
+    "source": "study7.html image hirnantdice.gif, lower triangle (Dice) for sites 1-2, 6-7, 7-8, 6-8; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "cophenetic_correlation",
+    "value": 0.85704176779029,
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): cor(cophenetic(hclust(vegdist(binary bray), 'average')), d)"
+   },
+   {
+    "key": "edgewood_cluster_k8",
+    "equals": [
+     "33",
+     "34",
+     "35"
+    ],
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): cutree k = 8 is the first cut isolating 33-35; study7tips.html: 'Samples from the Edgewood province (33-34-35) cluster together'"
+   },
+   {
+    "key": "seriation_initial",
+    "equals": 951,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): embedded absences of the unordered table"
+   },
+   {
+    "key": "n_sites",
+    "equals": 35,
+    "source": "hirnanti.dat header: localities 1-35"
+   }
+  ]
+ },
+ "case08_llanvirn_diversity.py": {
+  "checks": [
+   {
+    "key": "richness",
+    "equals": [
+     6,
+     9,
+     9,
+     12,
+     14,
+     15,
+     8,
+     11,
+     7,
+     6
+    ],
+    "source": "study8.html image llandivers1.gif: Taxa"
+   },
+   {
+    "key": "individuals",
+    "equals": [
+     321,
+     243,
+     304,
+     156,
+     473,
+     702,
+     26,
+     68,
+     57,
+     13
+    ],
+    "source": "study8.html image llandivers1.gif: Individuals"
+   },
+   {
+    "key": "dominance",
+    "value": [
+     0.90932,
+     0.85842,
+     0.89798,
+     0.55843,
+     0.79756,
+     0.30375,
+     0.26627,
+     0.2128,
+     0.43183,
+     0.33728
+    ],
+    "rtol": 5e-05,
+    "atol": 0,
+    "source": "study8.html image llandivers1.gif: Dominance (sum p^2); rtol 5e-5 is half a unit in the fifth significant figure printed by PAST 1.x"
+   },
+   {
+    "key": "gini_simpson",
+    "value": [
+     0.090682,
+     0.14158,
+     0.10202,
+     0.44157,
+     0.20244,
+     0.69625,
+     0.73373,
+     0.7872,
+     0.56817,
+     0.66272
+    ],
+    "rtol": 5e-05,
+    "atol": 0,
+    "source": "study8.html image llandivers1.gif: Simpson indx (1 - D); rtol 5e-5 is half a unit in the fifth significant figure printed by PAST 1.x"
+   },
+   {
+    "key": "shannon",
+    "value": [
+     0.25591,
+     0.39968,
+     0.30652,
+     1.0662,
+     0.58356,
+     1.6165,
+     1.6645,
+     1.8642,
+     1.2403,
+     1.4105
+    ],
+    "rtol": 5e-05,
+    "atol": 0,
+    "source": "study8.html image llandivers1.gif: Shannon indx; rtol 5e-5 is half a unit in the fifth significant figure printed by PAST 1.x"
+   },
+   {
+    "key": "fisher_alpha",
+    "value": [
+     1.0474,
+     1.8402,
+     1.7415,
+     3.0299,
+     2.7088,
+     2.6947,
+     3.9483,
+     3.7162,
+     2.0965,
+     4.3219
+    ],
+    "rtol": 5e-05,
+    "atol": 0,
+    "source": "study8.html image llandivers1.gif: Fisher alpha; rtol 5e-5 is half a unit in the fifth significant figure printed by PAST 1.x"
+   }
+  ]
+ },
+ "case09_llandovery_communities.py": {
+  "checks": [
+   {
+    "key": "jaccard_similarity",
+    "value": [
+     [
+      1,
+      0.555556,
+      0.4,
+      0.444444,
+      0.166667
+     ],
+     [
+      0.555556,
+      1,
+      0.636364,
+      0.545455,
+      0.384615
+     ],
+     [
+      0.4,
+      0.636364,
+      1,
+      0.7,
+      0.384615
+     ],
+     [
+      0.444444,
+      0.545455,
+      0.7,
+      1,
+      0.416667
+     ],
+     [
+      0.166667,
+      0.384615,
+      0.384615,
+      0.416667,
+      1
+     ]
+    ],
+    "rtol": 0,
+    "atol": 5e-07,
+    "source": "study9.html image lowsildice.gif, upper triangle (Jaccard), mirrored; diagonal 1 by definition (blank on the page); tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "dice_similarity",
+    "value": [
+     [
+      1,
+      0.714286,
+      0.571429,
+      0.615385,
+      0.285714
+     ],
+     [
+      0.714286,
+      1,
+      0.777778,
+      0.705882,
+      0.555556
+     ],
+     [
+      0.571429,
+      0.777778,
+      1,
+      0.823529,
+      0.555556
+     ],
+     [
+      0.615385,
+      0.705882,
+      0.823529,
+      1,
+      0.588235
+     ],
+     [
+      0.285714,
+      0.555556,
+      0.555556,
+      0.588235,
+      1
+     ]
+    ],
+    "rtol": 0,
+    "atol": 5e-07,
+    "source": "study9.html image lowsildice.gif, lower triangle (Dice), mirrored; diagonal 1 by definition; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "ca_axis1_order",
+    "equals": [
+     "LINGU",
+     "EOCOE",
+     "PENTA",
+     "STRIC",
+     "CLORI"
+    ],
+    "source": "study9tips.html: DCA axis 1 order 'Lingula, Eocoelia, Pentamerus, Stricklandia and Clorinda'; vegan::cca site scores give the same order (R reference)"
+   },
+   {
+    "key": "ca_eigenvalues",
+    "value": [
+     0.391163894734106,
+     0.181197372937161,
+     0.0971042805279794,
+     0.0427103777266807
+    ],
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): vegan::cca(x) unconstrained eigenvalues"
+   },
+   {
+    "key": "raup_crick_similarity",
+    "value": [
+     [
+      1,
+      0.937062937062937,
+      0.622377622377622,
+      0.762237762237762,
+      0.022977022977023
+     ],
+     [
+      0.937062937062937,
+      1,
+      0.797202797202797,
+      0.657342657342658,
+      0.0629370629370629
+     ],
+     [
+      0.622377622377622,
+      0.797202797202797,
+      1,
+      0.937062937062937,
+      0.0629370629370629
+     ],
+     [
+      0.762237762237762,
+      0.657342657342658,
+      0.937062937062937,
+      1,
+      0.237762237762238
+     ],
+     [
+      0.022977022977023,
+      0.0629370629370629,
+      0.0629370629370629,
+      0.237762237762238,
+      1
+     ]
+    ],
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): 1 - vegan::vegdist(binary = TRUE, 'raup') (analytic hypergeometric Raup-Crick)"
+   },
+   {
+    "key": "seriation_order",
+    "equals": [
+     "LINGU",
+     "EOCOE",
+     "PENTA",
+     "STRIC",
+     "CLORI"
+    ],
+    "source": "study9tips.html: 'The seriation method also gives the correct ordering of samples'"
+   },
+   {
+    "key": "clusters_k3",
+    "equals": [
+     1,
+     2,
+     2,
+     2,
+     3
+    ],
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): cutree(hclust(vegdist(binary bray), 'average'), 3)"
+   }
+  ]
+ },
+ "case10_corallian_associations.py": {
+  "checks": [
+   {
+    "key": "richness",
+    "equals": [
+     9,
+     10,
+     4,
+     17,
+     18,
+     14
+    ],
+    "source": "study10.html image jurdivers.GIF: Taxa"
+   },
+   {
+    "key": "individuals",
+    "equals": [
+     1760,
+     2723,
+     439,
+     428,
+     720,
+     1748
+    ],
+    "source": "study10.html image jurdivers.GIF: Individuals"
+   },
+   {
+    "key": "dominance",
+    "value": [
+     0.30886,
+     0.30037,
+     0.63574,
+     0.13938,
+     0.11261,
+     0.35756
+    ],
+    "rtol": 5e-05,
+    "atol": 0,
+    "source": "study10.html image jurdivers.GIF: Dominance; rtol 5e-5 is half a unit in the fifth significant figure printed by PAST 1.x"
+   },
+   {
+    "key": "gini_simpson",
+    "value": [
+     0.69114,
+     0.69963,
+     0.36426,
+     0.86062,
+     0.88739,
+     0.64244
+    ],
+    "rtol": 5e-05,
+    "atol": 0,
+    "source": "study10.html image jurdivers.GIF: Simpson indx; rtol 5e-5 is half a unit in the fifth significant figure printed by PAST 1.x"
+   },
+   {
+    "key": "shannon",
+    "value": [
+     1.4677,
+     1.5886,
+     0.68798,
+     2.3397,
+     2.4564,
+     1.5834
+    ],
+    "rtol": 5e-05,
+    "atol": 0,
+    "source": "study10.html image jurdivers.GIF: Shannon indx; rtol 5e-5 is half a unit in the fifth significant figure printed by PAST 1.x"
+   },
+   {
+    "key": "fisher_alpha",
+    "value": [
+     1.2399,
+     1.3087,
+     0.6075,
+     3.5391,
+     3.3486,
+     2.0784
+    ],
+    "rtol": 5e-05,
+    "atol": 0,
+    "source": "study10.html image jurdivers.GIF: Fisher alpha; rtol 5e-5 is half a unit in the fifth significant figure printed by PAST 1.x"
+   },
+   {
+    "key": "pleuromya_rarefied",
+    "value": [
+     9.99547554409491,
+     9.99618703743749,
+     9.99995959611507,
+     10,
+     10
+    ],
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): vegan::rarefy of PLEUR at 428, 439, 720, 1748, 1760"
+   },
+   {
+    "key": "ca_eigenvalues",
+    "value": [
+     0.890996586293961,
+     0.782067747186812,
+     0.555985984853093,
+     0.50201794602433,
+     0.406744646381763
+    ],
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): vegan::cca(x) unconstrained eigenvalues (all-zero taxon Nucleo excluded)"
+   }
+  ]
+ },
+ "case11_brachiopod_directions.py": {
+  "checks": [
+   {
+    "key": "mean_direction",
+    "value": 36.876,
+    "rtol": 0,
+    "atol": 0.0005,
+    "source": "study11.html image directional.GIF: Mean 36,876; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "rbar",
+    "value": 0.1245,
+    "rtol": 0,
+    "atol": 5e-05,
+    "source": "study11.html image directional.GIF: R 0,1245; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "n",
+    "equals": 93,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): rows of directions.dat (the page says 94 specimens)"
+   },
+   {
+    "key": "rayleigh_p",
+    "value": 0.237231112144032,
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): Mardia (1972) second-order p at n = 93 from circular's Rbar (circular itself prints the first-order p for n >= 50); page: p(rand) > 0,1"
+   },
+   {
+    "key": "axial_rbar",
+    "value": 0.216782961617227,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): circular::rayleigh.test on doubled angles"
+   },
+   {
+    "key": "axial_p",
+    "value": 0.0122892153934957,
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): Mardia (1972) second-order p for doubled angles"
+   },
+   {
+    "key": "rao_U",
+    "value": 146.645161290323,
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): circular::rao.spacing.test statistic"
+   },
+   {
+    "key": "hinge_axial_p",
+    "value": 0.0395601367257815,
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): Mardia (1972) second-order p for doubled OBHL angles"
+   }
+  ]
+ },
+ "case12_phanerozoic_diversity.py": {
+  "checks": [
+   {
+    "key": "peak_frequency",
+    "value": 0.005446,
+    "rtol": 0,
+    "atol": 0.000495,
+    "source": "study12.html image periodogram.gif: Peak f 0,005446; tolerance one step of the 8-fold oversampled grid, 1/(252.5 x 8)"
+   },
+   {
+    "key": "peak_power",
+    "value": 4.745,
+    "rtol": 0,
+    "atol": 0.0005,
+    "source": "study12.html image periodogram.gif: Peak pow 4,745; tolerance is half a unit in the last printed digit; the grid maximum depends on the grid: it is 4.745 at 8- and 16-fold oversampling but 4.765 at 32-fold"
+   },
+   {
+    "key": "peak_period",
+    "value": 184.0,
+    "rtol": 0,
+    "atol": 0.5,
+    "source": "study12.html: 'a period of 184 million years'; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "second_peak_frequency",
+    "value": 0.039,
+    "rtol": 0,
+    "atol": 0.0005,
+    "source": "study12.html: 'the next highest peak is found at approximately f=0.039'; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "peak_frequency",
+    "value": 0.00544554455445545,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): lomb::lsp(ofac = 8) grid, least-squares power (lsp's own tau is not Scargle's)"
+   },
+   {
+    "key": "peak_power",
+    "value": 4.74510883254988,
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): least-squares fit on cos/sin divided by 2 var(y) on lsp's grid"
+   },
+   {
+    "key": "peak_p",
+    "value": 0.314539651981208,
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): Press et al. false-alarm probability with lsp's effective frequencies 2 n.out/ofac; PAST 1.x printed 0,5443"
+   },
+   {
+    "key": "second_peak_frequency",
+    "value": 0.0391089108910891,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): highest power in 0.03-0.05 on the same grid"
+   },
+   {
+    "key": "exp_intercept",
+    "value": 7.6911,
+    "rtol": 0,
+    "atol": 5e-05,
+    "source": "study12.html image exponential.gif: 7,6911; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "exp_slope",
+    "value": 0.0071938,
+    "rtol": 0,
+    "atol": 5e-08,
+    "source": "study12.html image exponential.gif: 0,0071938; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "exp_r",
+    "value": 0.9894,
+    "rtol": 0,
+    "atol": 5e-05,
+    "source": "study12.html image exponential.gif: r = 0,9894; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "turnover_slope",
+    "value": 0.278753617711701,
+    "rtol": 1e-10,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): lm(E/DT ~ O/DT) over all 79 rows"
+   },
+   {
+    "key": "turnover_r",
+    "value": 0.571789170117073,
+    "rtol": 1e-10,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): cor(O/DT, E/DT)"
+   },
+   {
+    "key": "n_late",
+    "equals": 45,
+    "source": "study12.html: cut the first 34 rows (PRE to UFI) of the 79 in fr2.dat"
+   }
+  ]
+ },
+ "case13_isotope_cycles.py": {
+  "checks": [
+   {
+    "key": "peak_frequency",
+    "value": 10.733333333333292,
+    "rtol": 0,
+    "atol": 0.125,
+    "source": "study13.html image milperiod.GIF: Peak f 322,6, the mirror of 1/0.003 - 322.6 = 10.73 cycles/Myr; tolerance one step of the 8-fold grid, 1/(1.002 x 8)"
+   },
+   {
+    "key": "peak_power",
+    "value": 27.54,
+    "rtol": 0,
+    "atol": 0.005,
+    "source": "study13.html image milperiod.GIF: Peak pow 27,54; tolerance is half a unit in the last printed digit; the grid maximum depends on the grid: it is 27.54 at 4- and 8-fold oversampling but 27.59 at 16-fold"
+   },
+   {
+    "key": "obliquity_frequency",
+    "value": 24.0,
+    "rtol": 0,
+    "atol": 0.5,
+    "source": "study13.html: the page puts the obliquity (41 kyr) peak at 24 cycles/Myr; tolerance is half a unit in the last printed digit"
+   },
+   {
+    "key": "peak_frequency",
+    "value": 10.7285429141717,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): lomb::lsp(ofac = 8, to = 50) grid, least-squares power"
+   },
+   {
+    "key": "peak_power",
+    "value": 27.5388422545058,
+    "rtol": 1e-09,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): least-squares fit on cos/sin divided by 2 var(y)"
+   },
+   {
+    "key": "peak_p",
+    "value": 1.07737112053616e-10,
+    "rtol": 1e-08,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): Press et al. false-alarm probability, effective frequencies 2 n.out/ofac"
+   },
+   {
+    "key": "obliquity_frequency",
+    "value": 24.3263473053892,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): highest power in 20-30 cycles/Myr"
+   },
+   {
+    "key": "precession_frequency",
+    "value": 42.2904191616766,
+    "rtol": 1e-12,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): highest power in 35-50 cycles/Myr (the page reads it as 43)"
+   },
+   {
+    "key": "acf_35_80_110",
+    "value": [
+     0.00306112642103422,
+     0.0102011870239702,
+     -0.0730806296840871
+    ],
+    "rtol": 1e-10,
+    "atol": 0,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): stats::acf at lags 35, 80, 110 (the page's plotted peaks; PAST 1.x's estimator differs)"
+   },
+   {
+    "key": "acf_max_lag_after_20",
+    "equals": 39,
+    "source": "R reference (references/r/recipes_past_reference.R -> references/r/recipes/recipes_past_reference.json): stats::acf lag of the largest value beyond lag 20"
+   },
+   {
+    "key": "n",
+    "equals": 335,
+    "source": "composite.dat: 335 samples over the last 1 Myr at 3 kyr spacing"
+   }
+  ]
+ }
+}

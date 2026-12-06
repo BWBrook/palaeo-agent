@@ -1,0 +1,660 @@
+{
+  "class": "r",
+  "source": {
+    "generator": "references/r/univariate_oracles.R",
+    "R": "R version 4.6.2 (2026-10-29)",
+    "packages": {
+      "smatr": "3.5.2"
+    },
+    "note": "smatr::sma(y ~ x, slope.test = k sign(r)) slope, elevation, interval and slope-test p; direction p from base R pt()"
+  },
+  "cases": [
+    {
+      "id": "smatr-raw-none-error",
+      "steps": [
+        {
+          "id": "m",
+          "op": "read_past",
+          "args": {
+            "source": {
+              "$file": "references/r/rma/raw.dat",
+              "sha256": "e57b7b3ed8bf65ef2f1fe99e11aa7cf5bbdaf602ca6717c4b0d80f2f45c5dcaa"
+            },
+            "kind": "measurements"
+          }
+        },
+        {
+          "id": "r",
+          "op": "rma",
+          "args": {
+            "x": "x",
+            "y": "y",
+            "data": "@m",
+            "transform": "none",
+            "missing": "error",
+            "confidence": 0.94999999999999996,
+            "null_magnitude": 2
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.n",
+          "value": 15,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "count",
+          "compare": "exact"
+        },
+        {
+          "path": "r.slope",
+          "value": 2.369236110077872,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": -0.70109514972197218,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.correlation",
+          "value": 0.9898859268844683,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "summation order"
+        },
+        {
+          "path": "r.inference.magnitude_interval",
+          "value": [2.176388390147685, 2.5791718843510383],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr's sample-sign slope interval compared by absolute value; summation order"
+        },
+        {
+          "path": "r.inference.magnitude_test.p_value",
+          "value": 0.00082195245212379753,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.inference.direction_test.p_value",
+          "value": 2.0646641483738932e-12,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999936e-301,
+          "reason": "base R pt(); t amplifies last-bit differences in r by 1/(1-r^2)"
+        }
+      ],
+      "operation": "rma"
+    },
+    {
+      "id": "smatr-negative-none-error",
+      "steps": [
+        {
+          "id": "m",
+          "op": "read_past",
+          "args": {
+            "source": {
+              "$file": "references/r/rma/negative.dat",
+              "sha256": "e3f7ce740027a917c7b242dd695623f38085f647da7af818a78571df97a57280"
+            },
+            "kind": "measurements"
+          }
+        },
+        {
+          "id": "r",
+          "op": "rma",
+          "args": {
+            "x": "x",
+            "y": "y",
+            "data": "@m",
+            "transform": "none",
+            "missing": "error",
+            "confidence": 0.94999999999999996,
+            "null_magnitude": 1.5
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.n",
+          "value": 12,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "count",
+          "compare": "exact"
+        },
+        {
+          "path": "r.slope",
+          "value": -1.8106319177519292,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": 42.802010172292626,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.correlation",
+          "value": -0.93665545151479523,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "summation order"
+        },
+        {
+          "path": "r.inference.magnitude_interval",
+          "value": [1.4181132091262645, 2.3117956454280031],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr's sample-sign slope interval compared by absolute value; summation order"
+        },
+        {
+          "path": "r.inference.magnitude_test.p_value",
+          "value": 0.11818516246550737,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.inference.direction_test.p_value",
+          "value": 7.2174775886961573e-06,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999936e-301,
+          "reason": "base R pt(); t amplifies last-bit differences in r by 1/(1-r^2)"
+        }
+      ],
+      "operation": "rma"
+    },
+    {
+      "id": "smatr-three-none-error",
+      "steps": [
+        {
+          "id": "m",
+          "op": "read_past",
+          "args": {
+            "source": {
+              "$file": "references/r/rma/three.dat",
+              "sha256": "6f80205786caa6111ce490da47889eec619d8e188a7fce50db5680e236ebda95"
+            },
+            "kind": "measurements"
+          }
+        },
+        {
+          "id": "r",
+          "op": "rma",
+          "args": {
+            "x": "x",
+            "y": "y",
+            "data": "@m",
+            "transform": "none",
+            "missing": "error",
+            "confidence": 0.94999999999999996,
+            "null_magnitude": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.n",
+          "value": 3,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "count",
+          "compare": "exact"
+        },
+        {
+          "path": "r.slope",
+          "value": 1.2773327473170102,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": 0.39911238081314471,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.correlation",
+          "value": 0.96830063103063679,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "summation order"
+        },
+        {
+          "path": "r.inference.magnitude_interval",
+          "value": [0.19646687186982495, 8.3046008308691945],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr's sample-sign slope interval compared by absolute value; summation order"
+        },
+        {
+          "path": "r.inference.magnitude_test.p_value",
+          "value": 0.50328160334894179,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.inference.direction_test.p_value",
+          "value": 0.16072165424159388,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999936e-301,
+          "reason": "base R pt(); t amplifies last-bit differences in r by 1/(1-r^2)"
+        }
+      ],
+      "operation": "rma"
+    },
+    {
+      "id": "smatr-dielasma-L1-log10-drop",
+      "steps": [
+        {
+          "id": "m",
+          "op": "read_past",
+          "args": {
+            "source": {
+              "$file": "benchmarks/past/legacy-data/dielasma.dat",
+              "sha256": "1e471093a057df4d81c944d9f41d2dff4649b205a653c9402083b4a1768249bd"
+            },
+            "kind": "measurements"
+          }
+        },
+        {
+          "id": "r",
+          "op": "rma",
+          "args": {
+            "x": "L1/X1",
+            "y": "L1/X2",
+            "data": "@m",
+            "transform": "log10",
+            "missing": "drop_pairs",
+            "confidence": 0.94999999999999996,
+            "null_magnitude": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.n",
+          "value": 103,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "count",
+          "compare": "exact"
+        },
+        {
+          "path": "r.slope",
+          "value": 1.0183654435676794,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": -0.097817352116767342,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.correlation",
+          "value": 0.98921762494549226,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "summation order"
+        },
+        {
+          "path": "r.inference.magnitude_interval",
+          "value": [0.9893517975216457, 1.0482299413117575],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr's sample-sign slope interval compared by absolute value; summation order"
+        },
+        {
+          "path": "r.inference.magnitude_test.p_value",
+          "value": 0.21458623494756734,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.inference.direction_test.p_value",
+          "value": 4.3536668783883326e-86,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999936e-301,
+          "reason": "base R pt(); t amplifies last-bit differences in r by 1/(1-r^2)"
+        }
+      ],
+      "operation": "rma"
+    },
+    {
+      "id": "smatr-dielasma-L2-none-drop",
+      "steps": [
+        {
+          "id": "m",
+          "op": "read_past",
+          "args": {
+            "source": {
+              "$file": "benchmarks/past/legacy-data/dielasma.dat",
+              "sha256": "1e471093a057df4d81c944d9f41d2dff4649b205a653c9402083b4a1768249bd"
+            },
+            "kind": "measurements"
+          }
+        },
+        {
+          "id": "r",
+          "op": "rma",
+          "args": {
+            "x": "L2/X1",
+            "y": "L2/X2",
+            "data": "@m",
+            "transform": "none",
+            "missing": "drop_pairs",
+            "confidence": 0.94999999999999996,
+            "null_magnitude": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.n",
+          "value": 79,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "count",
+          "compare": "exact"
+        },
+        {
+          "path": "r.slope",
+          "value": 0.81916704002798091,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": 0.26214712363547399,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.correlation",
+          "value": 0.9881954886816231,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "summation order"
+        },
+        {
+          "path": "r.inference.magnitude_interval",
+          "value": [0.79118403525961234, 0.848139762132607],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr's sample-sign slope interval compared by absolute value; summation order"
+        },
+        {
+          "path": "r.inference.magnitude_test.p_value",
+          "value": 0,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.inference.direction_test.p_value",
+          "value": 1.6859047386626544e-64,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999936e-301,
+          "reason": "base R pt(); t amplifies last-bit differences in r by 1/(1-r^2)"
+        }
+      ],
+      "operation": "rma"
+    },
+    {
+      "id": "smatr-dielasma-L3-log10-drop",
+      "steps": [
+        {
+          "id": "m",
+          "op": "read_past",
+          "args": {
+            "source": {
+              "$file": "benchmarks/past/legacy-data/dielasma.dat",
+              "sha256": "1e471093a057df4d81c944d9f41d2dff4649b205a653c9402083b4a1768249bd"
+            },
+            "kind": "measurements"
+          }
+        },
+        {
+          "id": "r",
+          "op": "rma",
+          "args": {
+            "x": "L3/X1",
+            "y": "L3/X2",
+            "data": "@m",
+            "transform": "log10",
+            "missing": "drop_pairs",
+            "confidence": 0.94999999999999996,
+            "null_magnitude": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.n",
+          "value": 35,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "count",
+          "compare": "exact"
+        },
+        {
+          "path": "r.slope",
+          "value": 1.1071123900450555,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": -0.19270266419259041,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.correlation",
+          "value": 0.94423365390114589,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "summation order"
+        },
+        {
+          "path": "r.inference.magnitude_interval",
+          "value": [0.9855063001079698, 1.2437240066927937],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr's sample-sign slope interval compared by absolute value; summation order"
+        },
+        {
+          "path": "r.inference.magnitude_test.p_value",
+          "value": 0.084572019123742015,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.inference.direction_test.p_value",
+          "value": 1.7470598511557199e-17,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999936e-301,
+          "reason": "base R pt(); t amplifies last-bit differences in r by 1/(1-r^2)"
+        }
+      ],
+      "operation": "rma"
+    },
+    {
+      "id": "smatr-limpets-log10-error",
+      "steps": [
+        {
+          "id": "m",
+          "op": "read_table",
+          "args": {
+            "source": {
+              "$file": "analyses/fossil-limpets/measurements.tsv",
+              "sha256": "413dac5458c3d3c144736965dc471e2d43392f4b7ed70f0a84aed6c57ae6d357"
+            },
+            "kind": "measurements",
+            "delimiter": "tab",
+            "id_column": "specimen_id"
+          }
+        },
+        {
+          "id": "r",
+          "op": "rma",
+          "args": {
+            "x": "Length_Caliper_mm",
+            "y": "Width_Caliper_mm",
+            "data": "@m",
+            "transform": "log10",
+            "missing": "error",
+            "confidence": 0.94999999999999996,
+            "null_magnitude": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.n",
+          "value": 136,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "count",
+          "compare": "exact"
+        },
+        {
+          "path": "r.slope",
+          "value": 1.0807373994638179,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": -0.19582461631157799,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.correlation",
+          "value": 0.86469827804129096,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "summation order"
+        },
+        {
+          "path": "r.inference.magnitude_interval",
+          "value": [0.99196047052204517, 1.1774595473397533],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr's sample-sign slope interval compared by absolute value; summation order"
+        },
+        {
+          "path": "r.inference.magnitude_test.p_value",
+          "value": 0.075522289278876165,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.inference.direction_test.p_value",
+          "value": 6.7257180794771997e-42,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999936e-301,
+          "reason": "base R pt(); t amplifies last-bit differences in r by 1/(1-r^2)"
+        }
+      ],
+      "operation": "rma"
+    },
+    {
+      "id": "smatr-inline-log10-drop",
+      "steps": [
+        {
+          "id": "r",
+          "op": "rma",
+          "args": {
+            "x": [3.1000000000000001, 4.7000000000000002, null, 6.2000000000000002, 8.9000000000000004, 10.4, 12.800000000000001, 15.5, 17.100000000000001, 21],
+            "y": [2, 3.8999999999999999, 5.5, 4.4000000000000004, 7.9000000000000004, 8.0999999999999996, 11.6, 12, 16.300000000000001, 17.199999999999999],
+            "transform": "log10",
+            "missing": "drop_pairs",
+            "confidence": 0.94999999999999996,
+            "null_magnitude": 1
+          }
+        }
+      ],
+      "expect": [
+        {
+          "path": "r.n",
+          "value": 9,
+          "rtol": 0,
+          "atol": 0,
+          "reason": "count",
+          "compare": "exact"
+        },
+        {
+          "path": "r.slope",
+          "value": 1.1330508726379351,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.intercept",
+          "value": -0.22328251155929413,
+          "rtol": 1e-10,
+          "atol": 9.9999999999999998e-13,
+          "reason": "smatr and palaeokit sum moments in different orders"
+        },
+        {
+          "path": "r.correlation",
+          "value": 0.99138888038289974,
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "summation order"
+        },
+        {
+          "path": "r.inference.magnitude_interval",
+          "value": [1.0081762736856299, 1.2733926729820095],
+          "rtol": 1e-10,
+          "atol": 0,
+          "reason": "smatr's sample-sign slope interval compared by absolute value; summation order"
+        },
+        {
+          "path": "r.inference.magnitude_test.p_value",
+          "value": 0.039212852589158187,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999998e-13,
+          "reason": "p-values: smatr and R tests compute 1 - pf()/1 - pchisq(), exact to about 1e-16 absolute"
+        },
+        {
+          "path": "r.inference.direction_test.p_value",
+          "value": 1.9346580732554754e-07,
+          "rtol": 1.0000000000000001e-09,
+          "atol": 9.9999999999999936e-301,
+          "reason": "base R pt(); t amplifies last-bit differences in r by 1/(1-r^2)"
+        }
+      ],
+      "operation": "rma"
+    }
+  ],
+  "operation": "rma"
+}

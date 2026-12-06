@@ -1,0 +1,14 @@
+{
+ "class": "r",
+ "operation": "count_homogeneity",
+ "source": {
+  "kind": "bespoke pytest evidence",
+  "note": "Committed assemblages-r.json: stats::chisq.test (statistic, expected cells, simulated p with B = 9999 compared within 6 SE), fisher.test, p.adjust(holm), binom.test limits and Clopper-Pearson intervals"
+ },
+ "pytest": [
+  "tests/test_count_homogeneity.py::test_llanvirn_pearson_fisher_and_global_taxon_holm_match_r",
+  "tests/test_count_homogeneity.py::test_zero_count_limits_match_r_binom_test",
+  "tests/test_count_homogeneity.py::test_mc_interval_boundaries_match_r_binom_test",
+  "tests/test_count_homogeneity.py::test_fixed_margin_sampler_matches_exact_weighted_small_table"
+ ]
+}

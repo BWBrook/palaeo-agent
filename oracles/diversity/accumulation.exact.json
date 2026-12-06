@@ -1,0 +1,159 @@
+{
+ "class": "exact",
+ "source": {
+  "generator": "oracles/diversity/exact_generator.py",
+  "kind": "closed forms and exact enumeration",
+  "note": "Mao Tau expectation by enumerating site subsets; a design where every random order agrees"
+ },
+ "cases": [
+  {
+   "id": "enumerated-mao-tau",
+   "operation": "accumulation",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1
+       ],
+       [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "accumulation",
+     "args": {
+      "x": "@o",
+      "method": "exact"
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.richness",
+     "value": [
+      2.6666666666666665,
+      3.933333333333333,
+      4.85,
+      5.466666666666667,
+      5.833333333333333,
+      6.0
+     ],
+     "rtol": 1e-14,
+     "atol": 0.0,
+     "reason": "mean richness over all C(6, k) site subsets"
+    }
+   ]
+  },
+  {
+   "id": "identical-sites-random",
+   "operation": "accumulation",
+   "steps": [
+    {
+     "id": "o",
+     "op": "occurrences",
+     "args": {
+      "x": [
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        1,
+        0
+       ],
+       [
+        1,
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "r",
+     "op": "accumulation",
+     "args": {
+      "x": "@o",
+      "method": "random",
+      "permutations": 20,
+      "seed": 4
+     }
+    }
+   ],
+   "expect": [
+    {
+     "path": "r.richness",
+     "value": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0.0,
+     "reason": "exact rational value rounded once to double"
+    },
+    {
+     "path": "r.sd",
+     "value": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rtol": 1e-12,
+     "atol": 0,
+     "reason": "every order gives 2 taxa at every k"
+    }
+   ]
+  }
+ ]
+}

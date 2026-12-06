@@ -1,0 +1,22 @@
+{
+ "class": "r",
+ "source": {
+  "reference": "references/r/community-vegan.json (analytical_controls)",
+  "generator": "references/r/community_vegan.R",
+  "R": "R version 4.6.1 (2026-06-24)",
+  "packages": {
+   "vegan": "2.7.6"
+  },
+  "note": "vegdist on disjoint supports (Bray-Curtis and binary Jaccard = 1) and proportional rows (relative Bray-Curtis = 0, raw Bray-Curtis from totals), each equal to its closed form within 1e-14"
+ },
+ "operation": "distance",
+ "variants": {
+  "method": [
+   "bray_curtis",
+   "jaccard"
+  ]
+ },
+ "pytest": [
+  "tests/test_kernel_community.py::test_analytical_controls_agree_with_vegan_and_theory"
+ ]
+}
